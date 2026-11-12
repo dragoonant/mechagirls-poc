@@ -79,11 +79,14 @@
       if (this.blink < 0) this.blink = 2.2 + ((t * 7.31) % 2.4);
       if (this.blink < 0.14) Q.eye = P.eye * Math.abs(this.blink - 0.07) / 0.07;
       const s = this.scale;
-      // proportions: small head, long legs and arms (tall ~7-head figure) applied as uniform deformer scales
-      const PR = M.PROPORTIONS;
-      b.head.sx = b.head.sy = PR.head; b.head.ty = -PR.neck;
-      for (const f of ['F', 'B']) { b['leg' + f + '1'].sx = b['leg' + f + '1'].sy = PR.leg; b['arm' + f + '1'].sx = b['arm' + f + '1'].sy = PR.arm; }
-      this.rig.root = [this.flip * s, 0, 0, s, this.x, this.y + (P.bodyY - (PR.leg - 1) * 318 + Math.sin(t * 1.6) * 7 * hv) * s];
+      // SD proportions (~3 heads): big head, compact body, short thighs, chunky boots, oversized weapon.
+      // Applied as uniform deformer scales so the same painted parts serve any build.
+      const PR = M.PROPORTIONS, sc = (n, v) => { b[n].sx = b[n].sy = v; };
+      sc('hips', PR.body); sc('head', PR.head / PR.body); sc('weapon', PR.weapon / (PR.body * PR.arm)); sc('pack', PR.pack);
+      for (const f of ['F', 'B']) { sc('leg' + f + '1', PR.thigh); sc('leg' + f + '2', PR.boot / PR.thigh); sc('arm' + f + '1', PR.arm); }
+      for (const n of ['tailF1', 'tailB1']) if (b[n]) sc(n, PR.tail);
+      const drop = 335 - PR.body * (17 + PR.thigh * 140 + PR.boot * 178);
+      this.rig.root = [this.flip * s, 0, 0, s, this.x, this.y + (P.bodyY * PR.body * 0.8 + drop + Math.sin(t * 1.6) * 7 * hv) * s];
       b.root.a = P.lean + Math.sin(t * 1.6 + 1) * 1.2 * hv;
       b.hips.a = P.hips;
       b.chest.a = P.chest + br * 0.9; b.chest.sy = 1 + br * 0.012;
@@ -125,7 +128,7 @@
     }
     socket(n) { return this.rig.socket(n); }
   }
-  M.PROPORTIONS = { head: 0.68, neck: 5, leg: 1.15, arm: 1.08 };
+  M.PROPORTIONS = { head: 1.42, body: 0.85, thigh: 0.72, boot: 0.95, arm: 0.95, weapon: 1.0, pack: 1.1, tail: 0.66 };
   M.Char = Char;
   M.POSES = Object.keys(base);
 })();

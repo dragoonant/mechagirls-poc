@@ -6,7 +6,7 @@ No image assets, no dependencies, no build step: open `index.html` in a browser 
 ## What's in it
 
 - **Two original rigged units** — LYRA (Halberd Frame, thruster lance) and NOX (Siege Frame, rail cannon).
-  Each is ~45 art meshes on ~39 deformers with 12–14 physics pendulums.
+  SD (~3-head) proportions; each is ~45 art meshes on ~39 deformers with 12–14 physics pendulums.
 - **A 25-second choreographed battle**: arrival, parried howitzer volley, three-hit rush combo,
   beam vs. hex barrier, ultimate cut-in (live close-up of the rig), dive finisher, victory.
 - **Rig viewer** (`V` or the toolbar button): pose presets, parameter sliders (head turn, eyes, brows,
