@@ -46,8 +46,16 @@
       }
       ctx.restore(); ctx.filter = 'none'; ctx.globalAlpha = 1;
     }
-    if (o.line !== null) { ctx.strokeStyle = o.line || C.line; ctx.lineWidth = (o.lw || 2.2) * LW; ctx.stroke(path); }
+    if (o.line !== null) { ctx.strokeStyle = o.line || C.line; ctx.lineWidth = (o.lw || 3) * LW; ctx.stroke(path); }
   };
+  // inner rim light + shadow-side rim, clipped to the shape: reads as bevelled metal
+  A.bevel = (ctx, path) => {
+    ctx.save(); ctx.clip(path);
+    ctx.lineWidth = 9 * LW; ctx.strokeStyle = 'rgba(10,8,30,0.28)'; ctx.translate(-1.5, 2); ctx.stroke(path);
+    ctx.translate(3, -4); ctx.lineWidth = 5 * LW; ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.stroke(path);
+    ctx.restore();
+  };
+  A.outline = (ctx, path, lw = 3) => { ctx.strokeStyle = C.line; ctx.lineWidth = lw * LW; ctx.stroke(path); };
   A.stroke = (ctx, path, color, lw, alpha = 1) => {
     ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(path); ctx.globalAlpha = 1;
   };

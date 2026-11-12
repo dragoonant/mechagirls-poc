@@ -128,7 +128,7 @@
     }
     socket(n) { return this.rig.socket(n); }
   }
-  M.PROPORTIONS = { head: 1.42, body: 0.85, thigh: 0.72, boot: 0.95, arm: 0.95, weapon: 1.0, pack: 1.1, tail: 0.66 };
+  M.PROPORTIONS = { head: 1.42, body: 0.85, thigh: 0.72, boot: 1.02, arm: 0.95, weapon: 1.0, pack: 1.1, tail: 0.66 };
   M.Char = Char;
   M.POSES = Object.keys(base);
 })();
