@@ -351,8 +351,8 @@
       }
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       // close-up camera on the head
-      const hd = h.socket('head'), z = 4.7 * k, slide = (1 - p) * -500 + Math.sin(t * 0.9) * 10 + (t - 15.2) * 26;
-      const cm = [z, 0, 0, z, (760 + slide) * k - hd.x * z, (cy + 60) * k - hd.y * z];
+      const hd = h.socket('head'), z = 3.8 * k, slide = (1 - p) * -500 + Math.sin(t * 0.9) * 10 + (t - 15.2) * 26;
+      const cm = [z, 0, 0, z, (760 + slide) * k - hd.x * z, (cy + 40) * k - hd.y * z];
       h.rig.render(cm, { flash: [1, 1, 1, 0] });
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(S.glr.canvas, 0, 0); ctx.setTransform(k, 0, 0, k, 0, 0);
       // title
