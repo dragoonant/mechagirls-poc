@@ -102,7 +102,7 @@
       const lc = document.createElement('canvas'); lc.width = lw; lc.height = lh;
       const lx = lc.getContext('2d', { willReadFrequently: true });
       lx.setTransform(ls, 0, 0, ls, -EXT.x0 * ls, -EXT.y0 * ls);
-      A.begin(lx, ls, this.C); d.draw(lx, this.C, A);
+      A.begin(lx, ls, this.C, d.lw); d.draw(lx, this.C, A);
       const px = lx.getImageData(0, 0, lw, lh).data;
       let x0 = lw, y0 = lh, x1 = -1, y1 = -1;
       for (let y = 0; y < lh; y++) for (let x = 0; x < lw; x++) if (px[(y * lw + x) * 4 + 3] > 2) {
@@ -119,7 +119,7 @@
       cv.width = Math.ceil(bw * s); cv.height = Math.ceil(bh * s);
       const cx = cv.getContext('2d');
       cx.setTransform(s, 0, 0, s, -bx0 * s, -by0 * s);
-      A.begin(cx, s, this.C); d.draw(cx, this.C, A);
+      A.begin(cx, s, this.C, d.lw); d.draw(cx, this.C, A);
       A.finish(cx, d.dim, bx0, by0, bw, bh);
       // 3) grid mesh
       const cell = d.cell || 30;

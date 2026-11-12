@@ -10,14 +10,14 @@
       hair: '#f1f5ff', hairSh: '#9db0e8', hairDk: '#6276bd', hairTip: '#bfe6ff',
       suit: '#262d55', suitHi: '#46559a', armor: '#fbfcff', armorSh: '#b4c0e6', armorDk: '#7f8cc0',
       accent: '#2f6df0', accentSh: '#1a3ca6', gold: '#f8c95a', goldSh: '#b9812a',
-      glow: '#6ff2ff', eye: '#ffc233', eyeDk: '#a2470f', line: '#2b2c5a', dim: '#3a3f86', metal: '#59608c',
+      glow: '#6ff2ff', eye: '#ffb52e', eyeDk: '#7a3410', eyeLt: '#fff3b8', skinLine: '#b0625a', line: '#2b2c5a', dim: '#3a3f86', metal: '#59608c',
     },
     siege: {
       skin: '#ffe3d6', skinSh: '#e8a79c', blush: '#ff7f8f',
       hair: '#3a2d4d', hairSh: '#1c1428', hairDk: '#0d0914', hairTip: '#e0304f',
       suit: '#1b1622', suitHi: '#3e3350', armor: '#5d5869', armorSh: '#2e2a38', armorDk: '#1b1822',
       accent: '#de2148', accentSh: '#86102b', gold: '#c9c6d6', goldSh: '#6d6a80',
-      glow: '#ff8a3c', eye: '#ff3d5e', eyeDk: '#6e0a22', line: '#140e1a', dim: '#1c1230', metal: '#3a3646',
+      glow: '#ff8a3c', eye: '#ff3d6a', eyeDk: '#560a26', eyeLt: '#ffc6d2', skinLine: '#a8564f', line: '#140e1a', dim: '#1c1230', metal: '#3a3646',
     },
   };
 
@@ -27,7 +27,7 @@
     const V = variant === 'siege';
     const bones = [], parts = [], sockets = {};
     const B = (name, parent, x, y, phys) => bones.push({ name, parent, x, y, phys });
-    const P = (name, bone, z, draw, o = {}) => parts.push(Object.assign({ name, bone, z, draw }, o));
+    const P = (name, bone, z, draw, o = {}) => parts.push(Object.assign({ name, bone, z, draw, lw: /^(head|tail|lock)/.test(bone) ? 0.62 : 1 }, o));
     const ph = (tip, stiff, damp, grav = 0.25, limit = 70) => ({ tip, stiff, damp, grav, limit });
 
     // ---------------- skeleton ----------------
@@ -275,49 +275,58 @@
       wave: { axis: [cc[0][0], cc[0][1], cc[4][0], cc[4][1]], amp: V ? 9 : 7, freq: 9, speed: V ? 7 : 4.5 } });
 
     // ---------------- head ----------------
+    // Face: soft round SD face, large low-set eyes with layered irises, minimal nose and mouth.
     P('face', 'head', 40, (ctx, C, A) => {
-      const p = A.sm([[53, -592], [57, -560], [53, -533], [44, -514], [31, -503], [13, -508], [-10, -522], [-30, -546], [-40, -576], [-28, -610], [8, -620], [40, -610]]);
-      A.shape(ctx, p, ['l', 40, -600, -10, -510, C.skin, C.skin, C.skinSh], { in: [
-        [A.el(10, -598, 60, 22), C.skinSh, 7, 0.75],
-        [A.el(-30, -540, 14, 40), C.skinSh, 8, 0.8],
-        [A.el(14, -528, 12, 6), C.blush, 5, 0.5], [A.el(48, -530, 7, 5), C.blush, 4, 0.5]] });
+      const p = A.sm([[52, -596], [58, -566], [57, -541], [50, -521], [37, -505], [28, -503], [10, -510], [-14, -524], [-32, -546], [-40, -576], [-28, -610], [8, -620], [40, -612]]);
+      A.shape(ctx, p, ['l', 30, -610, 10, -505, C.skin, C.skin, C.skin, C.skinSh], { line: C.skinLine, lw: 2.4, in: [
+        [A.el(10, -600, 62, 24), C.skinSh, 8, 0.7],
+        [A.el(-32, -545, 12, 40), C.skinSh, 8, 0.7],
+        [A.el(8, -521, 15, 7), C.blush, 5, 0.55], [A.el(49, -523, 8, 6), C.blush, 4, 0.55]] });
+      for (let i = 0; i < 3; i++) { // blush hatching
+        A.stroke(ctx, A.pl([[2 + i * 5, -519], [-1 + i * 5, -514]], false), C.blush, 1.1, 0.7);
+        if (i < 2) A.stroke(ctx, A.pl([[47 + i * 4, -521], [45 + i * 4, -517]], false), C.blush, 1.1, 0.7);
+      }
     }, { res: 2 });
     const eye = (ctx, C, A, cx, cy, w, h, far) => {
-      const p = A.sm([[cx - w * 0.5, cy + h * 0.06], [cx - w * 0.3, cy - h * 0.4], [cx + w * 0.12, cy - h * 0.5], [cx + w * 0.5, cy - h * 0.22],
-        [cx + w * 0.44, cy + h * 0.3], [cx + w * 0.04, cy + h * 0.5], [cx - w * 0.36, cy + h * 0.36]]);
-      const ix = cx + w * (far ? 0.0 : 0.05), irx = w * (far ? 0.4 : 0.37), iry = h * 0.47;
+      const p = A.sm([[cx - w * 0.5, cy - h * 0.02], [cx - w * 0.34, cy - h * 0.38], [cx + w * 0.05, cy - h * 0.5], [cx + w * 0.42, cy - h * 0.36],
+        [cx + w * 0.5, cy + h * 0.02], [cx + w * 0.36, cy + h * 0.4], [cx, cy + h * 0.5], [cx - w * 0.36, cy + h * 0.38]]);
+      const ix = cx + w * (far ? -0.01 : 0.03), irx = w * 0.43, iry = h * 0.5;
       A.shape(ctx, p, '#fffdfb', { line: null, in: [
-        [A.rect(cx - w, cy - h * 0.6, w * 2, h * 0.36), '#b9a9c9', 2, 0.8],
-        [A.el(ix, cy + h * 0.03, irx, iry), ['l', 0, cy - iry, 0, cy + iry, C.eyeDk, C.eyeDk, C.eye, '#fff3c0']],
-        [A.el(ix, cy, irx * 0.5, iry * 0.52), C.line, 0, 0.9],
-        [A.el(ix, cy + iry * 0.7, irx * 0.7, iry * 0.25), '#fff', 2, 0.55],
-        [A.el(ix - irx * 0.42, cy - iry * 0.42, irx * 0.34, iry * 0.26, -0.4), '#fff'],
-        [A.el(ix + irx * 0.45, cy + iry * 0.38, irx * 0.16, iry * 0.12), '#fff']] });
-      // lashes
-      const top = A.sm([[cx - w * 0.6, cy + h * 0.1], [cx - w * 0.36, cy - h * 0.42], [cx + w * 0.12, cy - h * 0.53], [cx + w * 0.56, cy - h * 0.24]], false);
-      A.stroke(ctx, top, C.line, far ? 3.2 : 4);
-      if (!far) A.stroke(ctx, A.pl([[cx - w * 0.5, cy - h * 0.12], [cx - w * 0.78, cy - h * 0.22]], false), C.line, 2.4);
-      A.stroke(ctx, A.sm([[cx - w * 0.3, cy + h * 0.42], [cx + w * 0.05, cy + h * 0.52], [cx + w * 0.4, cy + h * 0.36]], false), C.line, 1.3, 0.7);
-      A.stroke(ctx, A.sm([[cx - w * 0.36, cy - h * 0.6], [cx + w * 0.1, cy - h * 0.7], [cx + w * 0.5, cy - h * 0.46]], false), C.skinSh, 1.2, 0.9);
+        [A.rect(cx - w, cy - h * 0.6, w * 2, h * 0.36), '#c4b8dc', 2, 0.8],
+        [A.el(ix, cy, irx + 1.3, iry + 1.3), C.eyeDk],
+        [A.el(ix, cy, irx, iry), ['l', 0, cy - iry, 0, cy + iry, C.eyeDk, C.eyeDk, C.eye, C.eye, C.eyeLt]],
+        [A.el(ix, cy - h * 0.05, irx * 0.46, iry * 0.48), C.eyeDk, 1, 0.85],
+        [A.rect(cx - w, cy - h * 0.62, w * 2, h * 0.44), C.line, 3, 0.5],
+        [A.el(ix, cy + iry * 0.66, irx * 0.72, iry * 0.26), C.eyeLt, 2, 0.95],
+        [A.el(ix, cy + iry * 0.2, irx * 0.2, iry * 0.14), '#fff', 1.5, 0.5],
+        [A.el(ix - irx * 0.36, cy - iry * 0.46, irx * 0.4, iry * 0.27, -0.5), '#fff'],
+        [A.el(ix + irx * 0.42, cy + iry * 0.28, irx * 0.18, iry * 0.12), '#fff']] });
+      // upper lash: tapered filled band, soft downturned outer corner
+      const up = [[cx - w * 0.66, cy + h * 0.04], [cx - w * 0.42, cy - h * 0.36], [cx + w * 0.04, cy - h * 0.53], [cx + w * 0.46, cy - h * 0.38], [cx + w * 0.6, cy - h * 0.02]];
+      const th = far ? 0.07 : 0.085;
+      A.shape(ctx, A.sm(up.concat([[cx + w * 0.44, cy - h * (0.38 - th)], [cx + w * 0.04, cy - h * (0.53 - th * 1.5)], [cx - w * 0.4, cy - h * (0.36 - th * 1.4)]]).map((q, i) => [q[0], q[1], i === 0 || i === 4])), C.line, { line: C.line, lw: 1.2 });
+      if (!far) A.stroke(ctx, A.sm([[cx - w * 0.56, cy - h * 0.14], [cx - w * 0.72, cy - h * 0.2], [cx - w * 0.8, cy - h * 0.16]], false), C.line, 1.6);
+      A.stroke(ctx, A.sm([[cx - w * 0.16, cy + h * 0.5], [cx + w * 0.08, cy + h * 0.53], [cx + w * 0.3, cy + h * 0.46]], false), C.line, 1.1, 0.55);
+      A.stroke(ctx, A.sm([[cx - w * 0.3, cy - h * 0.6], [cx + w * 0.06, cy - h * 0.67], [cx + w * 0.42, cy - h * 0.55]], false), C.skinLine, 1, 0.6);
     };
     const eyeL = (py) => (Pm, L) => { const s = M.clamp(Pm.eye, 0.08, 1.2); L[0] = 1; L[1] = 0; L[2] = 0; L[3] = s; L[4] = 0; L[5] = py * (1 - s); };
-    P('eyeN', 'head', 44, (ctx, C, A) => eye(ctx, C, A, 12, -549, 25, 28, false), { res: 2, par: 0.55, local: eyeL(-538) });
-    P('eyeFar', 'head', 44, (ctx, C, A) => eye(ctx, C, A, 44, -550, 15, 26, true), { res: 2, par: 0.7, local: eyeL(-540) });
+    P('eyeN', 'head', 44, (ctx, C, A) => eye(ctx, C, A, 9, -543, 31, 37, false), { res: 2, par: 0.55, local: eyeL(-529) });
+    P('eyeFar', 'head', 44, (ctx, C, A) => eye(ctx, C, A, 44, -544, 19, 34, true), { res: 2, par: 0.7, local: eyeL(-531) });
     const browL = (cx, cy, sgn) => (Pm, L) => {
-      const m = M.mpivot(cx, cy, -Pm.brow * 16 * sgn, 1, 1, cx, cy - Pm.brow * 2.5 - (1 - M.clamp(Pm.eye, 0, 1)) * -3);
+      const m = M.mpivot(cx, cy, -Pm.brow * 14 * sgn, 1, 1, cx, cy - Pm.brow * 2 + (1 - M.clamp(Pm.eye, 0, 1)) * 3);
       for (let i = 0; i < 6; i++) L[i] = m[i];
     };
-    P('browN', 'head', 66, (ctx, C, A) => A.stroke(ctx, A.sm([[-3, -572], [10, -577], [25, -573]], false), C.hairDk, 2.6), { res: 2, par: 0.6, local: browL(11, -574, -1) });
-    P('browFar', 'head', 66, (ctx, C, A) => A.stroke(ctx, A.sm([[37, -574], [45, -577], [52, -573]], false), C.hairDk, 2.4), { res: 2, par: 0.75, local: browL(45, -575, 1) });
+    P('browN', 'head', 66, (ctx, C, A) => A.stroke(ctx, A.sm([[-5, -572], [8, -576], [21, -573]], false), C.hairDk, 1.7, 0.85), { res: 2, par: 0.6, local: browL(8, -574, -1) });
+    P('browFar', 'head', 66, (ctx, C, A) => A.stroke(ctx, A.sm([[37, -574], [45, -577], [52, -574]], false), C.hairDk, 1.6, 0.85), { res: 2, par: 0.75, local: browL(45, -575, 1) });
     P('nose', 'head', 45, (ctx, C, A) => {
-      A.stroke(ctx, A.sm([[37, -536], [40, -531], [37, -529]], false), C.skinSh, 1.8);
+      A.stroke(ctx, A.pl([[41.5, -528.5], [43, -526.5]], false), C.skinLine, 1.5, 0.8);
     }, { res: 2, par: 0.9 });
-    P('mouthLine', 'head', 45, (ctx, C, A) => A.stroke(ctx, A.sm([[27, -516], [34, -514], [41, -517]], false), '#a2504a', 1.9),
+    P('mouthLine', 'head', 45, (ctx, C, A) => A.stroke(ctx, A.sm([[30, -515.5], [35, -513.5], [40, -515.5]], false), C.skinLine, 1.6),
       { res: 2, par: 0.7, alpha: (Pm) => (Pm.mouth > 0.12 ? 0 : 1) });
     P('mouthOpen', 'head', 45, (ctx, C, A) => {
-      A.shape(ctx, A.sm([[26, -519, 1], [42, -520, 1], [38, -507], [30, -506]]), '#7a2030', { line: '#5a1522', lw: 1.5, in: [[A.el(34, -506, 6, 4), '#ff8f9a'], [A.rect(26, -521, 18, 4), '#fff']] });
+      A.shape(ctx, A.sm([[29, -517.5, 1], [41, -518, 1], [39, -510], [35, -507.5], [31, -509.5]]), '#8a2a3a', { line: C.skinLine, lw: 1.6, in: [[A.el(35, -507.5, 5, 3), '#ff9aa5']] });
     }, { res: 2, par: 0.7, alpha: (Pm) => (Pm.mouth > 0.12 ? 1 : 0),
-      local: (Pm, L) => { const s = M.clamp(Pm.mouth, 0.1, 1.2); L[0] = 1; L[1] = 0; L[2] = 0; L[3] = s; L[4] = 0; L[5] = -520 * (1 - s); } });
+      local: (Pm, L) => { const s = M.clamp(Pm.mouth, 0.1, 1.2); L[0] = 1; L[1] = 0; L[2] = 0; L[3] = s; L[4] = 0; L[5] = -518 * (1 - s); } });
 
     // side lock (near) — two-bone physics
     const lc = V ? [[-30, -580], [-28, -540], [-24, -506], [-26, -480]] : [[-34, -582], [-32, -530], [-30, -480], [-36, -438]];
@@ -328,17 +337,19 @@
         { in: [[A.ribbon(lc.map((q) => [q[0] - 6, q[1]]), [4, 4, 3, 0]), C.hairSh, 3, 0.9]] });
     }, { skin: { bones: ['lockF1', 'lockF2'], r: 22, tip: lc[3] }, cell: 18, par: 0.1 });
 
+    // Bangs: a few broad soft locks, one falling between the eyes, with a banded highlight
     P('bangs', 'head', 56, (ctx, C, A) => {
       const p = V
-        ? A.sm([[-52, -574], [-46, -614], [-10, -640], [32, -634], [60, -608], [65, -580], [60, -552, 1], [54, -584], [44, -546, 1], [36, -590], [22, -544, 1], [10, -592], [-2, -562, 1], [-10, -594], [-24, -552, 1], [-32, -586], [-46, -538, 1]])
-        : A.sm([[-52, -576], [-46, -614], [-10, -640], [32, -634], [60, -608], [65, -580], [61, -560, 1], [55, -584], [49, -562, 1], [42, -590], [30, -557, 1], [20, -592], [3, -564, 1], [-6, -594], [-21, -554, 1], [-31, -588], [-44, -546, 1]]);
-      A.shape(ctx, p, ['l', 20, -640, -10, -550, C.hair, C.hair, C.hairSh], { in: [
-        [A.el(-34, -590, 18, 40), C.hairSh, 8, 0.9],
-        [A.sm([[-40, -606], [0, -620], [40, -612], [56, -598], [40, -604], [0, -610], [-38, -598]]), '#fff', 3, V ? 0.25 : 0.95],
-        [A.el(40, -566, 30, 12), C.hairTip, 8, V ? 0.9 : 0.6]] });
-      A.stroke(ctx, A.sm([[14, -630], [18, -606], [20, -592]], false), C.hairSh, 1.3, 0.8);
-      A.stroke(ctx, A.sm([[-12, -630], [-10, -606], [-6, -594]], false), C.hairSh, 1.3, 0.8);
-      A.stroke(ctx, A.sm([[40, -624], [42, -604], [42, -590]], false), C.hairSh, 1.3, 0.8);
+        ? A.sm([[-54, -574], [-48, -616], [-10, -642], [32, -636], [61, -610], [66, -580], [63, -548, 1], [57, -576], [50, -556, 1], [40, -580], [31, -544, 1], [17, -582], [4, -566, 1], [-8, -584], [-25, -545, 1], [-34, -580], [-48, -532, 1]])
+        : A.sm([[-54, -576], [-48, -616], [-10, -642], [32, -636], [61, -610], [66, -580], [63, -552, 1], [57, -578], [48, -554, 1], [39, -578], [28, -548, 1], [16, -580], [-1, -561, 1], [-12, -582], [-27, -549, 1], [-35, -580], [-47, -538, 1]]);
+      A.shape(ctx, p, ['l', 20, -642, -10, -545, C.hair, C.hair, C.hairSh], { in: [
+        [A.el(-38, -588, 16, 44), C.hairSh, 8, 0.9],
+        [A.sm([[-46, -600], [-4, -616], [44, -608], [62, -592], [44, -596], [-2, -602], [-44, -588]]), V ? '#8f7fb5' : C.hairSh, 4, V ? 0.55 : 0.6],
+        [A.sm([[-42, -608], [0, -623], [42, -615], [58, -601], [42, -607], [0, -614], [-40, -602]]), '#fff', 2.5, V ? 0.5 : 1],
+        [A.el(40, -562, 30, 14), C.hairTip, 8, V ? 0.9 : 0.55],
+        [A.el(-30, -552, 20, 14), C.hairTip, 8, V ? 0.7 : 0.4]] });
+      for (const [x0, x1, x2] of [[40, 39, 34], [16, 18, 26], [-12, -14, -22], [-34, -37, -43]])
+        A.stroke(ctx, A.sm([[x0, -630], [x1, -604], [x2, -574]], false), C.hairSh, 1.2, 0.75);
     }, { res: 2, par: 0.35 });
     if (!V) P('ahoge', 'head', 57, (ctx, C, A) => {
       A.shape(ctx, A.sm([[0, -634], [6, -660], [26, -670, 1], [14, -654], [10, -634]]), C.hair, { lw: 1.8 });

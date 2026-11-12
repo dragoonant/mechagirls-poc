@@ -2,9 +2,9 @@
 (() => {
   const M = MG;
   const A = (M.art = {});
-  let S = 1, C = null, noise = null;
+  let S = 1, C = null, noise = null, LW = 1;
 
-  A.begin = (ctx, scale, palette) => { S = scale; C = palette; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; };
+  A.begin = (ctx, scale, palette, lw = 1) => { S = scale; C = palette; LW = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; };
 
   // after a part is painted: optional far-side dimming + painterly grain, both clipped to the paint
   A.finish = (ctx, dim, x, y, w, h) => {
@@ -46,7 +46,7 @@
       }
       ctx.restore(); ctx.filter = 'none'; ctx.globalAlpha = 1;
     }
-    if (o.line !== null) { ctx.strokeStyle = o.line || C.line; ctx.lineWidth = o.lw || 2.2; ctx.stroke(path); }
+    if (o.line !== null) { ctx.strokeStyle = o.line || C.line; ctx.lineWidth = (o.lw || 2.2) * LW; ctx.stroke(path); }
   };
   A.stroke = (ctx, path, color, lw, alpha = 1) => {
     ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(path); ctx.globalAlpha = 1;
