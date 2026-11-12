@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mecha Girls — Duskfall</title>
+<title>Duskfall Mecha Battle</title>
 <style>
-  :root { --bg:#07051a; --panel:#141034; --ink:#e9e6ff; --dim:#9a93c9; --accent:#6ff2ff; --line:#2b2560; }
+  :root { color-scheme: dark; --bg:#07051a; --panel:#141034; --ink:#e9e6ff; --dim:#9a93c9; --accent:#6ff2ff; --line:#2b2560; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
   body { display: flex; flex-direction: column; }
   #wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; }
   canvas { display: block; background: #000; touch-action: none; }
-  #bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+  #bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--panel); border-top: 1px solid var(--line); }
   #bar .title { font-weight: 800; letter-spacing: .12em; color: var(--accent); margin-right: 6px; }
   button, select { font: inherit; color: var(--ink); background: #221c52; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
   button:hover, select:hover { border-color: var(--accent); }
