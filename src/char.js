@@ -32,7 +32,7 @@
       armF1: 130, armF2: -50, weapon: -30, armB1: -120, armB2: -60, wing: 44, brow: 0.8, mouth: 0.4, flutter: 2.5 },
     skyDive: { lean: 58, chest: 8, head: -44, headX: 0.6, legF1: 20, legF2: 40, footF: 44, legB1: 50, legB2: 20, footB: 50,
       armF1: -70, armF2: -8, weapon: 62, armB1: 90, armB2: -10, wing: 40, brow: 1, mouth: 1, flutter: 3 },
-    kneel: { lean: 12, bodyY: 150, chest: 12, head: 16, headX: -0.2, headY: 0.6, legF1: -107, legF2: 95, footF: 0, legB1: 3, legB2: 80, footB: 44,
+    kneel: { lean: 12, bodyY: 172, chest: 12, head: 16, headX: -0.2, headY: 0.6, legF1: -107, legF2: 95, footF: 0, legB1: 3, legB2: 80, footB: 44,
       armF1: 20, armF2: -20, weapon: 60, armB1: 10, armB2: -30, wing: -22, brow: -0.8, mouth: 0.5, eye: 0.35 },
     victory: { lean: -2, chest: -8, head: -4, headX: -0.5, legF1: -14, legF2: 22, footF: 26, legB1: 10, legB2: 30, footB: 34,
       armF1: 36, armF2: -112, weapon: -24, armB1: -24, armB2: -100, handB: -20, wing: 22, brow: -0.3, mouth: 0.6 },
@@ -79,7 +79,11 @@
       if (this.blink < 0) this.blink = 2.2 + ((t * 7.31) % 2.4);
       if (this.blink < 0.14) Q.eye = P.eye * Math.abs(this.blink - 0.07) / 0.07;
       const s = this.scale;
-      this.rig.root = [this.flip * s, 0, 0, s, this.x, this.y + (P.bodyY + Math.sin(t * 1.6) * 7 * hv) * s];
+      // proportions: small head, long legs and arms (tall ~7-head figure) applied as uniform deformer scales
+      const PR = M.PROPORTIONS;
+      b.head.sx = b.head.sy = PR.head; b.head.ty = -PR.neck;
+      for (const f of ['F', 'B']) { b['leg' + f + '1'].sx = b['leg' + f + '1'].sy = PR.leg; b['arm' + f + '1'].sx = b['arm' + f + '1'].sy = PR.arm; }
+      this.rig.root = [this.flip * s, 0, 0, s, this.x, this.y + (P.bodyY - (PR.leg - 1) * 318 + Math.sin(t * 1.6) * 7 * hv) * s];
       b.root.a = P.lean + Math.sin(t * 1.6 + 1) * 1.2 * hv;
       b.hips.a = P.hips;
       b.chest.a = P.chest + br * 0.9; b.chest.sy = 1 + br * 0.012;
@@ -121,6 +125,7 @@
     }
     socket(n) { return this.rig.socket(n); }
   }
+  M.PROPORTIONS = { head: 0.68, neck: 5, leg: 1.15, arm: 1.08 };
   M.Char = Char;
   M.POSES = Object.keys(base);
 })();
