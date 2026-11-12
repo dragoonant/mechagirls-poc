@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mecha Girls — Duskfall</title>
+<style>
+  :root { --bg:#07051a; --panel:#141034; --ink:#e9e6ff; --dim:#9a93c9; --accent:#6ff2ff; --line:#2b2560; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  #wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  canvas { display: block; background: #000; touch-action: none; }
+  #bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+  #bar .title { font-weight: 800; letter-spacing: .12em; color: var(--accent); margin-right: 6px; }
+  button, select { font: inherit; color: var(--ink); background: #221c52; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--accent); }
+  label { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); }
+  #seek { flex: 1; min-width: 120px; accent-color: var(--accent); }
+  #panel { display: none; position: absolute; right: 12px; top: 12px; bottom: 12px; width: 270px; overflow: auto; background: rgba(20,16,52,.92); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  #panel h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
+  #panel .row { display: flex; gap: 8px; margin-bottom: 10px; } #panel select { flex: 1; min-width: 0; }
+  #sliders label { display: grid; grid-template-columns: 62px 1fr; margin: 3px 0; font-size: 12px; } #sliders input { width: 100%; accent-color: var(--accent); }
+  body[data-mode="viewer"] #panel { display: block; }
+  body[data-mode="viewer"] .battle-only { display: none; }
+  #err { position: absolute; color: #ff8fa3; padding: 20px; text-align: center; }
+</style>
+</head>
+<body data-mode="battle">
+<div id="wrap">
+  <canvas id="stage"></canvas>
+  <div id="err"></div>
+  <div id="panel">
+    <h2>RIG VIEWER</h2>
+    <div class="row"><select id="vmodel"><option value="lancer">LYRA — Halberd Frame</option><option value="siege">NOX — Siege Frame</option></select></div>
+    <div class="row"><select id="vpose"></select><label><input type="checkbox" id="vmesh" checked> mesh</label></div>
+    <div id="sliders"></div>
+  </div>
+</div>
+<div id="bar">
+  <span class="title">DUSKFALL</span>
+  <button id="play">Pause</button>
+  <button id="restart">Restart</button>
+  <input id="seek" class="battle-only" type="range" min="0" max="1000" value="0" aria-label="Seek">
+  <label class="battle-only">Speed <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label>
+  <label class="battle-only"><input type="checkbox" id="mesh"> Show rig mesh</label>
+  <button id="toViewer">Rig viewer / Battle</button>
+</div>
+<script src="src/core.js"></script>
+<script src="src/rig.js"></script>
+<script src="src/art.js"></script>
+<script src="src/girl.js"></script>
+<script src="src/char.js"></script>
+<script src="src/bg.js"></script>
+<script src="src/fx.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
