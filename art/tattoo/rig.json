@@ -12,10 +12,10 @@
   "parts": {
     "body": {
       "file": "body.png",
-      "scale": 0.1892,
+      "scale": 0.3784,
       "pivot": [
-        268,
-        350
+        134,
+        175
       ],
       "pos": [
         0.0,
@@ -24,10 +24,10 @@
     },
     "head": {
       "file": "head.png",
-      "scale": 0.1892,
+      "scale": 0.3784,
       "pivot": [
-        274,
-        428
+        137,
+        214
       ],
       "pos": [
         -7.2,
@@ -36,10 +36,10 @@
     },
     "arm": {
       "file": "arm.png",
-      "scale": 0.1892,
+      "scale": 0.3784,
       "pivot": [
-        660,
-        39
+        330,
+        20
       ],
       "pos": [
         23.9,
@@ -48,9 +48,9 @@
     },
     "hairBack": {
       "file": "hair-back.png",
-      "scale": 0.1892,
+      "scale": 0.3784,
       "pivot": [
-        170,
+        85,
         0
       ],
       "pos": [
@@ -60,10 +60,10 @@
     },
     "back": {
       "file": "back.png",
-      "scale": 0.1892,
+      "scale": 0.3784,
       "pivot": [
-        180,
-        281
+        90,
+        140
       ],
       "pos": [
         30.7,
@@ -71,5 +71,6 @@
       ]
     }
   },
-  "expressions": {}
+  "expressions": {},
+  "shrunk": 0.5
 }
