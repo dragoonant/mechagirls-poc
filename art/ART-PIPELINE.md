@@ -84,7 +84,15 @@ the fit against `raw/full.png` with `python -I tools/compose.py art/<name> out.p
 4. **Expressions**: `python -I tools/expr.py art/<name> prepare` crops the head large; three Flux
    edits of that crop (eyes closed, shout, angry); `expr.py apply <tag> <png>` pastes each back and
    cuts it with the head's own mask, so the variants swap in place.
-5. Load the game: `src/rig.ts` picks `art/<name>/rig.json` up automatically.
+5. `python -I tools/shrink.py art/<name>`: halves the layer PNGs and palettises them, rewriting the
+   rig to match (24 MB of layers for eight characters became 3 MB; the single-file build must stay
+   under the 16 MB artifact limit). Re-cutting with `subtract.py` restores full size; shrink again.
+6. Load the game: `src/rig.ts` picks `art/<name>/rig.json` up automatically.
+
+Status 2026-11-14: all eight units have rigs this way (Reveille still from the original Gemini
+layers). Expressions exist for Reveille, Palisade, Tattoo and Taps; the Choir is expressionless by
+design. The Choir variants each have their own concept and folder (chorister, warden, descant,
+antiphon); a boss can reuse one through `Def.art`.
 
 Older tools kept for reference: `tools/cutout.py` + `tools/autorig.py` / `tools/fitlayer.py` (white
 flood fill and template fitting for layers drawn separately; they were how Reveille was done).
