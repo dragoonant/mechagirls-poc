@@ -54,6 +54,8 @@ class Unit {
   root = new Container(); flip = new Container(); shadow = new Graphics(); bar = new Graphics(); label: Text;
   c: Chibi; home: { x: number; y: number }; facing: number; s: number; guard: number; broken = false;
   hover: number; homeHover: number; trail = false; trailT = 0; jetT = 0; phase = rand(0, 6); lastX: number; hairRot = 0;
+  /** Secondary motion, applied every frame: whole-body lean (rad, + is forward), squash (+ crouch, - stretch), head nod, recoil kick (px). */
+  lean = 0; squash = 0; nod = 0; kick = 0;
   constructor(public d: Def) {
     this.hp = d.hp; this.guard = d.guard ?? 0; this.facing = d.side === 0 ? 1 : -1;
     const dir = this.facing;
@@ -95,7 +97,10 @@ function updateUnits(dt: number) {
     u.flip.y = -u.hover + (u.d.flying ? Math.sin(ph * 0.8) * 6 : 0);
     u.shadow.scale.set(1 - u.hover / 400); u.shadow.alpha = u.flip.alpha;
     c.body.y = bob * 1.5; c.back.y = bob * 2; c.back.rotation = Math.sin(ph * 0.5) * 0.03;
-    c.head.y = -104 + Math.sin(ph + 0.5) * 2.5; c.head.rotation = Math.sin(ph * 0.5) * 0.025;
+    c.head.y = -104 + Math.sin(ph + 0.5) * 2.5; c.head.rotation = Math.sin(ph * 0.5) * 0.025 + u.nod;
+    // whole-body lean from the feet, squash and stretch, recoil; back gear lags the lean
+    c.view.rotation = u.lean; c.view.scale.set(1 + u.squash * 0.55, 1 - u.squash); c.view.x = u.kick; u.kick *= Math.exp(-dt / 55);
+    c.back.rotation -= u.lean * 0.45;
     // hair lags behind movement, the cheap version of Live2D physics
     const vx = dt > 0 ? ((u.root.x - u.lastX) / dt) * 16 * Math.sign(u.flip.scale.x) : 0; u.lastX = u.root.x;
     u.hairRot += (Math.max(-1.1, Math.min(1.1, vx * 0.05)) - u.hairRot) * 0.14;
@@ -232,7 +237,7 @@ async function hit(att: Unit, tgt: Unit, mult: number, o: HitO = {}) {
   if (o.heavy || crit) flash(0xffffff, o.heavy ? 0.75 : 0.35, 180);
   floatText(p.x + rand(-20, 20), p.y - 56 + rand(-10, 10), `${dmg}${crit ? '!' : ''}`, crit ? 0xffe14d : tgt.d.side ? 0xffffff : 0xff9aa5, o.heavy ? 50 : crit ? 42 : o.quiet ? 22 : 32);
   tgt.flip.tint = 0xff7070; wait(100, true).then(() => { tgt.flip.tint = tgt.relieved ? 0xc4cbdb : 0xffffff; });
-  tgt.root.x += dir * (o.quiet ? 3 : o.heavy ? 22 : 12);
+  tgt.root.x += dir * (o.quiet ? 3 : o.heavy ? 22 : 12); flinch(tgt, dir, o.heavy ? 1.4 : o.quiet ? 0.35 : crit ? 1.15 : 0.8);
   if (blocked && tgt.guard <= 0 && !tgt.broken) await shatter(tgt);
   if (tgt.hp <= 0) await kill(tgt);
 }
@@ -281,19 +286,27 @@ async function settle() {
   speedLines(false);
   await Promise.all(units.filter((u) => u.root.visible).map((u) => {
     u.trail = false; u.busy = false; if (!u.relieved) u.flip.scale.x = u.facing * u.s;
-    return Promise.all([tween(u.root, { x: u.home.x, y: u.home.y }, 240, E.io), tween(u, { hover: u.homeHover }, 240, E.io)]);
+    return Promise.all([tween(u.root, { x: u.home.x, y: u.home.y }, 240, E.io), tween(u, { hover: u.homeHover, lean: 0, squash: 0, nod: 0 }, 240, E.io)]);
   }));
 }
+
+/** Tween the unit's secondary pose. settle() brings every unit back to neutral. */
+const pose = (u: Unit, p: { lean?: number; squash?: number; nod?: number }, ms: number, e = E.out) => tween(u, p as Record<string, number>, ms, e);
+const flinch = (u: Unit, dir: number, k: number) => {
+  // away from the attacker: dir is the push direction on screen, facing turns it into the unit's own frame
+  const f = dir * u.facing; u.lean = f * 0.28 * k; u.nod = f * 0.22 * k; u.squash = 0.07 * k; u.kick = -f * 6 * k;
+  tween(u, { lean: 0, nod: 0, squash: 0 }, 300, E.out);
+};
 
 async function melee(att: Unit, tgt0: Unit, skill: string, mult: number) {
   banner(att, skill); att.busy = true;
   const tgt = await cover(tgt0);
   camTo((att.root.x + tgt.root.x) / 2, 350, 1.14, 220);
-  await Promise.all([tween(att.root, { x: att.root.x - att.facing * 28 }, 150), tween(att.c.arm, { rotation: -1.9 }, 150)]);
+  await Promise.all([tween(att.root, { x: att.root.x - att.facing * 28 }, 150), tween(att.c.arm, { rotation: -1.9 }, 150), pose(att, { lean: -0.24, squash: 0.1, nod: -0.14 }, 150)]);
   speedLines(true); sfx.dash(); att.trail = true;
-  await tween(att.root, { x: tgt.root.x - att.facing * 96, y: tgt.root.y }, 115, E.in);
+  await Promise.all([tween(att.root, { x: tgt.root.x - att.facing * 96, y: tgt.root.y }, 115, E.in), pose(att, { lean: 0.4, squash: -0.1, nod: 0.05 }, 115, E.in)]);
   att.trail = false; speedLines(false); sfx.slash();
-  slashArc(tgt.chest.x, tgt.chest.y, att.facing, att.d.look.accent); tween(att.c.arm, { rotation: 0.85 }, 70);
+  slashArc(tgt.chest.x, tgt.chest.y, att.facing, att.d.look.accent); tween(att.c.arm, { rotation: 0.85 }, 70); pose(att, { lean: 0.22, squash: 0.08, nod: 0.2 }, 70); att.kick = 8;
   await hit(att, tgt, mult);
   await wait(230); await settle(); camTo(W / 2, H / 2, 1, 260);
 }
@@ -301,18 +314,19 @@ async function dive(att: Unit, tgt0: Unit, skill: string) {
   banner(att, skill); att.busy = true;
   const tgt = await cover(tgt0);
   camTo(W / 2, 320, 0.94, 240);
-  await Promise.all([tween(att, { hover: 230 }, 260, E.out), tween(att.c.arm, { rotation: 0.6 }, 200), tween(att.root, { x: att.root.x - att.facing * 40 }, 260)]);
+  await pose(att, { squash: 0.14, lean: -0.12, nod: -0.1 }, 110);
+  await Promise.all([tween(att, { hover: 230 }, 260, E.out), tween(att.c.arm, { rotation: 0.6 }, 200), tween(att.root, { x: att.root.x - att.facing * 40 }, 260), pose(att, { squash: -0.12, lean: 0.1, nod: 0.1 }, 260)]);
   await wait(90);
   speedLines(true); sfx.dash(); att.trail = true; camTo(tgt.root.x, 360, 1.18, 150, E.in);
-  await Promise.all([tween(att.root, { x: tgt.root.x - att.facing * 110, y: tgt.root.y }, 150, E.in), tween(att, { hover: tgt.hover + 6 }, 150, E.in)]);
+  await Promise.all([tween(att.root, { x: tgt.root.x - att.facing * 110, y: tgt.root.y }, 150, E.in), tween(att, { hover: tgt.hover + 6 }, 150, E.in), pose(att, { lean: 0.45, squash: -0.14 }, 150, E.in)]);
   att.trail = false; speedLines(false); sfx.slash();
-  ring(tgt.root.x, tgt.root.y, 0xffe9a8, 2.6, 380, 0.3);
+  ring(tgt.root.x, tgt.root.y, 0xffe9a8, 2.6, 380, 0.3); pose(att, { lean: 0.18, squash: 0.16, nod: 0.22 }, 120);
   await hit(att, tgt, 1.12);
   await wait(230); await settle(); camTo(W / 2, H / 2, 1, 260);
 }
 async function gatling(att: Unit, skill: string) {
   banner(att, skill); att.busy = true;
-  camTo(W / 2 + att.facing * 110, 360, 1.1, 260); tween(att.c.arm, { rotation: -0.04 }, 120);
+  camTo(W / 2 + att.facing * 110, 360, 1.1, 260); tween(att.c.arm, { rotation: -0.04 }, 120); pose(att, { lean: -0.16, squash: 0.06, nod: -0.06 }, 160);
   await wait(160);
   for (let i = 0; i < 8; i++) {
     const ts = frontOf(1 - att.d.side); if (!ts.length || over()) break;
@@ -320,7 +334,7 @@ async function gatling(att: Unit, skill: string) {
     sfx.shot(); line(mx, my, t.chest.x + rand(-12, 12), t.chest.y + rand(-22, 22), 0xffe9a0, 3, 90);
     emit(mx, my, { n: 3, color: 0xffe9a0, speed: [150, 420], angle: att.facing > 0 ? 0 : Math.PI, spread: 0.6, life: 110, len: 20, size: 5, add: true });
     emit(att.root.x + att.facing * 10, my, { n: 1, color: 0xd9b96a, speed: [160, 300], angle: att.facing > 0 ? -2.2 : -0.9, spread: 0.3, life: 700, len: 8, size: 4, grav: 1100, spin: true });
-    att.root.x = att.home.x - att.facing * rand(3, 8);
+    att.root.x = att.home.x - att.facing * rand(3, 8); att.kick = -9; att.nod = -0.06 - Math.random() * 0.06;
     await hit(att, t, 0.34, { quiet: true });
     await wait(58);
   }
@@ -328,7 +342,7 @@ async function gatling(att: Unit, skill: string) {
 }
 async function repair(att: Unit, tgt: Unit) {
   banner(att, 'Field Repair'); att.busy = true;
-  camTo((att.root.x + tgt.root.x) / 2, 370, 1.16, 240); tween(att.c.arm, { rotation: -0.9 }, 160);
+  camTo((att.root.x + tgt.root.x) / 2, 370, 1.16, 240); tween(att.c.arm, { rotation: -0.9 }, 160); pose(att, { lean: 0.14, nod: 0.14 }, 220);
   await wait(220); sfx.heal();
   const p = tgt.chest;
   line(att.root.x - 46 * att.facing, att.root.y - 150, p.x, p.y, 0x7dffb8, 4, 380);
@@ -341,8 +355,8 @@ async function repair(att: Unit, tgt: Unit) {
 async function bolt(att: Unit, tgt0: Unit, skill: string, color: number, mult: number) {
   banner(att, skill); att.busy = true;
   const tgt = await cover(tgt0);
-  camTo((att.root.x + tgt.root.x) / 2, 360, 1.08, 220); tween(att.c.arm, { rotation: -0.5 }, 160);
-  await wait(240); sfx.beam();
+  camTo((att.root.x + tgt.root.x) / 2, 360, 1.08, 220); tween(att.c.arm, { rotation: -0.5 }, 160); pose(att, { lean: -0.1, squash: 0.04, nod: -0.08 }, 160);
+  await wait(240); sfx.beam(); pose(att, { lean: 0.18, squash: -0.03, nod: 0.12 }, 90); att.kick = 6;
   const from = att.d.look.weapon === 'drone' ? { x: att.root.x + 34 * att.facing, y: att.root.y - 165 } : { x: att.root.x + att.facing * 14, y: att.root.y - 140 * att.s };
   line(from.x, from.y, tgt.chest.x, tgt.chest.y, color, 6, 240); ring(from.x, from.y, color, 1, 240);
   await hit(att, tgt, mult);
@@ -351,7 +365,7 @@ async function bolt(att: Unit, tgt0: Unit, skill: string, color: number, mult: n
 async function hymn(att: Unit) {
   banner(att, 'Hymn of Stillness'); att.busy = true; letterbox(true);
   const hx = att.root.x, hy = att.root.y - 148 * att.s;
-  await Promise.all([camTo(hx - 60, hy + 60, 1.45, 320), tween(att.c.arm, { rotation: -0.55 }, 300)]);
+  await Promise.all([camTo(hx - 60, hy + 60, 1.45, 320), tween(att.c.arm, { rotation: -0.55 }, 300), pose(att, { lean: -0.1, nod: -0.18, squash: -0.03 }, 300)]);
   sfx.beam();
   for (let i = 0; i < 3; i++) { ring(hx, hy, 0xffe9a8, 3 + i, 700, 0.35); await wait(130); }
   flash(0xfff3c4, 0.4, 300);
@@ -373,10 +387,10 @@ async function daybreak(att: Unit) {
   for (let i = 0; i < 3 && tgt; i++) {
     const far = i % 2 === 0 ? 1 : -1;
     camTo(tgt.root.x, 350, 1.22 + i * 0.05, 140, E.out);
-    att.c.arm.rotation = -1.9; att.trail = true; sfx.dash(); speedLines(true);
+    att.c.arm.rotation = -1.9; att.trail = true; sfx.dash(); speedLines(true); att.lean = -0.2; att.squash = -0.1;
     await tween(att.root, { x: tgt.root.x + far * 104, y: tgt.root.y + (i - 1) * 8 }, 95, E.in);
     att.flip.scale.x = -far * att.s; sfx.slash();
-    slashArc(tgt.chest.x, tgt.chest.y, far, att.d.look.accent, 1.15); tween(att.c.arm, { rotation: 0.85 }, 60);
+    slashArc(tgt.chest.x, tgt.chest.y, far, att.d.look.accent, 1.15); tween(att.c.arm, { rotation: 0.85 }, 60); pose(att, { lean: 0.3, squash: 0.08, nod: 0.2 }, 60); att.kick = 8;
     await hit(att, tgt, 0.55);
     await wait(80);
     if (!tgt.alive) tgt = over() ? undefined! : choose();
