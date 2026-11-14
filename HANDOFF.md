@@ -158,6 +158,8 @@ Suggested order, each step ending in something the owner can open:
   real bug shows up.
 - Each stage should end in something visible, with a note on what to try.
 
+**Artifact gotcha (fixed 2026-11-14):** the artifact viewer's Content Security Policy refuses `fetch()` of `data:` URLs, which is how PixiJS loads textures by default, so every inlined layer failed and units were invisible in the published build (fine on localhost). `preloadArt()` in `src/rig.ts` now forces `<img>` loading (`Assets.setPreferences({ preferCreateImageBitmap: false, preferWorkers: false })`) and `riggedChibi` falls back to the drawn placeholder if a layer is missing. Any other asset load in the artifact must go through `<img>`/`Image`, never `fetch`. Test a build under the same policy by wrapping `dist/artifact.html` in a page with `<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src 'self' data: blob:">` and serving it locally.
+
 ## Still open
 
 - Names and designs for the Bulwark, Gunner and Tender in the starting squad (Palisade, Tattoo and
