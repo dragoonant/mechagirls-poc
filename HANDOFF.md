@@ -5,9 +5,12 @@ Written 2026-11-13, updated 2026-11-14. All decisions below were confirmed by th
 ## Where things stand
 
 The first playable (step 1 below) is built and lives in this repo: a squad-vs-squad auto-battle
-with the full camera/impact choreography. Reveille now uses generated, code-rigged art (step 2
-done 2026-11-14 on the Windows PC); the other seven units are still shape placeholders. It was first written on
-the owner's MacBook outside git, then moved here. The style reference image
+with the full camera/impact choreography. All eight units use generated, code-rigged art (done
+2026-11-14 on the Windows PC): Reveille humanoid, the rest with the owner's non-humanoid body types
+(tank-bucket Palisade, bird-walker Tattoo, hover-sled Taps, thin-framed Chorister, barrel-bodied Warden,
+jet Descant, winged Antiphon). A private playtest build is published as a Claude artifact:
+https://claude.ai/artifact/PcK4S3Xr9RCNem7jJF2Y3e (republish `dist/artifact.html` to that url after
+`npm run build`). The game was first written on the owner's MacBook outside git, then moved here. The style reference image
 (`reference/style-reference-vanguard.webp`) is still only on the MacBook and should be copied into
 `reference/` when convenient.
 
@@ -40,8 +43,11 @@ Code map:
 - `src/rig.ts`: loads `art/<name>/rig.json` and the cut-out layers into the same five parts, with
   expression swaps (blink, shout, angry) used by the idle loop and the cut-in. `makeChibi` in
   `main.ts` picks it over the placeholder whenever the art exists.
-- `art/reveille/`: the layers, `raw/` Gemini originals, `rig.json`; `tools/cutout.py` and
-  `tools/compose.py` (Python, Pillow + numpy) cut out and preview. Run sheet: `art/ART-PIPELINE.md`.
+- `art/<name>/`: shrunk layers + `rig.json`; `raw/` holds the Gemini concept and the Flux removal
+  edits they were cut from; `flux/` the candidates. Tools (Python, Pillow + numpy + scipy + OpenCV):
+  `tools/flux-gen.mjs` drives the local Flux Studio, `tools/subtract.py` cuts layers by difference,
+  `tools/expr.py` makes expressions, `tools/shrink.py` halves them for the build, `tools/compose.py`
+  previews a rig. Run sheet with the whole recipe: `art/ART-PIPELINE.md`.
 - `src/engine.ts`: game clock, tweens, tiny synth sound effects.
 - `scripts/make-artifact.mjs`: strips the Vite single-file build down to the fragment the Artifact
   publisher expects.
@@ -69,7 +75,7 @@ characters, art, music or maps.
 | Platform | Web browser, TypeScript + PixiJS/WebGL. Can be wrapped for desktop later. |
 | Character animation | Live2D *look*, not real Cubism. Each girl is generated as separated layers and rigged in code (mesh deformation, hair/skirt physics, blinking, breathing, weapon sway, attack poses). |
 | Art source | Google Gemini, driven by Claude in Chrome on the owner's Windows PC where Google is signed in. Approved by the owner. |
-| Art style | Mecha girls about 2.5 heads tall (head about two fifths of the height) matching the reference image: heavy detailed dark gunmetal armour, glowing accents, clean black outline, white background. Prompts describe the figure in measurements, never style labels. |
+| Art style | Girl heads about the size of a 2.5-heads-tall figure on machine bodies that are not humanoid (owner's call 2026-11-14, after the chart of mecha body types): heavy detailed armour, glowing accents, clean black outline, white background. Prompts describe the figure in measurements, never style labels. Concepts in Gemini, layers via local Flux removal edits. |
 | World | Post-collapse androids, bittersweet and mysterious (below). |
 | Terms | Vigils, the Choir, the Hymn, Reveille: all approved. |
 | Permadeath | Yes. Freed Vigils can be permanently lost. |
