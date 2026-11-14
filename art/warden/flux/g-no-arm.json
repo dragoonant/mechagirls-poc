@@ -1,0 +1,23 @@
+{
+ "job": "20261114093612-ee54e3",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the arm on the viewer's left together with the huge tower shield it carries, and paint in what was behind it so the figure looks natural without it. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 1497873772,
+  "imageNames": [
+   "flux-20261114093612-ee54e3-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the arm on the viewer's left together with the huge tower shield it carries, and paint in what was behind it so the figure looks natural without it. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\warden\\flux\\g-no-arm-1.png"
+ ]
+}

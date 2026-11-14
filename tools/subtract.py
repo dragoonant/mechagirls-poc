@@ -107,7 +107,12 @@ def biggest(m, n_keep=3):
     top = np.argsort(sizes)[::-1][:n_keep] + 1
     return np.isin(lab, top)
 
-crops["body"] = save_layer("body", body, nonwhite(body) & ~ndimage.binary_dilation(m_head, iterations=2))
+def drop_specks(m, min_px=300):
+    lab, n = ndimage.label(m)
+    if not n: return m
+    sizes = ndimage.sum(m, lab, range(1, n + 1))
+    return np.isin(lab, [i + 1 for i, sz in enumerate(sizes) if sz >= min_px])
+crops["body"] = save_layer("body", body, drop_specks(nonwhite(body) & ~ndimage.binary_dilation(m_head, iterations=2)))
 m_head = biggest(m_head, 2)
 crops["head"] = save_layer("head", full, m_head)
 Image.fromarray((m_head * 255).astype(np.uint8)).save(os.path.join(raw, "head-mask.png"))  # for tools/expr.py

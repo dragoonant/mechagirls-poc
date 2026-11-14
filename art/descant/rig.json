@@ -1,0 +1,75 @@
+{
+  "name": "descant",
+  "stageHeight": 190.0,
+  "armRest": 0,
+  "order": [
+    "back",
+    "hairBack",
+    "body",
+    "head",
+    "arm"
+  ],
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "scale": 0.2346,
+      "pivot": [
+        387,
+        229
+      ],
+      "pos": [
+        0.0,
+        -49.5
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "scale": 0.2346,
+      "pivot": [
+        336,
+        458
+      ],
+      "pos": [
+        11.1,
+        -82.6
+      ]
+    },
+    "arm": {
+      "file": "arm.png",
+      "scale": 0.2346,
+      "pivot": [
+        338,
+        31
+      ],
+      "pos": [
+        -54.1,
+        -59.7
+      ]
+    },
+    "hairBack": {
+      "file": "hair-back.png",
+      "scale": 0.2346,
+      "pivot": [
+        302,
+        0
+      ],
+      "pos": [
+        5.2,
+        -101.6
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "scale": 0.2346,
+      "pivot": [
+        380,
+        176
+      ],
+      "pos": [
+        2.8,
+        -60.3
+      ]
+    }
+  },
+  "expressions": {}
+}

@@ -1,0 +1,23 @@
+{
+ "job": "20261114093732-f0d0de",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her entire head, all of her hair and the halo, and paint in the white background and the armour collar behind them so the body stands headless with a clean cut at the neck. Keep the body and everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2159184414,
+  "imageNames": [
+   "flux-20261114093732-f0d0de-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her entire head, all of her hair and the halo, and paint in the white background and the armour collar behind them so the body stands headless with a clean cut at the neck. Keep the body and everything else exactly the same, same size and position.",
+ "images": [
+  "art\\chorister\\flux\\g-no-head-1.png"
+ ]
+}

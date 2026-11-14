@@ -1,0 +1,26 @@
+{
+ "job": "20261114091640-89d77b",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Same art style, same head size and same rendering as the reference image, but a completely different character and a completely different, non-humanoid body: remove the sword, the wing guns, the human legs and arms entirely. Character design of a mecha girl, full body. The girl's head is the same size it would be on a 2.5-heads-tall figure, with very large eyes, and the machine body below it is NOT humanoid. Body type: a jet-fighter form in ivory armour with old-gold trim and glowing warm gold lights, flying: the girl's armoured torso and head emerge from the nose of a sleek aircraft body with swept-back wings and thruster tails, no legs at all. Long straight white-silver hair streams back, glowing solid gold pupil-less eyes, an expressionless face, a thin floating golden halo. The right hand, on the viewer's left, holds a long slender lance with a glowing gold tip pointing forward and down. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left. Plain pure white background, no shadow on the ground, the whole machine in frame with margin, nothing cropped, wordless and untitled.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 4,
+  "seed": 1537386744,
+  "imageNames": [
+   "flux-20261114091640-89d77b-0.png"
+  ]
+ },
+ "prompt": "Same art style, same head size and same rendering as the reference image, but a completely different character and a completely different, non-humanoid body: remove the sword, the wing guns, the human legs and arms entirely. Character design of a mecha girl, full body. The girl's head is the same size it would be on a 2.5-heads-tall figure, with very large eyes, and the machine body below it is NOT humanoid. Body type: a jet-fighter form in ivory armour with old-gold trim and glowing warm gold lights, flying: the girl's armoured torso and head emerge from the nose of a sleek aircraft body with swept-back wings and thruster tails, no legs at all. Long straight white-silver hair streams back, glowing solid gold pupil-less eyes, an expressionless face, a thin floating golden halo. The right hand, on the viewer's left, holds a long slender lance with a glowing gold tip pointing forward and down. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left. Plain pure white background, no shadow on the ground, the whole machine in frame with margin, nothing cropped, wordless and untitled.",
+ "images": [
+  "art\\descant\\flux\\nh-a-1.png",
+  "art\\descant\\flux\\nh-a-2.png",
+  "art\\descant\\flux\\nh-a-3.png",
+  "art\\descant\\flux\\nh-a-4.png"
+ ]
+}

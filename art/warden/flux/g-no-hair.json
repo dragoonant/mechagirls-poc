@@ -1,0 +1,23 @@
+{
+ "job": "20261114093619-8ed378",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove only the long hair that falls behind and beside her head and body, keeping the fringe, the hair on top of her head, her face and the head armour exactly the same, and paint in the armour and white background behind. Same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3155200563,
+  "imageNames": [
+   "flux-20261114093619-8ed378-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove only the long hair that falls behind and beside her head and body, keeping the fringe, the hair on top of her head, her face and the head armour exactly the same, and paint in the armour and white background behind. Same size and position.",
+ "images": [
+  "art\\warden\\flux\\g-no-hair-1.png"
+ ]
+}

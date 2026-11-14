@@ -1,0 +1,23 @@
+{
+ "job": "20261114093903-19ec65",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the swept-back wings and the twin thruster tails of the aircraft body behind her, and paint in what was behind it. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 1288748611,
+  "imageNames": [
+   "flux-20261114093903-19ec65-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the swept-back wings and the twin thruster tails of the aircraft body behind her, and paint in what was behind it. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\descant\\flux\\g-no-back-1.png"
+ ]
+}

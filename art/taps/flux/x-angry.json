@@ -1,0 +1,23 @@
+{
+ "job": "20261114094141-08dba5",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: keep everything identical, same size and position, but give her a fierce angry expression: brows slanted hard down toward the nose, eyes narrowed and intense, mouth closed in a tight grimace with gritted teeth just visible.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2932781694,
+  "imageNames": [
+   "flux-20261114094141-08dba5-0.png"
+  ]
+ },
+ "prompt": "Edit this image: keep everything identical, same size and position, but give her a fierce angry expression: brows slanted hard down toward the nose, eyes narrowed and intense, mouth closed in a tight grimace with gritted teeth just visible.",
+ "images": [
+  "art\\taps\\flux\\x-angry-1.png"
+ ]
+}

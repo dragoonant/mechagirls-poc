@@ -1,0 +1,23 @@
+{
+ "job": "20261114093937-22b14d",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her head, all her hair and the halo, remove her right arm on the viewer's left together with the long lance it holds, and remove the swept-back wings and the twin thruster tails of the aircraft body behind her, painting in the armour, the collar and the white background behind them. Keep the rest of the body exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 403125805,
+  "imageNames": [
+   "flux-20261114093937-22b14d-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her head, all her hair and the halo, remove her right arm on the viewer's left together with the long lance it holds, and remove the swept-back wings and the twin thruster tails of the aircraft body behind her, painting in the armour, the collar and the white background behind them. Keep the rest of the body exactly the same, same size and position.",
+ "images": [
+  "art\\descant\\flux\\g-body-1.png"
+ ]
+}

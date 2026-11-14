@@ -1,0 +1,23 @@
+{
+ "job": "20261114093821-d2b1b4",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her right arm on the viewer's left together with the long lance it holds, and paint in what was behind it so the figure looks natural without it. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2588516276,
+  "imageNames": [
+   "flux-20261114093821-d2b1b4-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her right arm on the viewer's left together with the long lance it holds, and paint in what was behind it so the figure looks natural without it. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\descant\\flux\\g-no-arm-1.png"
+ ]
+}

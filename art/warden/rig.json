@@ -1,0 +1,62 @@
+{
+  "name": "warden",
+  "stageHeight": 190.0,
+  "armRest": 0,
+  "order": [
+    "hairBack",
+    "body",
+    "head",
+    "arm"
+  ],
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "scale": 0.1947,
+      "pivot": [
+        412,
+        408
+      ],
+      "pos": [
+        0.0,
+        -73.4
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "scale": 0.1947,
+      "pivot": [
+        176,
+        501
+      ],
+      "pos": [
+        -11.7,
+        -92.6
+      ]
+    },
+    "arm": {
+      "file": "arm.png",
+      "scale": 0.1947,
+      "pivot": [
+        235,
+        41
+      ],
+      "pos": [
+        -55.8,
+        -94.8
+      ]
+    },
+    "hairBack": {
+      "file": "hair-back.png",
+      "scale": 0.1947,
+      "pivot": [
+        100,
+        0
+      ],
+      "pos": [
+        -24.2,
+        -117.2
+      ]
+    }
+  },
+  "expressions": {}
+}
