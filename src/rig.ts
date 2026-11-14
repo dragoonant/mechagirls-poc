@@ -31,15 +31,24 @@ const urlFor = (name: string, file: string) => urls[file.startsWith('../') ? `..
 /** True when generated art exists for this character. */
 export const hasArt = (name: string) => !!rigFor(name);
 
-/** Load every layer texture up front so building a rig is synchronous. */
+/** Load every layer texture up front so building a rig is synchronous.
+ *  The single-file build inlines the PNGs as data: URLs, and the artifact sandbox's Content Security
+ *  Policy refuses fetch() of those (connect-src), which is how PixiJS loads textures by default. Plain
+ *  <img> loading is allowed (img-src data:), so force that path. Failures are logged, not fatal: a unit
+ *  whose layers are missing falls back to the drawn placeholder (see riggedChibi). */
 export async function preloadArt() {
+  Assets.setPreferences({ preferCreateImageBitmap: false, preferWorkers: false });
   const list = Object.values(urls).filter((u) => !u.includes('/raw/'));
-  if (list.length) await Assets.load(list);
+  const results = await Promise.allSettled(list.map((u) => Assets.load<Texture>(u)));
+  const failed = results.filter((r) => r.status === 'rejected').length;
+  if (failed) console.warn(`art: ${failed}/${list.length} layers failed to load`, (results.find((r) => r.status === 'rejected') as PromiseRejectedResult | undefined)?.reason);
 }
 
 export function riggedChibi(name: string): Rigged | undefined {
   const rig = rigFor(name);
   if (!rig) return undefined;
+  // every layer must have loaded, otherwise the placeholder is better than an invisible unit
+  if (!rig.order.every((k) => Assets.cache.has(urlFor(name, rig.parts[k].file)))) return undefined;
   const view = new Container(), back = new Container(), hair = new Container(), body = new Container(), head = new Container(), arm = new Container();
   const by = { back, hairBack: hair, body, head, arm };
   view.addChild(back, hair, body, head, arm);
