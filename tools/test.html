@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#6d7fa8">
+<canvas id=c width=1800 height=900></canvas>
+<script src="../src/core.js"></script><script src="../src/rig.js"></script><script src="../src/art.js"></script>
+<script src="../src/girl.js"></script><script src="../src/char.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const glr = new MG.GLR(); glr.resize(cv.width, cv.height);
+const tw = new MG.Tweens();
+const poses = (q.get('poses') || 'rest,idle').split(',');
+const z = +(q.get('z') || 1.1), n = poses.length * 2;
+let i = 0;
+const vs = (q.get('v') || 'lancer,siege').split(','); const n2 = poses.length * vs.length;
+for (const v of vs) for (const p of poses) {
+  const ch = new MG.Char(glr, v, tw); ch.setPose(p); ch.hover = 0;
+  ch.x = 0; ch.y = 0;
+  for (let k = 0; k < 40; k++) ch.update(1 / 60);
+  const cx = (i + 0.5) * cv.width / n2 - (q.get('ox') || 0) * z, cy = +(q.get('cy') || 800);
+  const cam = [z, 0, 0, z, cx, cy];
+  ch.draw(ctx, cam);
+  if (q.get('dbg')) { ctx.save(); ctx.setTransform(...cam); ch.rig.debug(ctx, 0.6); ctx.restore(); }
+  i++;
+}
+document.title = 'ready';
+</script>
