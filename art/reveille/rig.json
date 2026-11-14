@@ -1,0 +1,79 @@
+{
+  "name": "reveille",
+  "stageHeight": 190,
+  "order": [
+    "back",
+    "hairBack",
+    "body",
+    "head",
+    "arm"
+  ],
+  "parts": {
+    "back": {
+      "file": "back.png",
+      "scale": 0.225,
+      "pivot": [
+        353,
+        246
+      ],
+      "pos": [
+        2,
+        -112
+      ]
+    },
+    "hairBack": {
+      "file": "hair-back.png",
+      "scale": 0.144,
+      "pivot": [
+        387,
+        11
+      ],
+      "pos": [
+        14,
+        -180
+      ]
+    },
+    "body": {
+      "file": "body.png",
+      "scale": 0.135,
+      "pivot": [
+        291,
+        486
+      ],
+      "pos": [
+        0,
+        -62
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "scale": 0.1,
+      "pivot": [
+        381,
+        728
+      ],
+      "pos": [
+        0,
+        -117
+      ]
+    },
+    "arm": {
+      "file": "arm.png",
+      "scale": 0.19,
+      "pivot": [
+        370,
+        45
+      ],
+      "pos": [
+        -30,
+        -98
+      ]
+    }
+  },
+  "expressions": {
+    "eyesClosed": "head-eyes-closed.png",
+    "mouthOpen": "head-mouth-open.png",
+    "angry": "head-angry.png"
+  },
+  "armRest": -0.8
+}

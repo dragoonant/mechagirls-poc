@@ -1,7 +1,7 @@
 # Art pipeline: Gemini layers to code-rigged "Live2D look"
 
 This is the run sheet for the art step. It has to run from a Claude Code session on one of
-Anthony's own computers (Claude Desktop app, or `claude remote-control` in this folder), with
+the owner's own computers (Claude Desktop app, or `claude remote-control` in this folder), with
 Chrome open, the Claude extension connected, and Google signed in. Cloud sessions cannot reach
 Chrome. Say:
 
@@ -11,12 +11,16 @@ Chrome. Say:
 
 Match `reference/style-reference-vanguard.webp` (copy it from the MacBook if missing):
 
-> SD chibi mecha girl, roughly 2.5 heads tall, very large head and eyes, small body. Heavy,
+> Character design of a mecha girl, full body. Proportions: roughly 2.5 heads tall, the head
+> about two fifths of the total height, very large head and very large eyes, compact body. Heavy,
 > dense dark gunmetal mechanical armour with layered panels, cables, bolts and vents. Glowing
 > accent lights. Clean thick near-black outline, flat cel shading with one hard shadow tone and a
 > bevelled rim light on armour. Three-quarter view facing the viewer's left, feet together,
 > neutral standing pose. Plain pure white background, no shadow on the ground, full body in
-> frame with margin, nothing cropped.
+> frame with margin, nothing cropped. Square image at the largest size.
+
+Describe the figure in measurements like this. Do not use style labels (the owner's standing rule):
+no "chibi", "SD", "super-deformed", "cute", "toy" or "cartoony" in any prompt.
 
 Ask for a square or portrait image at the largest size Gemini offers. Always generate the full
 character first, approve it, then generate the layers *from that approved image* ("same
@@ -41,16 +45,37 @@ Extra small images for animation, same style, isolated on white:
 - `mouth-open.png` (for the cut-in shout)
 - `face-angry.png` (brows and eyes for the signature move)
 
-Cut-out: remove the white with a flood fill from the corners plus a 1px feather, save PNG with
-alpha, trim to content, and write the pivot in pixels into `art/<name>/rig.json`:
+Cut-out: `python -I tools/cutout.py art/<name>` (Pillow + numpy) flood-fills the white from the
+corners with a 1 px feather, trims each layer and writes `crops.json`. Expression variants named
+`head-*.png` are cropped with the head's box so they swap in place. Then write `rig.json`:
 
 ```json
-{ "scale": 0.22, "parts": { "back": [210, 160], "hairBack": [240, 60], "body": [240, 420],
-  "head": [240, 300], "arm": [300, 330] } }
+{ "name": "reveille", "stageHeight": 190, "armRest": -0.8,
+  "order": ["back", "hairBack", "body", "head", "arm"],
+  "parts": { "head": { "file": "head.png", "scale": 0.1, "pivot": [381, 728], "pos": [0, -117] }, "...": {} },
+  "expressions": { "eyesClosed": "head-eyes-closed.png", "mouthOpen": "head-mouth-open.png", "angry": "head-angry.png" } }
 ```
 
-`scale` maps the image's pixels to the 1280x720 stage so the girl is about 190 px tall, the
-height of the placeholder.
+Each layer is generated at its own zoom, so every part has its own `scale` (layer pixels to stage
+pixels), a `pivot` in trimmed-layer pixels and a `pos` on the stage (origin between the feet, art
+facing the viewer's left; the loader mirrors it to face right). `armRest` pre-rotates the arm so
+container rotation 0 points the weapon forward, which is what the choreography assumes. Preview
+the fit against `raw/full.png` with `python -I tools/compose.py art/<name> out.png` and adjust.
+`src/rig.ts` loads it; `makeChibi` in `src/main.ts` uses it whenever `art/<name>/rig.json` exists.
+
+## What worked for Reveille (2026-11-14)
+
+- One Gemini chat (Pro, image generation) per character; full body first, then each layer as
+  "Same character, same colours, same proportions, same three-quarter angle and same scale as the
+  first full-body image: generate an image of ONLY ...". Back gear, back hair, body and head came
+  out right first time. The body kept both arms; the weapon-arm layer draws over the extra one.
+- Gemini would not draw a detached arm on request (it drew the whole character twice). What worked:
+  ask for the headless body with the sword, then "Edit this last image: erase ... keep ONLY the right
+  arm and the greatsword". Edits of an image keep its scale and position exactly, so the three
+  expressions were made as edits of the head image and share its crop pixel for pixel.
+- Gemini's download button is not needed: the images are `blob:` URLs, so a canvas copy and an
+  anchor download from page script fetches each one. Raw 1024x1024 PNGs are kept in `raw/`.
+- Whole character: about 12 prompts, 25 minutes.
 
 ## Characters, in order
 

@@ -1,12 +1,13 @@
 # Handoff: *Hold Until Relieved* (mecha-girl tactics game)
 
-Written 2026-11-13, updated 2026-11-14. All decisions below were confirmed by Anthony.
+Written 2026-11-13, updated 2026-11-14. All decisions below were confirmed by the owner.
 
 ## Where things stand
 
 The first playable (step 1 below) is built and lives in this repo: a squad-vs-squad auto-battle
-with placeholder shape art and the full camera/impact choreography. It was first written on
-Anthony's MacBook outside git, then moved here. The style reference image
+with the full camera/impact choreography. Reveille now uses generated, code-rigged art (step 2
+done 2026-11-14 on the Windows PC); the other seven units are still shape placeholders. It was first written on
+the owner's MacBook outside git, then moved here. The style reference image
 (`reference/style-reference-vanguard.webp`) is still only on the MacBook and should be copied into
 `reference/` when convenient.
 
@@ -19,8 +20,13 @@ npm run build    # typecheck + single-file build in dist/, plus dist/artifact.ht
 Code map:
 
 - `src/main.ts`: battle scene, squads, turn order, choreography, HUD, endings.
-- `src/chibi.ts`: placeholder SD mecha girl drawn from shapes, split into the parts the generated
-  art will use (back gear, back hair, body, head, weapon arm) so the rig carries over.
+- `src/chibi.ts`: placeholder mecha girl drawn from shapes, split into the parts the generated
+  art uses (back gear, back hair, body, head, weapon arm) so the rig carries over.
+- `src/rig.ts`: loads `art/<name>/rig.json` and the cut-out layers into the same five parts, with
+  expression swaps (blink, shout, angry) used by the idle loop and the cut-in. `makeChibi` in
+  `main.ts` picks it over the placeholder whenever the art exists.
+- `art/reveille/`: the layers, `raw/` Gemini originals, `rig.json`; `tools/cutout.py` and
+  `tools/compose.py` (Python, Pillow + numpy) cut out and preview. Run sheet: `art/ART-PIPELINE.md`.
 - `src/engine.ts`: game clock, tweens, tiny synth sound effects.
 - `scripts/make-artifact.mjs`: strips the Vite single-file build down to the fragment the Artifact
   publisher expects.
@@ -47,8 +53,8 @@ characters, art, music or maps.
 |---|---|
 | Platform | Web browser, TypeScript + PixiJS/WebGL. Can be wrapped for desktop later. |
 | Character animation | Live2D *look*, not real Cubism. Each girl is generated as separated layers and rigged in code (mesh deformation, hair/skirt physics, blinking, breathing, weapon sway, attack poses). |
-| Art source | Google Gemini, driven by Claude in Anthony's Chrome where he is signed in. He approved this. |
-| Art style | SD/chibi mecha girls matching the reference image: big head, small body, heavy detailed dark gunmetal armour, glowing accents, clean black outline, white background. |
+| Art source | Google Gemini, driven by Claude in Chrome on the owner's Windows PC where Google is signed in. Approved by the owner. |
+| Art style | Mecha girls about 2.5 heads tall (head about two fifths of the height) matching the reference image: heavy detailed dark gunmetal armour, glowing accents, clean black outline, white background. Prompts describe the figure in measurements, never style labels. |
 | World | Post-collapse androids, bittersweet and mysterious (below). |
 | Terms | Vigils, the Choir, the Hymn, Reveille: all approved. |
 | Permadeath | Yes. Freed Vigils can be permanently lost. |
@@ -103,18 +109,20 @@ Squads fight automatically; the camera is directed like an action anime:
 One squad-vs-squad auto-battle in the drowned shipyards: Reveille's squad of four (Vanguard,
 Bulwark, Gunner, Tender) against a Choir patrol.
 
-Suggested order, each step ending in something Anthony can open:
+Suggested order, each step ending in something the owner can open:
 
 1. ~~Scaffold Vite + TypeScript + PixiJS; battle scene running with placeholder shapes and the full
    camera/impact choreography.~~ Done. Reveille, Palisade (Bulwark), Tattoo (Gunner) and Taps
    (Tender) against a Choir patrol led by Antiphon, with Chorister, Warden and Descant. The three
    squadmate names and the Choir names are placeholders.
-2. Generate Reveille's layered parts in Gemini (hair front/back, head, face parts, torso, arms,
-   legs, skirt, sword, wing gatlings), cut them out, rig her, drop her into the scene.
+2. ~~Generate Reveille's layered parts in Gemini, cut them out, rig her, drop her into the
+   scene.~~ Done 2026-11-14: five layers plus three head expressions, rigged in `src/rig.ts`,
+   blinking in the idle loop, angry face and shout on the RELIEF ORDER cut-in. The body layer kept
+   both arms (the weapon arm draws over the spare one); fine at game scale, re-roll if it shows.
 3. Generate and rig the other three squad members and the Choir enemies (shared halo motif).
 4. Signature-move cut-ins, sound, polish.
 
-## Working preferences (Anthony)
+## Working preferences (owner)
 
 - Playable first: get something clickable in front of him early, then iterate.
 - No big test suites or long verification loops. Typecheck plus one smoke test is enough unless a
@@ -130,4 +138,6 @@ Suggested order, each step ending in something Anthony can open:
 - Balance: after the first run enemy health was raised and the gatling burst shortened so fights
   last longer.
 - Art generation needs Chrome with the Claude extension, signed in to Google, so it has to run from
-  a session on one of Anthony's own computers, not a cloud session.
+  a session on one of the owner's own computers (the Windows PC worked), not a cloud session.
+- The style reference image is still only on the MacBook; Reveille was generated from the written
+  style block alone and the owner should confirm she matches the reference.

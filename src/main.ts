@@ -2,6 +2,7 @@ import 'pixi.js/unsafe-eval';
 import { Application, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import { E, clock, tween, wait, tick, clearTweens, rand, pick, sfx, initAudio, setMuted, muted } from './engine';
 import { drawChibi, type Chibi, type Look } from './chibi';
+import { riggedChibi, preloadArt, blink, type Rigged } from './rig';
 
 const W = 1280, H = 720;
 const FONT = '"Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif';
@@ -28,6 +29,9 @@ const ROSTER: Def[] = [
   { name: 'Descant', title: 'Choir Lance', cls: 'Lance', side: 1, row: 1, lane: 0, hp: 110, atk: 34, def: 8, spd: 28, flying: true, look: choirLook('lance') },
   { name: 'Antiphon', title: 'Cantor', cls: 'Cantor', side: 1, row: 1, lane: 1, hp: 160, atk: 30, def: 10, spd: 16, leader: true, look: choirLook('staff') },
 ];
+/** Generated, rigged art when art/<name>/rig.json exists, else the shape placeholder. */
+const makeChibi = (d: Def): Chibi => riggedChibi(d.name) ?? drawChibi(d.look);
+const asRigged = (c: Chibi): Rigged | undefined => ('setFace' in c ? (c as Rigged) : undefined);
 const ARM_BASE: Record<string, number> = { sword: 0.35, shield: 0, gatling: 0.05, lance: -0.08, staff: 0, drone: 0.1 };
 
 // ---------------------------------------------------------------- stage
@@ -55,7 +59,7 @@ class Unit {
     const dir = this.facing;
     this.home = { x: W / 2 - dir * (d.row === 0 ? 200 : 385) - dir * (d.lane ? 34 : 0), y: d.lane ? 598 : 492 };
     this.s = d.lane ? 1.1 : 1; this.homeHover = this.hover = d.flying ? 52 : 0;
-    this.c = drawChibi(d.look);
+    this.c = makeChibi(d);
     this.shadow.ellipse(0, 0, 40, 10).fill({ color: 0x000000, alpha: 0.4 });
     this.flip.addChild(this.c.view); this.flip.scale.set(dir * this.s, this.s);
     this.label = mkText(d.name.toUpperCase(), 13, d.side ? CHOIR : ALLY, { fontStyle: 'normal', letterSpacing: 2 });
@@ -97,6 +101,7 @@ function updateUnits(dt: number) {
     u.hairRot += (Math.max(-1.1, Math.min(1.1, vx * 0.05)) - u.hairRot) * 0.14;
     c.hair.y = c.head.y; c.hair.rotation = u.hairRot + Math.sin(ph * 0.75) * 0.05;
     if (!u.busy && live && !u.relieved) c.arm.rotation += (ARM_BASE[u.d.look.weapon] + Math.sin(ph * 0.9) * 0.04 - c.arm.rotation) * Math.min(1, dt / 110);
+    const rg = asRigged(c); if (rg && live) blink(rg, dt);
     c.drones.forEach((d, i) => { d.y = -150 - i * 10 + Math.sin(ph * 1.3 + i * 2) * 7; d.rotation = Math.sin(ph + i) * 0.1; });
     if (u.trail && (u.trailT -= dt) <= 0) { u.trailT = 28; ghost(u); }
     if (u.d.flying && u.alive && (u.jetT -= dt) <= 0) {
@@ -133,7 +138,7 @@ const sparks = (x: number, y: number, color: number, n: number, dir = 0) =>
   emit(x, y, { n, color, speed: [200, 720], angle: dir > 0 ? 0 : dir < 0 ? Math.PI : 0, spread: dir ? 1.1 : Math.PI, life: 300, len: 16, size: 3, grav: 500, add: true });
 
 function ghost(u: Unit) {
-  const g = drawChibi(u.d.look).view;
+  const g = makeChibi(u.d).view;
   g.scale.copyFrom(u.flip.scale); g.position.set(u.root.x, u.root.y - u.hover);
   g.tint = u.d.look.accent; g.alpha = 0.55; g.blendMode = 'add'; fxL.addChild(g);
   tween(g, { alpha: 0 }, 230, E.lin).then(() => g.destroy({ children: true }));
@@ -193,7 +198,7 @@ async function cutIn(u: Unit, big: string, sub: string) {
   const band = new Graphics().poly(shape).fill({ color: 0x06080d, alpha: 0.94 });
   band.poly([0, 222, W, 142, W, 150, 0, 230]).fill(acc).poly([0, 580, W, 500, W, 508, 0, 588]).fill(acc);
   const m = new Graphics().poly(shape).fill(0xffffff);
-  const ch = drawChibi(u.d.look).view; ch.scale.set(4.2 * u.facing, 4.2); ch.position.set(u.facing > 0 ? -320 : W + 320, 900); ch.mask = m;
+  const cc = makeChibi(u.d); asRigged(cc)?.setFace('angry'); const ch = cc.view; ch.scale.set(4.2 * u.facing, 4.2); ch.position.set(u.facing > 0 ? -320 : W + 320, 900); ch.mask = m;
   const t1 = mkText(big, 76, 0xffffff, { letterSpacing: 6 }), t2 = mkText(sub, 46, acc, { letterSpacing: 4 });
   const tx = u.facing > 0 ? 830 : 450; t1.position.set(tx + 200, 330); t2.position.set(tx + 240, 410); t1.rotation = t2.rotation = -0.062; t1.alpha = t2.alpha = 0;
   c.addChild(band, m, ch, t1, t2);
@@ -203,6 +208,7 @@ async function cutIn(u: Unit, big: string, sub: string) {
   const sx = u.facing > 0 ? 300 : W - 300;
   tween(t1, { x: tx, alpha: 1 }, 220, E.out, true); tween(t2, { x: tx + 30, alpha: 1 }, 300, E.out, true);
   await tween(ch, { x: sx }, 240, E.out, true);
+  asRigged(cc)?.setFace('mouthOpen');
   await Promise.all([tween(ch, { x: sx + u.facing * 46 }, 760, E.lin, true), tween(t1, { x: tx - 24 }, 760, E.lin, true)]);
   flash(0xffffff, 0.6, 220);
   await tween(c.scale, { y: 0.02 }, 110, E.in, true);
@@ -514,6 +520,7 @@ async function boot() {
   const host = document.getElementById('game')!;
   await app.init({ resizeTo: host, background: 0x05070b, antialias: true, resolution: Math.min(2, window.devicePixelRatio || 1), autoDensity: true, preference: 'webgl' });
   host.appendChild(app.canvas);
+  await preloadArt();
   const clip = new Graphics().rect(0, 0, W, H).fill(0xffffff);
   unitL.sortableChildren = true;
   world.addChild(bgFar, ground, unitL, fxL);
@@ -532,7 +539,7 @@ async function boot() {
 
   startL.addChild(new Graphics().rect(0, 0, W, H).fill({ color: 0x05070b, alpha: 0.62 }));
   const t1 = mkText('HOLD UNTIL RELIEVED', 92, 0xffffff, { letterSpacing: 10 }); t1.position.set(W / 2, 250);
-  const t2 = mkText('Battle showcase  ·  placeholder art  ·  the fight plays itself', 22, ALLY, { fontStyle: 'normal', fontWeight: '600', letterSpacing: 3 }); t2.position.set(W / 2, 330);
+  const t2 = mkText('Battle showcase  ·  generated art for Reveille  ·  the fight plays itself', 22, ALLY, { fontStyle: 'normal', fontWeight: '600', letterSpacing: 3 }); t2.position.set(W / 2, 330);
   startL.addChild(t1, t2, mkButton('ENGAGE', W / 2, 450, 260, 68, () => { initAudio(); startL.visible = false; reset(); }, true).c);
 
   units = ROSTER.map((d) => new Unit(d));

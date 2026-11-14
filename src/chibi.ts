@@ -7,7 +7,7 @@ export interface Look {
   hair: number; hairTip: number; armor: number; trim: number; accent: number;
   weapon: Weapon; choir?: boolean; wings?: boolean;
 }
-export interface Chibi { view: Container; back: Container; hair: Graphics; body: Container; head: Container; arm: Container; drones: Graphics[] }
+export interface Chibi { view: Container; back: Container; hair: Container; body: Container; head: Container; arm: Container; drones: Graphics[] }
 
 const SKIN = 0xffe4d2, DARK = 0x14161c, STEEL = 0x3a404c;
 
