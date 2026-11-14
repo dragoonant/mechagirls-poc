@@ -17,9 +17,24 @@ npm run dev      # http://localhost:5173
 npm run build    # typecheck + single-file build in dist/, plus dist/artifact.html for publishing
 ```
 
+Region 1 is playable end to end (2026-11-14): title, a real-time overworld of the drowned
+shipyards, three missions, a squad screen, HP carried between fights, permadeath and recruiting.
+`README.md` has the controls and the mission rules.
+
 Code map:
 
-- `src/main.ts`: battle scene, squads, turn order, choreography, HUD, endings.
+- `src/main.ts`: boot, title, the campaign flow (title → overworld → battle → result → overworld,
+  SIGNAL LOST game over), the top-right buttons and keys. `?mission=2|3` jumps ahead for playtests;
+  `window.hur` exposes the clock and game state in the console.
+- `src/battle.ts`: the battle scene (units, turn order, choreography, HUD, result screen) as
+  `runBattle(scenario, squad) → Promise<BattleResult>`. Scenario hooks: carried HP, waves, the sealed
+  lock, the charming Hymn, withdrawal when the rounds run out.
+- `src/world.ts`: overworld map, click-to-move squad, patrolling garrisons (they chase when you come
+  close), beacon repair at liberated sites, HUD, pause.
+- `src/squad.ts`: the 2x2 formation screen.
+- `src/data.ts`: unit defs, Litany (the factory Cantor), the three scenarios, campaign state. The
+  tuning numbers live here.
+- `src/ui.ts`: shared text and button widgets.
 - `src/chibi.ts`: placeholder mecha girl drawn from shapes, split into the parts the generated
   art uses (back gear, back hair, body, head, weapon arm) so the rig carries over.
 - `src/rig.ts`: loads `art/<name>/rig.json` and the cut-out layers into the same five parts, with
@@ -120,7 +135,15 @@ Suggested order, each step ending in something the owner can open:
    blinking in the idle loop, angry face and shout on the RELIEF ORDER cut-in. The body layer kept
    both arms (the weapon arm draws over the spare one); fine at game scale, re-roll if it shows.
 3. Generate and rig the other three squad members and the Choir enemies (shared halo motif).
-4. Signature-move cut-ins, sound, polish.
+   In progress in a parallel session (Palisade, Tattoo, Taps, Antiphon and the shared Choir layers
+   landed while region 1 was being built).
+4. ~~Game flow for region 1: overworld, squad screen, three scenarios, persistence.~~ Done
+   2026-11-14. Mission 1 *Hold the Slipway* (the original patrol, Antiphon recruitable), mission 2
+   *Drydock Ambush* (Taps overrides a sealed lock over four turns while two waves hit; the flood
+   sweeps the ambush away), mission 3 *The Flooded Factory* (Litany, a Choir Cantor with guard 7,
+   charms a squadmate every third action; break her guard, relieve her, recruit her). A fallen
+   Vigil is gone for good; Reveille falling ends the campaign.
+5. Signature-move cut-ins, sound, polish. Region 2 (the overgrown farm terraces).
 
 ## Working preferences (owner)
 
@@ -136,7 +159,13 @@ Suggested order, each step ending in something the owner can open:
 - The Choir conductor's name and design (Antiphon leads the first patrol but is not the conductor).
 - Sound and music source. Current sound is synthesized beeps and noise.
 - Balance: after the first run enemy health was raised and the gatling burst shortened so fights
-  last longer.
+  last longer. Region 1 numbers (`src/data.ts`) were set for one to three minutes a mission at
+  speed 1 and only smoke-tested; the owner's playtest will tell. Mission 2 was won by rout at lock
+  4/5 in the smoke test, so the lock now needs four turns.
+- Litany reuses Antiphon's art folder (`art: 'antiphon'`) until she has her own layers.
+- Overworld movement is free (no walkable mask); the map's quays and roads are decoration.
+- A recruited ace that finds no empty formation slot waits in reserve; the overworld toast says to
+  press F.
 - Art generation needs Chrome with the Claude extension, signed in to Google, so it has to run from
   a session on one of the owner's own computers (the Windows PC worked), not a cloud session.
 - The style reference image is still only on the MacBook; Reveille was generated from the written
