@@ -504,7 +504,8 @@ async function act(u: Unit) {
     case 'Lance': { const all = sideOf(enemySide), back = all.filter((t) => t.d.row === 1); return dive(u, pick(back.length ? back : all), 'Descant Dive'); }
     case 'Cantor': {
       ++u.charge;
-      if (u.d.charmer && u.charge % 3 === 0) return charm(u);
+      // a charmer opens with the charm, then verse, hymn, charm again, ...
+      if (u.d.charmer) return u.charge % 3 === 1 ? charm(u) : u.charge % 3 === 2 ? bolt(u, pick(front), 'Verse', 0xffe9a8, 1.0) : hymn(u);
       return u.charge % 2 === 1 ? hymn(u) : bolt(u, pick(front), 'Verse', 0xffe9a8, 1.0);
     }
   }
@@ -561,7 +562,7 @@ async function finish(sc: Scenario): Promise<BattleResult> {
   const hp: Record<string, number> = {};
   for (const u of units) if (u.d.side === 0) hp[u.d.name] = u.alive ? u.hp : 0;
   const lines = won
-    ? [recruited ? `${recruited.name} is relieved of her watch and joins the roster.` : sc.winText, lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.']
+    ? [recruited ? `${recruited.name} is relieved of her watch and joins the roster.` : sc.lock && !lockOpen ? 'The ambush is destroyed before the lock opens.' : sc.winText, lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.']
     : hero ? ['The squad withdraws. The site is still held.', lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.'] : ['Reveille squad has gone silent.'];
   await showResult(won ? 'VICTORY' : hero ? 'WITHDRAWN' : 'DEFEAT', lines, won ? ALLY : hero ? CHOIR : LOST);
   return { won, hp, lost, recruited, heroDown: !hero };
@@ -596,7 +597,7 @@ function start() {
   units = [...squad.map((m) => new Unit(m.def, m.hp)), ...sc.enemies.map((d) => new Unit(d))];
   if (sc.lock) { drawLockProp(false); drawLockHud(); }
   const mine = current;
-  script(sc).then((r) => { if (current === mine) { current = null; cleanup(); mine!.res(r); } });
+  script(sc).then((r) => { if (current === mine) { current = null; cleanup(); battleRoot.visible = false; mine!.res(r); } });
 }
 /** Play one scenario. Resolves once the player taps CONTINUE on the result screen. */
 export function runBattle(sc: Scenario, squad: SquadMember[]): Promise<BattleResult> {

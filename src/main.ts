@@ -3,7 +3,7 @@ import { Application, Container, Graphics } from 'pixi.js';
 import { clock, tick, initAudio, setMuted, muted } from './engine';
 import { preloadArt } from './rig';
 import { W, H, ALLY, INK, PAPER, LOST, mkText, mkLabel, mkButton } from './ui';
-import { HERO, newGame, squadFor, relieve, SLOTS, type GameState, type Scenario } from './data';
+import { HERO, SCENARIOS, newGame, squadFor, relieve, SLOTS, type GameState, type Scenario } from './data';
 import { battleRoot, initBattle, updateBattle, runBattle, restartBattle } from './battle';
 import { worldRoot, initWorld, enterWorld, leaveWorld, updateWorld, togglePause, setModal, refreshHud } from './world';
 import { squadRoot, initSquad, openSquad, closeSquad } from './squad';
@@ -45,6 +45,20 @@ async function startMission(sc: Scenario) {
 }
 function gameOver() { setMode('over'); }
 function newCampaign() { game = newGame(); setMode('title'); }
+/** ?mission=2 or 3 starts next to that site with the earlier ones liberated and their aces recruited (playtest shortcut). */
+function sortie() {
+  initAudio();
+  const n = Number(new URLSearchParams(location.search).get('mission'));
+  if (n >= 2 && n <= SCENARIOS.length) {
+    for (let i = 0; i < n - 1; i++) {
+      game.liberated[i] = true;
+      const ace = SCENARIOS[i].enemies.find((d) => d.leader);
+      if (ace) { const d = relieve(ace); game.roster.push({ def: d, hp: d.hp }); }
+    }
+    toWorld({ near: n - 1 }); return;
+  }
+  toWorld();
+}
 
 function openSquadScreen() { if (mode !== 'world') return; setMode('squad'); setModal(true); openSquad(game); }
 function closeSquadScreen() { if (mode !== 'squad' || !game.formation.includes(HERO)) return; closeSquad(); setModal(false); refreshHud(); setMode('world'); }
@@ -71,7 +85,7 @@ async function boot() {
   const t1 = mkText('HOLD UNTIL RELIEVED', 92, 0xffffff, { letterSpacing: 10 }); t1.position.set(W / 2, 250);
   const t2 = mkLabel('Region 1: the drowned shipyards  ·  three missions  ·  Reveille must survive', 22, ALLY, { letterSpacing: 3 }); t2.position.set(W / 2, 330);
   const t3 = mkLabel('click to move  ·  Space pauses  ·  F opens the squad  ·  touch a Choir garrison to fight', 16, PAPER, { stroke: undefined }); t3.position.set(W / 2, 372);
-  titleL.addChild(t1, t2, t3, mkButton('SORTIE', W / 2, 460, 260, 68, () => { initAudio(); toWorld(); }, true).c);
+  titleL.addChild(t1, t2, t3, mkButton('SORTIE', W / 2, 460, 260, 68, sortie, true).c);
 
   overL.addChild(new Graphics().rect(0, 0, W, H).fill({ color: INK, alpha: 0.86 }));
   const o1 = mkText('SIGNAL LOST', 110, LOST, { letterSpacing: 12 }); o1.position.set(W / 2, 250);
@@ -85,6 +99,8 @@ async function boot() {
     else if (e.code === 'Escape') { if (mode === 'squad') closeSquadScreen(); }
   });
 
+  // console handle for playtesting (hur.clock.speed = 4, hur.game.roster, ...)
+  (window as any).hur = { clock, ticker: app.ticker, get game() { return game; } };
   app.ticker.add((tk) => {
     const real = Math.min(50, tk.deltaMS), dt = tick(real);
     if (mode === 'battle') updateBattle(dt, real);

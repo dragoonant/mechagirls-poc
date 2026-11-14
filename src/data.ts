@@ -38,7 +38,7 @@ const warden = ([row, lane]: Slot, hp = 185, guard = 4): Def => ({ name: 'Warden
 const descant = ([row, lane]: Slot): Def => ({ name: 'Descant', title: 'Choir Lance', cls: 'Lance', side: 1, row, lane, hp: 110, atk: 34, def: 8, spd: 28, flying: true, look: choirLook('lance') });
 const antiphon = ([row, lane]: Slot): Def => ({ name: 'Antiphon', title: 'Cantor', cls: 'Cantor', side: 1, row, lane, hp: 160, atk: 30, def: 10, spd: 16, leader: true, look: choirLook('staff') });
 /** The Cantor who holds the flooded factory. Not the conductor. Reuses Antiphon's art folder until she has her own. */
-const litany = ([row, lane]: Slot): Def => ({ name: 'Litany', title: 'Choir Cantor', cls: 'Cantor', side: 1, row, lane, hp: 240, atk: 32, def: 14, spd: 18, guard: 7, leader: true, charmer: true, art: 'antiphon',
+const litany = ([row, lane]: Slot): Def => ({ name: 'Litany', title: 'Choir Cantor', cls: 'Cantor', side: 1, row, lane, hp: 340, atk: 32, def: 16, spd: 24, guard: 8, leader: true, charmer: true, art: 'antiphon',
   look: choirLook('staff', { armor: 0xd8d2c2, trim: 0xc9a24a, accent: 0xffcf6a, hairTip: 0xc9b98a }) });
 
 /** A relieved ace as a playable Vigil: same stats and art, our side, no longer a leader or a charmer. */
@@ -66,14 +66,14 @@ export const SCENARIOS: Scenario[] = [
     maxRounds: 20, winText: 'The patrol is destroyed.' },
   { id: 1, name: 'Drydock Ambush', site: 'Drydock',
     loc: 'DROWNED SHIPYARDS  ·  the drydock lock is sealed behind you', engage: 'Hold the drydock while the lock is overridden',
-    objective: 'Mission 2 · Drydock Ambush. The lock at the drydock is sealed. Taps must override it (five turns at the lock) while the squad holds off the ambush. A second wave will come.',
+    objective: 'Mission 2 · Drydock Ambush. The lock at the drydock is sealed. Taps must override it (four turns at the lock) while the squad holds off the ambush. A second wave will come.',
     enemies: [chorister([0, 0]), warden([0, 1])],
     waves: [{ atLock: 2, enemies: [descant([1, 0]), descant([1, 1])], big: 'SECOND WAVE', sub: 'Descant pair inbound.' }],
-    lock: { need: 5 }, maxRounds: 24, winText: 'The ambush is swept away.' },
+    lock: { need: 4 }, maxRounds: 24, winText: 'The lock opens and the flood sweeps the ambush away.' },
   { id: 2, name: 'The Flooded Factory', site: 'Flooded Factory',
     loc: 'DROWNED SHIPYARDS  ·  the factory where Reveille woke', engage: 'Litany, Cantor of the Choir, holds the floor',
     objective: 'Mission 3 · The Flooded Factory. The Cantor Litany holds the factory where Reveille woke. Her Hymn turns squadmates; a hit from an ally snaps them out. Break her guard and finish her.',
-    enemies: [warden([0, 0], 150, 3), litany([0, 1]), warden([1, 1], 150, 3)],
+    enemies: [warden([0, 0], 170, 4), warden([0, 1], 170, 4), litany([1, 1])],
     maxRounds: 24, winText: 'The factory falls silent.' },
 ];
 export const REGION_DONE = 'Region 1 secured. The drowned shipyards are free. The overgrown farm terraces lie beyond (next build).';

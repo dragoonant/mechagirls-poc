@@ -9,11 +9,11 @@ import { SCENARIOS, REGION_DONE, nextScenario, type GameState, type Scenario } f
 export const worldRoot = new Container();
 const mapL = new Container(), markL = new Container(), fxL = new Container(), hudL = new Container();
 export interface WorldHooks { onBattle(sc: Scenario): void; onSquad(): void }
-export interface WorldEvent { liberated?: Scenario; recruited?: string; retreat?: boolean }
+export interface WorldEvent { liberated?: Scenario; recruited?: string; retreat?: boolean; /** Start next to this site (the ?mission= shortcut). */ near?: number }
 
 const START = { x: 150, y: 600 };
 const SITE_POS = [{ x: 470, y: 440 }, { x: 790, y: 545 }, { x: 1050, y: 350 }];
-const SQUAD_SPEED = 115, PATROL_SPEED = 34, CONTACT = 30, ADJACENT = 95, HEAL_RANGE = 44;
+const SQUAD_SPEED = 115, PATROL_SPEED = 34, CHASE_SPEED = 70, CHASE_RANGE = 150, CONTACT = 44, ADJACENT = 95, HEAL_RANGE = 44;
 const LAND = 0x151d27, EDGE = 0x253140, ROAD = 0x2c3a4a, DASH = 0x46586c, WATER = 0x0a1c26, DEEP = 0x081520, SIL = 0x1d2a36;
 
 interface Site {
@@ -22,7 +22,7 @@ interface Site {
 }
 let sites: Site[] = [];
 let game: GameState, hooks: WorldHooks;
-let paused = false, modal = false, dest: { x: number; y: number } | null = null, destG: Graphics | null = null, grace = 0;
+let paused = false, modal = false, enteredAt = 0, dest: { x: number; y: number } | null = null, destG: Graphics | null = null, grace = 0;
 const squadM = new Container(), squadPulse = new Graphics(), pathG = new Graphics();
 let shimmer: Graphics, regionT: Text, objT: Text, rowsL: Container, pauseL: Container, toastT: Text, toastTok = 0;
 const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -171,7 +171,8 @@ async function bigCaption(big: string, sub: string, color: number) {
 
 // ---------------------------------------------------------------- input
 function onTap(p: { x: number; y: number }) {
-  if (paused) return;
+  // ignore the tap that opened this screen (the SORTIE or DEPLOY press) when it also lands on the map
+  if (paused || performance.now() - enteredAt < 300) return;
   const here = game.pos;
   for (const s of sites) {
     if (!active(s)) continue;
@@ -199,7 +200,8 @@ export function initWorld(h: WorldHooks) {
   worldRoot.addChild(mapL, hit, markL, fxL, hudL); worldRoot.visible = false;
 }
 export function enterWorld(g: GameState, ev: WorldEvent = {}) {
-  game = g; paused = false; pauseL.visible = false; worldRoot.visible = true;
+  game = g; paused = false; pauseL.visible = false; worldRoot.visible = true; enteredAt = performance.now();
+  if (ev.near != null) g.pos = { x: SITE_POS[ev.near].x - 110, y: SITE_POS[ev.near].y + 70 };
   if (!g.pos.x && !g.pos.y) g.pos = { ...START };
   dest = null; destG?.destroy(); destG = null; pathG.clear();
   refreshSites(); refreshHud();
@@ -223,7 +225,7 @@ export function leaveWorld() { worldRoot.visible = false; }
 export function togglePause() { paused = !paused; pauseL.visible = paused; }
 export const worldPaused = () => paused;
 /** Let the squad stand still while a menu is open. */
-export function setModal(on: boolean) { modal = on; }
+export function setModal(on: boolean) { modal = on; if (!on) enteredAt = performance.now(); }
 
 function heal(s: Site) {
   let healed = 0;
@@ -257,8 +259,10 @@ export function updateWorld(real: number) {
   }
   for (const s of sites) {
     if (active(s)) {
-      const w = s.wp[s.wpI], e = s.enemy.position, d = dist(e, w), step = PATROL_SPEED * dt;
-      if (d <= step) s.wpI = (s.wpI + 1) % s.wp.length; else e.set(e.x + ((w.x - e.x) / d) * step, e.y + ((w.y - e.y) / d) * step);
+      // patrol the loop; a squad that comes close gets chased
+      const e = s.enemy.position, chase = grace <= 0 && dist(p, e) < CHASE_RANGE;
+      const w = chase ? p : s.wp[s.wpI], d = dist(e, w), step = (chase ? CHASE_SPEED : PATROL_SPEED) * dt;
+      if (d <= step) { if (!chase) s.wpI = (s.wpI + 1) % s.wp.length; } else e.set(e.x + ((w.x - e.x) / d) * step, e.y + ((w.y - e.y) / d) * step);
       if (grace <= 0 && dist(p, e) < CONTACT) { engage(s); return; }
     } else if (game.liberated[s.sc.id]) {
       const d = dist(p, s);
