@@ -1,0 +1,26 @@
+{
+ "job": "20261114084615-d1fb19",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Same art style, same proportions and same rendering as the reference image, but a different character. Character design of a mecha girl, full body, roughly 2.5 heads tall, the head about two fifths of the total height, very large head and very large eyes, compact body. Short blue bob haircut, light blue fading to deep blue at the tips, with one eye half covered by the fringe. Heavy, dense dark slate-gray mechanical armour with layered panels, cables, bolts and vents, steel-gray trim and glowing cyan accent lights. Her right arm holds a huge rectangular tower shield taller than she is, planted on the ground beside her, with a glowing cyan centre line. A second folded shield plate is mounted on her back. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left, feet together, neutral standing pose. Plain pure white background, no shadow on the ground, full body in frame with margin, nothing cropped, wordless and untitled.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 4,
+  "seed": 1552204149,
+  "imageNames": [
+   "flux-20261114084615-d1fb19-0.png"
+  ]
+ },
+ "prompt": "Same art style, same proportions and same rendering as the reference image, but a different character. Character design of a mecha girl, full body, roughly 2.5 heads tall, the head about two fifths of the total height, very large head and very large eyes, compact body. Short blue bob haircut, light blue fading to deep blue at the tips, with one eye half covered by the fringe. Heavy, dense dark slate-gray mechanical armour with layered panels, cables, bolts and vents, steel-gray trim and glowing cyan accent lights. Her right arm holds a huge rectangular tower shield taller than she is, planted on the ground beside her, with a glowing cyan centre line. A second folded shield plate is mounted on her back. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left, feet together, neutral standing pose. Plain pure white background, no shadow on the ground, full body in frame with margin, nothing cropped, wordless and untitled.",
+ "images": [
+  "art\\palisade\\flux\\full-a-1.png",
+  "art\\palisade\\flux\\full-a-2.png",
+  "art\\palisade\\flux\\full-a-3.png",
+  "art\\palisade\\flux\\full-a-4.png"
+ ]
+}

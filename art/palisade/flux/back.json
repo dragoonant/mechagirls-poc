@@ -1,0 +1,24 @@
+{
+ "job": "20261114084922-1284a3",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase the girl completely and keep only the folded shield plate that was mounted on her back, drawn complete as if nothing had been in front of it, floating alone on a plain pure white background. No body, no head, no hair, no tower shield, no arms. Same dark slate-gray armour style with cyan lights, same clean thick near-black outline and flat cel shading.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 2131792069,
+  "imageNames": [
+   "flux-20261114084922-1284a3-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase the girl completely and keep only the folded shield plate that was mounted on her back, drawn complete as if nothing had been in front of it, floating alone on a plain pure white background. No body, no head, no hair, no tower shield, no arms. Same dark slate-gray armour style with cyan lights, same clean thick near-black outline and flat cel shading.",
+ "images": [
+  "art\\palisade\\flux\\back-1.png",
+  "art\\palisade\\flux\\back-2.png"
+ ]
+}

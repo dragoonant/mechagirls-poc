@@ -1,0 +1,24 @@
+{
+ "job": "20261114084944-aeed8b",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: keep only the hair as one layer. The short blue bob haircut, light blue fading to deep blue at the tips, as a complete hair shape seen with the face, the head armour, the body, the armour, the arms and the shields all erased and replaced by pure white. Just the hair, same size and position, on a plain pure white background. Same clean thick near-black outline and flat cel shading.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 17019490,
+  "imageNames": [
+   "flux-20261114084944-aeed8b-0.png"
+  ]
+ },
+ "prompt": "Edit this image: keep only the hair as one layer. The short blue bob haircut, light blue fading to deep blue at the tips, as a complete hair shape seen with the face, the head armour, the body, the armour, the arms and the shields all erased and replaced by pure white. Just the hair, same size and position, on a plain pure white background. Same clean thick near-black outline and flat cel shading.",
+ "images": [
+  "art\\palisade\\flux\\hair-back-1.png",
+  "art\\palisade\\flux\\hair-back-2.png"
+ ]
+}

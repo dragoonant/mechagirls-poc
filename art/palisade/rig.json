@@ -1,0 +1,79 @@
+{
+  "name": "palisade",
+  "stageHeight": 190.0,
+  "armRest": 0,
+  "order": [
+    "back",
+    "hairBack",
+    "body",
+    "head",
+    "arm"
+  ],
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "scale": 0.2001,
+      "pivot": [
+        188,
+        385
+      ],
+      "pos": [
+        0.0,
+        -71.2
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "scale": 0.0821,
+      "pivot": [
+        299,
+        615
+      ],
+      "pos": [
+        -9.9,
+        -140.8
+      ]
+    },
+    "arm": {
+      "file": "arm.png",
+      "scale": 0.2001,
+      "pivot": [
+        293,
+        23
+      ],
+      "pos": [
+        -23.2,
+        -132.8
+      ]
+    },
+    "hairBack": {
+      "file": "hair-back.png",
+      "scale": 0.0935,
+      "pivot": [
+        262,
+        0
+      ],
+      "pos": [
+        -9.9,
+        -190.0
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "scale": 0.065,
+      "pivot": [
+        241,
+        318
+      ],
+      "pos": [
+        34.8,
+        -121.8
+      ]
+    }
+  },
+  "expressions": {
+    "eyesClosed": "head-eyes-closed.png",
+    "mouthOpen": "head-mouth-open.png",
+    "angry": "head-angry.png"
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "job": "20261114085231-ce00fa",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: keep everything identical, same size and position, but open her mouth wide in a battle shout, showing the open mouth clearly. Eyes stay open. Plain pure white background.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 715273887,
+  "imageNames": [
+   "flux-20261114085231-ce00fa-0.png"
+  ]
+ },
+ "prompt": "Edit this image: keep everything identical, same size and position, but open her mouth wide in a battle shout, showing the open mouth clearly. Eyes stay open. Plain pure white background.",
+ "images": [
+  "art\\palisade\\flux\\mouth-open-1.png",
+  "art\\palisade\\flux\\mouth-open-2.png"
+ ]
+}

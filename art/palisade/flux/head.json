@@ -1,0 +1,24 @@
+{
+ "job": "20261114085024-aa9a02",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase everything below the neck, the whole body, armour, both arms, both shields, and erase the hair that falls behind the head, replacing it all with pure white. Keep only the head, same size and position: the face with large cyan-blue eyes open, mouth closed, calm expression, the blue fringe and front hair, the head armour. The neck ends in a clean cut. Plain pure white background.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 4276181033,
+  "imageNames": [
+   "flux-20261114085024-aa9a02-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase everything below the neck, the whole body, armour, both arms, both shields, and erase the hair that falls behind the head, replacing it all with pure white. Keep only the head, same size and position: the face with large cyan-blue eyes open, mouth closed, calm expression, the blue fringe and front hair, the head armour. The neck ends in a clean cut. Plain pure white background.",
+ "images": [
+  "art\\palisade\\flux\\head-1.png",
+  "art\\palisade\\flux\\head-2.png"
+ ]
+}
