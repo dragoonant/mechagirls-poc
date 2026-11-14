@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 TOL = 28  # how far from pure white a pixel may be and still count as background
+HOLE = 2500  # enclosed white regions larger than this (px) are removed as well
 
 
 def cutout(path: str, pad: int = 2):
@@ -33,6 +34,16 @@ def cutout(path: str, pad: int = 2):
             if 0 <= ny < h and 0 <= nx < w and whiteish[ny, nx] and not bg[ny, nx]:
                 bg[ny, nx] = True
                 q.append((ny, nx))
+    # enclosed white areas bigger than HOLE px (a blank face behind a hair layer) are background too;
+    # small ones (eye highlights, the chest insignia) stay
+    from scipy import ndimage
+    enclosed = whiteish & ~bg
+    lab, n = ndimage.label(enclosed)
+    if n:
+        sizes = ndimage.sum(enclosed, lab, range(1, n + 1))
+        for i, sz in enumerate(sizes, 1):
+            if sz > HOLE:
+                bg |= lab == i
     # alpha: background 0, content 255, with a soft edge from a 1 px blur of the mask
     mask = Image.fromarray(((~bg) * 255).astype(np.uint8))
     soft = mask.filter(ImageFilter.GaussianBlur(0.7))

@@ -1,0 +1,23 @@
+{
+ "job": "20261114094040-b188b5",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: keep everything identical, same size and position, but open her mouth wide in a battle shout, showing the open mouth clearly. Eyes stay open.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2650729366,
+  "imageNames": [
+   "flux-20261114094040-b188b5-0.png"
+  ]
+ },
+ "prompt": "Edit this image: keep everything identical, same size and position, but open her mouth wide in a battle shout, showing the open mouth clearly. Eyes stay open.",
+ "images": [
+  "art\\tattoo\\flux\\x-mouth-open-1.png"
+ ]
+}

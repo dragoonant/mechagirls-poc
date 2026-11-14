@@ -1,0 +1,23 @@
+{
+ "job": "20261114091254-f32685",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove only the long mint-green hair and the braid that fall behind and below her head, and paint in the armour, back gear and white background behind them. Keep her head, face, fringe, front hair and head armour exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 1667817978,
+  "imageNames": [
+   "flux-20261114091254-f32685-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove only the long mint-green hair and the braid that fall behind and below her head, and paint in the armour, back gear and white background behind them. Keep her head, face, fringe, front hair and head armour exactly the same, same size and position.",
+ "images": [
+  "art\\taps\\flux\\no-hair-1.png"
+ ]
+}

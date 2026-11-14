@@ -1,0 +1,23 @@
+{
+ "job": "20261114091221-f83a07",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove only the spiky orange ponytail and the hair that falls behind her head, and paint in the armour, back gear and white background behind it. Keep her head, face, fringe, front hair and head armour exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 704919459,
+  "imageNames": [
+   "flux-20261114091221-f83a07-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove only the spiky orange ponytail and the hair that falls behind her head, and paint in the armour, back gear and white background behind it. Keep her head, face, fringe, front hair and head armour exactly the same, same size and position.",
+ "images": [
+  "art\\tattoo\\flux\\no-hair-1.png"
+ ]
+}

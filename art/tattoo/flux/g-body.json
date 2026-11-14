@@ -1,0 +1,23 @@
+{
+ "job": "20261114093137-607fb7",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her head and all her hair, remove the gatling gun with its mount and ammo belt on the viewer's left, and remove the ammo drum and bipod on the back, painting in the hull, the collar and the white background behind them. Keep the torso, the hull and the bird legs exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 933169512,
+  "imageNames": [
+   "flux-20261114093137-607fb7-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her head and all her hair, remove the gatling gun with its mount and ammo belt on the viewer's left, and remove the ammo drum and bipod on the back, painting in the hull, the collar and the white background behind them. Keep the torso, the hull and the bird legs exactly the same, same size and position.",
+ "images": [
+  "art\\tattoo\\flux\\g-body-1.png"
+ ]
+}

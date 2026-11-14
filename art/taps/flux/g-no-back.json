@@ -1,0 +1,23 @@
+{
+ "job": "20261114093232-53fe25",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the drone dock on the back of the platform and both small round drones hovering above it, on the viewer's right, and paint in the hair, the platform and the white background that were behind them. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2017054062,
+  "imageNames": [
+   "flux-20261114093232-53fe25-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the drone dock on the back of the platform and both small round drones hovering above it, on the viewer's right, and paint in the hair, the platform and the white background that were behind them. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\taps\\flux\\g-no-back-1.png"
+ ]
+}

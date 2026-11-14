@@ -1,0 +1,75 @@
+{
+  "name": "taps",
+  "stageHeight": 190.0,
+  "armRest": 0,
+  "order": [
+    "back",
+    "hairBack",
+    "body",
+    "head",
+    "arm"
+  ],
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "scale": 0.209,
+      "pivot": [
+        356,
+        329
+      ],
+      "pos": [
+        0.0,
+        -63.4
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "scale": 0.209,
+      "pivot": [
+        208,
+        372
+      ],
+      "pos": [
+        2.2,
+        -112.1
+      ]
+    },
+    "arm": {
+      "file": "arm.png",
+      "scale": 0.209,
+      "pivot": [
+        289,
+        28
+      ],
+      "pos": [
+        -45.3,
+        -122.2
+      ]
+    },
+    "hairBack": {
+      "file": "hair-back.png",
+      "scale": 0.209,
+      "pivot": [
+        328,
+        0
+      ],
+      "pos": [
+        18.0,
+        -125.4
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "scale": 0.209,
+      "pivot": [
+        136,
+        184
+      ],
+      "pos": [
+        71.0,
+        -105.3
+      ]
+    }
+  },
+  "expressions": {}
+}

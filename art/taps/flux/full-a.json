@@ -1,0 +1,26 @@
+{
+ "job": "20261114085810-942752",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Same art style, same proportions and same rendering as the reference image, but a different character with different equipment: remove the sword and the wing guns entirely. Character design of a mecha girl, full body, roughly 2.5 heads tall, the head about two fifths of the total height, very large head and very large eyes, compact body. Long mint-green hair fading to deep teal at the tips, with a single long braid over one shoulder, no antennae. Heavy, dense dark green-gray mechanical armour with layered panels, cables, bolts and vents, muted sage trim and glowing soft green accent lights only, no red, no pink. Her right hand, on the viewer's left, holds a short repair wand with a glowing green tip, pointing down. Her left hand, on the viewer's right, is empty and hangs at her side; no sword, no gun, no shield. On her back: a drone dock with two small round repair drones hovering just above her shoulders. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left, feet together, neutral standing pose. Plain pure white background, no shadow on the ground, full body in frame with margin, nothing cropped, wordless and untitled.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 4,
+  "seed": 43554427,
+  "imageNames": [
+   "flux-20261114085810-942752-0.png"
+  ]
+ },
+ "prompt": "Same art style, same proportions and same rendering as the reference image, but a different character with different equipment: remove the sword and the wing guns entirely. Character design of a mecha girl, full body, roughly 2.5 heads tall, the head about two fifths of the total height, very large head and very large eyes, compact body. Long mint-green hair fading to deep teal at the tips, with a single long braid over one shoulder, no antennae. Heavy, dense dark green-gray mechanical armour with layered panels, cables, bolts and vents, muted sage trim and glowing soft green accent lights only, no red, no pink. Her right hand, on the viewer's left, holds a short repair wand with a glowing green tip, pointing down. Her left hand, on the viewer's right, is empty and hangs at her side; no sword, no gun, no shield. On her back: a drone dock with two small round repair drones hovering just above her shoulders. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left, feet together, neutral standing pose. Plain pure white background, no shadow on the ground, full body in frame with margin, nothing cropped, wordless and untitled.",
+ "images": [
+  "art\\taps\\flux\\full-a-1.png",
+  "art\\taps\\flux\\full-a-2.png",
+  "art\\taps\\flux\\full-a-3.png",
+  "art\\taps\\flux\\full-a-4.png"
+ ]
+}

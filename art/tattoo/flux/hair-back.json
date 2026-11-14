@@ -1,0 +1,24 @@
+{
+ "job": "20261114085722-3a1845",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: keep only the hair as one layer. The bright orange spiky high ponytail and the hair mass, fading to burnt orange at the tips, as a complete hair shape seen with the face, the head armour, the body, the armour, the arms, the gun and the back gear all erased and replaced by pure white. Just the hair, same size and position, on a plain pure white background. Same clean thick near-black outline and flat cel shading.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 583293228,
+  "imageNames": [
+   "flux-20261114085722-3a1845-0.png"
+  ]
+ },
+ "prompt": "Edit this image: keep only the hair as one layer. The bright orange spiky high ponytail and the hair mass, fading to burnt orange at the tips, as a complete hair shape seen with the face, the head armour, the body, the armour, the arms, the gun and the back gear all erased and replaced by pure white. Just the hair, same size and position, on a plain pure white background. Same clean thick near-black outline and flat cel shading.",
+ "images": [
+  "art\\tattoo\\flux\\hair-back-1.png",
+  "art\\tattoo\\flux\\hair-back-2.png"
+ ]
+}

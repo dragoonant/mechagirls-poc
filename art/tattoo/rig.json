@@ -1,0 +1,75 @@
+{
+  "name": "tattoo",
+  "stageHeight": 190.0,
+  "armRest": 0,
+  "order": [
+    "back",
+    "hairBack",
+    "body",
+    "head",
+    "arm"
+  ],
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "scale": 0.1892,
+      "pivot": [
+        268,
+        350
+      ],
+      "pos": [
+        0.0,
+        -61.2
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "scale": 0.1892,
+      "pivot": [
+        274,
+        428
+      ],
+      "pos": [
+        -7.2,
+        -109.0
+      ]
+    },
+    "arm": {
+      "file": "arm.png",
+      "scale": 0.1892,
+      "pivot": [
+        660,
+        39
+      ],
+      "pos": [
+        23.9,
+        -105.4
+      ]
+    },
+    "hairBack": {
+      "file": "hair-back.png",
+      "scale": 0.1892,
+      "pivot": [
+        170,
+        0
+      ],
+      "pos": [
+        -11.4,
+        -184.5
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "scale": 0.1892,
+      "pivot": [
+        180,
+        281
+      ],
+      "pos": [
+        30.7,
+        -122.3
+      ]
+    }
+  },
+  "expressions": {}
+}

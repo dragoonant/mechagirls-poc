@@ -1,0 +1,23 @@
+{
+ "job": "20261114093304-7440a0",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her head and all her hair including the braid, remove the crane arm with the wand on the viewer's left, and remove the drone dock and drones on the back, painting in the platform, the collar and the white background behind them. Keep the torso and the hover platform exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 4243599309,
+  "imageNames": [
+   "flux-20261114093304-7440a0-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her head and all her hair including the braid, remove the crane arm with the wand on the viewer's left, and remove the drone dock and drones on the back, painting in the platform, the collar and the white background behind them. Keep the torso and the hover platform exactly the same, same size and position.",
+ "images": [
+  "art\\taps\\flux\\g-body-1.png"
+ ]
+}

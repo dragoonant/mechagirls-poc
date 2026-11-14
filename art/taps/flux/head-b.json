@@ -1,0 +1,26 @@
+{
+ "job": "20261114090403-be6183",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase everything below the neck, the whole body, armour, both arms, the wand and the back gear with the drones, and erase the long hair and braid that fall behind and below the head, replacing it all with pure white. Keep only the head: the face with large green eyes open, mouth closed, calm expression, and the mint-green hair on the head which is the same mint green all the way up to the top of the head, with the head armour. The neck ends in a clean cut. Plain pure white background.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 4,
+  "seed": 3913844899,
+  "imageNames": [
+   "flux-20261114090403-be6183-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase everything below the neck, the whole body, armour, both arms, the wand and the back gear with the drones, and erase the long hair and braid that fall behind and below the head, replacing it all with pure white. Keep only the head: the face with large green eyes open, mouth closed, calm expression, and the mint-green hair on the head which is the same mint green all the way up to the top of the head, with the head armour. The neck ends in a clean cut. Plain pure white background.",
+ "images": [
+  "art\\taps\\flux\\head-b-1.png",
+  "art\\taps\\flux\\head-b-2.png",
+  "art\\taps\\flux\\head-b-3.png",
+  "art\\taps\\flux\\head-b-4.png"
+ ]
+}

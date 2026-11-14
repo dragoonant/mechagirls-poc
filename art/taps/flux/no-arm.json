@@ -1,0 +1,23 @@
+{
+ "job": "20261114091237-c985ea",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her right arm (the one on the viewer's left) together with the repair wand it holds, and paint in the armour and the white background that were behind them so she stands naturally without that arm. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3098757769,
+  "imageNames": [
+   "flux-20261114091237-c985ea-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her right arm (the one on the viewer's left) together with the repair wand it holds, and paint in the armour and the white background that were behind them so she stands naturally without that arm. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\taps\\flux\\no-arm-1.png"
+ ]
+}

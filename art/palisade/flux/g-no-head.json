@@ -1,0 +1,23 @@
+{
+ "job": "20261114093014-1a47f1",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her entire head and all of her hair and the headset, and paint in the open hatch ring, the chassis and the white background behind them so the tank stands with an empty hatch and a clean cut at the neck. Keep the chassis, treads, both arms, the shield and the back plate exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 1063360283,
+  "imageNames": [
+   "flux-20261114093014-1a47f1-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her entire head and all of her hair and the headset, and paint in the open hatch ring, the chassis and the white background behind them so the tank stands with an empty hatch and a clean cut at the neck. Keep the chassis, treads, both arms, the shield and the back plate exactly the same, same size and position.",
+ "images": [
+  "art\\palisade\\flux\\g-no-head-1.png"
+ ]
+}

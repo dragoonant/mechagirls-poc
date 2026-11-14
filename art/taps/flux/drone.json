@@ -1,0 +1,24 @@
+{
+ "job": "20261114090124-7135a6",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase everything except ONE of the small round repair drones, drawn complete and alone in the centre on a plain pure white background, same style, same clean thick near-black outline and flat cel shading, soft green light.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 3688694639,
+  "imageNames": [
+   "flux-20261114090124-7135a6-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase everything except ONE of the small round repair drones, drawn complete and alone in the centre on a plain pure white background, same style, same clean thick near-black outline and flat cel shading, soft green light.",
+ "images": [
+  "art\\taps\\flux\\drone-1.png",
+  "art\\taps\\flux\\drone-2.png"
+ ]
+}

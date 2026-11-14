@@ -1,0 +1,23 @@
+{
+ "job": "20261114091227-6bf58f",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her entire head and all of her hair, front and back, including the ponytail, and paint in the white background and the armour collar behind them so the body stands headless with a clean cut at the neck. Keep the body, both arms, the gun and the back gear exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3591255149,
+  "imageNames": [
+   "flux-20261114091227-6bf58f-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her entire head and all of her hair, front and back, including the ponytail, and paint in the white background and the armour collar behind them so the body stands headless with a clean cut at the neck. Keep the body, both arms, the gun and the back gear exactly the same, same size and position.",
+ "images": [
+  "art\\tattoo\\flux\\no-head-1.png"
+ ]
+}

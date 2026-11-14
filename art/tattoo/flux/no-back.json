@@ -1,0 +1,23 @@
+{
+ "job": "20261114091215-1a46c8",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the gear mounted on her back, the ammo drum and the folded bipod and any belt leading to them, and paint in the hair, armour and white background that were behind them. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3397715359,
+  "imageNames": [
+   "flux-20261114091215-1a46c8-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the gear mounted on her back, the ammo drum and the folded bipod and any belt leading to them, and paint in the hair, armour and white background that were behind them. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\tattoo\\flux\\no-back-1.png"
+ ]
+}

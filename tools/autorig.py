@@ -24,6 +24,8 @@ def skin_box(path):
 
 folder = sys.argv[1]
 stage = float(sys.argv[sys.argv.index("--stage") + 1]) if "--stage" in sys.argv else 190.0
+# layers the model kept in place (same size and position as the full body): --inplace hair-back,back
+inplace = set(sys.argv[sys.argv.index("--inplace") + 1].split(",")) if "--inplace" in sys.argv else set()
 crops = json.load(open(os.path.join(folder, "crops.json")))
 name = os.path.basename(os.path.normpath(folder))
 out = os.path.join(folder, "rig.json")
@@ -73,13 +75,21 @@ else:
 # layer's top right; a shield held by the hand also pivots well there.
 p = (ax + aw * 0.9, ay + ah * 0.08)
 parts["arm"] = {"file": "arm.png", "scale": round(S, 4), "pivot": [round(p[0] - ax), round(p[1] - ay)], "pos": place(p)}
+def inplace_part(key, file):
+    x, y, w, h = crops[key]
+    return {"file": file, "scale": round(S, 4), "pivot": [round(w / 2), round(h / 2)], "pos": place((x + w / 2, y + h / 2))}
+
 # hair-back: scaled so it is a little wider than the head, top at the head top, centred on the head
-if "hair-back" in crops:
+if "hair-back" in inplace:
+    parts["hairBack"] = inplace_part("hair-back", "hair-back.png")
+elif "hair-back" in crops:
     _, _, w, h = crops["hair-back"]
     s = (head_w_full * 1.0) / w * S
     parts["hairBack"] = {"file": "hair-back.png", "scale": round(s, 4), "pivot": [round(w / 2), 0], "pos": place((head_cx_full, top))}
 # back: guessed at half the body width, behind the far shoulder (viewer's right in the art)
-if "back" in crops:
+if "back" in inplace:
+    parts["back"] = inplace_part("back", "back.png")
+elif "back" in crops:
     _, _, w, h = crops["back"]
     s = (bw * 0.55) / w * S
     parts["back"] = {"file": "back.png", "scale": round(s, 4), "pivot": [round(w / 2), round(h / 2)], "pos": place((bx + bw * 0.62, by + bh * 0.3))}

@@ -1,0 +1,23 @@
+{
+ "job": "20261114093006-4e85a2",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove only the hair that falls behind and beside her head, keeping the fringe and the hair on top of her head, her face, the head armour and the headset exactly the same, and paint in the chassis and white background behind. Same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3487143604,
+  "imageNames": [
+   "flux-20261114093006-4e85a2-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove only the hair that falls behind and beside her head, keeping the fringe and the hair on top of her head, her face, the head armour and the headset exactly the same, and paint in the chassis and white background behind. Same size and position.",
+ "images": [
+  "art\\palisade\\flux\\g-no-hair-1.png"
+ ]
+}

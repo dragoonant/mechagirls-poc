@@ -1,0 +1,24 @@
+{
+ "job": "20261114085747-79959e",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase everything below the neck, the whole body, armour, both arms, the gun and the back gear, and erase the ponytail and the hair that falls behind the head, replacing it all with pure white. Keep only the head, same size and position: the face with large amber eyes open, mouth closed, calm expression, the orange fringe and front hair, the head armour. The neck ends in a clean cut. Plain pure white background.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 3730193118,
+  "imageNames": [
+   "flux-20261114085747-79959e-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase everything below the neck, the whole body, armour, both arms, the gun and the back gear, and erase the ponytail and the hair that falls behind the head, replacing it all with pure white. Keep only the head, same size and position: the face with large amber eyes open, mouth closed, calm expression, the orange fringe and front hair, the head armour. The neck ends in a clean cut. Plain pure white background.",
+ "images": [
+  "art\\tattoo\\flux\\head-1.png",
+  "art\\tattoo\\flux\\head-2.png"
+ ]
+}

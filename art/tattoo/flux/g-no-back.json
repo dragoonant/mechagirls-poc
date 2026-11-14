@@ -1,0 +1,23 @@
+{
+ "job": "20261114093111-d56724",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the round ammo drum and the folded bipod mounted on the back of the hull, on the viewer's right, and paint in the hair, the hull and the white background that were behind them. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2814535811,
+  "imageNames": [
+   "flux-20261114093111-d56724-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the round ammo drum and the folded bipod mounted on the back of the hull, on the viewer's right, and paint in the hair, the hull and the white background that were behind them. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\tattoo\\flux\\g-no-back-1.png"
+ ]
+}

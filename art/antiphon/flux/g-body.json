@@ -1,0 +1,23 @@
+{
+ "job": "20261114093737-9c5d38",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her head, all her hair and the halo, remove the right arm on the viewer's left with the staff, and remove all six wings and the floating shield plates, painting in white background behind them. Keep the torso and its remaining arm exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3075707341,
+  "imageNames": [
+   "flux-20261114093737-9c5d38-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her head, all her hair and the halo, remove the right arm on the viewer's left with the staff, and remove all six wings and the floating shield plates, painting in white background behind them. Keep the torso and its remaining arm exactly the same, same size and position.",
+ "images": [
+  "art\\antiphon\\flux\\g-body-1.png"
+ ]
+}

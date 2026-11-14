@@ -1,0 +1,26 @@
+{
+ "job": "20261114090335-20d6f5",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase everything except her right arm and the gatling gun it holds, leaving them exactly where they are, at exactly the same size and position in the frame; do not zoom in, do not move them. Keep the shoulder pauldron, the upper arm, the elbow, the gauntlet, the hand and the entire gatling gun with a short piece of ammo belt, floating alone on a plain pure white background. No body, no torso, no head, no hair, no legs, no other arm, no back gear. The arm ends in a clean flat cut at the shoulder.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 4,
+  "seed": 3180212422,
+  "imageNames": [
+   "flux-20261114090335-20d6f5-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase everything except her right arm and the gatling gun it holds, leaving them exactly where they are, at exactly the same size and position in the frame; do not zoom in, do not move them. Keep the shoulder pauldron, the upper arm, the elbow, the gauntlet, the hand and the entire gatling gun with a short piece of ammo belt, floating alone on a plain pure white background. No body, no torso, no head, no hair, no legs, no other arm, no back gear. The arm ends in a clean flat cut at the shoulder.",
+ "images": [
+  "art\\tattoo\\flux\\arm-b-1.png",
+  "art\\tattoo\\flux\\arm-b-2.png",
+  "art\\tattoo\\flux\\arm-b-3.png",
+  "art\\tattoo\\flux\\arm-b-4.png"
+ ]
+}

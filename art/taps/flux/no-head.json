@@ -1,0 +1,23 @@
+{
+ "job": "20261114091302-67582c",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her entire head and all of her hair, front and back, including the braid, and paint in the white background and the armour collar behind them so the body stands headless with a clean cut at the neck. Keep the body, both arms, the wand and the back gear with the drones exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2154633099,
+  "imageNames": [
+   "flux-20261114091302-67582c-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her entire head and all of her hair, front and back, including the braid, and paint in the white background and the armour collar behind them so the body stands headless with a clean cut at the neck. Keep the body, both arms, the wand and the back gear with the drones exactly the same, same size and position.",
+ "images": [
+  "art\\taps\\flux\\no-head-1.png"
+ ]
+}

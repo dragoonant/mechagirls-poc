@@ -1,0 +1,24 @@
+{
+ "job": "20261114085735-495a40",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase the head and all of the hair, and erase the gatling gun together with the right arm that holds it and the ammo belt, replacing them with pure white. Keep the armoured torso with its chest plate, the left arm hanging at her side, the hips, the legs and the boots exactly as they are, same size and position. The neck ends in a clean cut at the collar. Plain pure white background.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 2477593550,
+  "imageNames": [
+   "flux-20261114085735-495a40-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase the head and all of the hair, and erase the gatling gun together with the right arm that holds it and the ammo belt, replacing them with pure white. Keep the armoured torso with its chest plate, the left arm hanging at her side, the hips, the legs and the boots exactly as they are, same size and position. The neck ends in a clean cut at the collar. Plain pure white background.",
+ "images": [
+  "art\\tattoo\\flux\\body-1.png",
+  "art\\tattoo\\flux\\body-2.png"
+ ]
+}

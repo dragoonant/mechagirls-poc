@@ -1,0 +1,23 @@
+{
+ "job": "20261114093642-978846",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove all six mechanical wings and all the floating shield plates around her, leaving only the girl's torso, head, hair, halo and the staff arm, and paint in white background behind. Keep everything that remains exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3723673712,
+  "imageNames": [
+   "flux-20261114093642-978846-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove all six mechanical wings and all the floating shield plates around her, leaving only the girl's torso, head, hair, halo and the staff arm, and paint in white background behind. Keep everything that remains exactly the same, same size and position.",
+ "images": [
+  "art\\antiphon\\flux\\g-no-back-1.png"
+ ]
+}

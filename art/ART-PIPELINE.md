@@ -63,6 +63,32 @@ container rotation 0 points the weapon forward, which is what the choreography a
 the fit against `raw/full.png` with `python -I tools/compose.py art/<name> out.png` and adjust.
 `src/rig.ts` loads it; `makeChibi` in `src/main.ts` uses it whenever `art/<name>/rig.json` exists.
 
+## The pipeline that works (2026-11-14, every character after Reveille)
+
+1. **Concept in Gemini** (Claude in Chrome, one chat, Reveille's `raw/full.png` attached to the first
+   message as the style reference, one prompt per character, exported with page script into
+   `art/<name>/raw/full.png`). Gemini's quota is the scarce resource, so it only makes this one image.
+   Body types are not humanoid (owner's call 2026-11-14): Palisade a squat tank bucket on treads,
+   Tattoo a bird-legged walker, Taps a hover sled, Chorister a tall thin ball-jointed frame, Warden a
+   barrel-bodied diving suit, Descant a jet form, Antiphon floating wings and shields.
+2. **Removal edits in the local Flux Studio** (`tools/flux-gen.mjs edit`, FLUX.2 klein, ~6 s each):
+   `no-arm` (weapon arm removed), `no-back` (back gear removed), `no-hair` (only the back hair
+   removed), `no-head` (head and all hair removed), `body` (head, hair, weapon arm and back gear
+   removed). Flux keeps the composition when it *removes* a part, so these line up with the concept
+   pixel for pixel. Asking Flux (or Gemini) to draw a part *alone* does not work: it re-centres and
+   re-sizes it.
+3. **Cut by difference**: `python -I tools/subtract.py art/<name> [--no-mirror]` takes each layer
+   from the original concept pixels where the removal edit differs (the body layer is the `body`
+   edit itself), trims, writes `crops.json` and a complete `rig.json` with everything in place.
+   Preview with `tools/compose.py`. `--no-mirror` for a concept that already faces right (Palisade).
+4. **Expressions**: `python -I tools/expr.py art/<name> prepare` crops the head large; three Flux
+   edits of that crop (eyes closed, shout, angry); `expr.py apply <tag> <png>` pastes each back and
+   cuts it with the head's own mask, so the variants swap in place.
+5. Load the game: `src/rig.ts` picks `art/<name>/rig.json` up automatically.
+
+Older tools kept for reference: `tools/cutout.py` + `tools/autorig.py` / `tools/fitlayer.py` (white
+flood fill and template fitting for layers drawn separately; they were how Reveille was done).
+
 ## What worked for Reveille (2026-11-14)
 
 - One Gemini chat (Pro, image generation) per character; full body first, then each layer as

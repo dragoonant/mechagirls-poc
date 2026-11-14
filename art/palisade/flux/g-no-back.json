@@ -1,0 +1,23 @@
+{
+ "job": "20261114092958-bebbc3",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the folded shield plate and any gear mounted on the back of the chassis, behind her on the viewer's left, and paint in the chassis and white background that were behind it. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 2100413860,
+  "imageNames": [
+   "flux-20261114092958-bebbc3-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the folded shield plate and any gear mounted on the back of the chassis, behind her on the viewer's left, and paint in the chassis and white background that were behind it. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\palisade\\flux\\g-no-back-1.png"
+ ]
+}

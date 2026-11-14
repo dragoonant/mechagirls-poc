@@ -1,0 +1,24 @@
+{
+ "job": "20261114090030-c33774",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: erase the girl completely and keep only the gear that was mounted on her back, the drone dock and the two small round repair drones hovering above it, drawn complete as if nothing had been in front of it, floating alone on a plain pure white background. No body, no head, no hair, no wand, no arms. Same dark green-gray armour style with soft green lights, same clean thick near-black outline and flat cel shading.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 2456105516,
+  "imageNames": [
+   "flux-20261114090030-c33774-0.png"
+  ]
+ },
+ "prompt": "Edit this image: erase the girl completely and keep only the gear that was mounted on her back, the drone dock and the two small round repair drones hovering above it, drawn complete as if nothing had been in front of it, floating alone on a plain pure white background. No body, no head, no hair, no wand, no arms. Same dark green-gray armour style with soft green lights, same clean thick near-black outline and flat cel shading.",
+ "images": [
+  "art\\taps\\flux\\back-1.png",
+  "art\\taps\\flux\\back-2.png"
+ ]
+}

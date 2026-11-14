@@ -1,0 +1,23 @@
+{
+ "job": "20261114093224-679452",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the crane-like repair arm with the glowing wand on the viewer's left, and paint in the platform and white background that were behind it. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 4174859905,
+  "imageNames": [
+   "flux-20261114093224-679452-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the crane-like repair arm with the glowing wand on the viewer's left, and paint in the platform and white background that were behind it. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\taps\\flux\\g-no-arm-1.png"
+ ]
+}

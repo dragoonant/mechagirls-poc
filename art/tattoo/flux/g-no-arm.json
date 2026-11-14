@@ -1,0 +1,23 @@
+{
+ "job": "20261114093103-9fe380",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the multi-barrel gatling gun on the viewer's left together with its mount and the ammo belt, and paint in the hull, the bird leg and the white background that were behind them so the walker looks natural without the gun. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 207022514,
+  "imageNames": [
+   "flux-20261114093103-9fe380-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the multi-barrel gatling gun on the viewer's left together with its mount and the ammo belt, and paint in the hull, the bird leg and the white background that were behind them so the walker looks natural without the gun. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\tattoo\\flux\\g-no-arm-1.png"
+ ]
+}

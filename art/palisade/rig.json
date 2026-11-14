@@ -12,62 +12,62 @@
   "parts": {
     "body": {
       "file": "body.png",
-      "scale": 0.2001,
+      "scale": 0.2099,
       "pivot": [
-        188,
-        385
+        400,
+        464
       ],
       "pos": [
         0.0,
-        -71.2
+        -89.9
       ]
     },
     "head": {
       "file": "head.png",
-      "scale": 0.0821,
+      "scale": 0.2099,
       "pivot": [
-        299,
-        615
+        198,
+        336
       ],
       "pos": [
-        -9.9,
-        -140.8
+        -2.9,
+        -119.5
       ]
     },
     "arm": {
       "file": "arm.png",
-      "scale": 0.2001,
+      "scale": 0.2099,
       "pivot": [
-        293,
-        23
+        751,
+        52
       ],
       "pos": [
-        -23.2,
-        -132.8
+        79.2,
+        -128.2
       ]
     },
     "hairBack": {
       "file": "hair-back.png",
-      "scale": 0.0935,
+      "scale": 0.2099,
       "pivot": [
-        262,
+        172,
         0
       ],
       "pos": [
-        -9.9,
-        -190.0
+        -6.5,
+        -169.8
       ]
     },
     "back": {
       "file": "back.png",
-      "scale": 0.065,
+      "scale": 0.2099,
       "pivot": [
-        241,
-        318
+        342,
+        255
       ],
       "pos": [
-        34.8,
-        -121.8
+        -13.1,
+        -117.1
       ]
     }
   },
@@ -75,5 +75,6 @@
     "eyesClosed": "head-eyes-closed.png",
     "mouthOpen": "head-mouth-open.png",
     "angry": "head-angry.png"
-  }
+  },
+  "mirrored": false
 }

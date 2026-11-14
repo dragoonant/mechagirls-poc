@@ -1,0 +1,23 @@
+{
+ "job": "20261114093022-f0a086",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove her head and all her hair, remove the arm on the viewer's right with the tower shield, and remove the folded shield plate on the back, painting in the chassis, the hatch ring and the white background behind them. Keep the chassis, the treads and the other arm exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3932726325,
+  "imageNames": [
+   "flux-20261114093022-f0a086-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove her head and all her hair, remove the arm on the viewer's right with the tower shield, and remove the folded shield plate on the back, painting in the chassis, the hatch ring and the white background behind them. Keep the chassis, the treads and the other arm exactly the same, same size and position.",
+ "images": [
+  "art\\palisade\\flux\\g-body-1.png"
+ ]
+}

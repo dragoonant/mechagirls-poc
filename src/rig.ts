@@ -14,6 +14,8 @@ interface Rig {
   parts: Record<string, Part>; expressions?: Record<string, string>;
   /** Extra rotation applied to the arm sprite so that container rotation 0 points the weapon forward. */
   armRest?: number;
+  /** false when the art already faces right (default: art faces the viewer's left and is mirrored). */
+  mirrored?: boolean;
 }
 export type Face = 'neutral' | 'eyesClosed' | 'mouthOpen' | 'angry';
 export interface Rigged extends Chibi { setFace(f: Face): void; face: Face; blinkT: number }
@@ -23,7 +25,8 @@ const urls = import.meta.glob('../art/*/*.png', { eager: true, import: 'default'
 const HEAD_Y = -104;
 
 const rigFor = (name: string) => rigs[`../art/${name.toLowerCase()}/rig.json`];
-const urlFor = (name: string, file: string) => urls[`../art/${name.toLowerCase()}/${file}`];
+// a file may live in another character's folder, written as "../choir/body.png" (the Choir variants share layers)
+const urlFor = (name: string, file: string) => urls[file.startsWith('../') ? `../art/${file.slice(3)}` : `../art/${name.toLowerCase()}/${file}`];
 
 /** True when generated art exists for this character. */
 export const hasArt = (name: string) => !!rigFor(name);
@@ -41,13 +44,14 @@ export function riggedChibi(name: string): Rigged | undefined {
   const by = { back, hairBack: hair, body, head, arm };
   view.addChild(back, hair, body, head, arm);
   hair.position.set(0, HEAD_Y); head.position.set(0, HEAD_Y);
+  const mx = rig.mirrored === false ? 1 : -1;
   const mk = (key: string, p: Part, parent: Container) => {
     const s = new Sprite(Assets.get<Texture>(urlFor(name, p.file)));
     s.anchor.set(p.pivot[0] / s.texture.width, p.pivot[1] / s.texture.height);
-    s.scale.set(-p.scale, p.scale);
-    if (key === 'arm') { parent.position.set(-p.pos[0], p.pos[1]); s.rotation = rig.armRest ?? 0; }
-    else if (key === 'head' || key === 'hairBack') s.position.set(-p.pos[0], p.pos[1] - HEAD_Y);
-    else s.position.set(-p.pos[0], p.pos[1]);
+    s.scale.set(mx * p.scale, p.scale);
+    if (key === 'arm') { parent.position.set(mx * p.pos[0], p.pos[1]); s.rotation = rig.armRest ?? 0; }
+    else if (key === 'head' || key === 'hairBack') s.position.set(mx * p.pos[0], p.pos[1] - HEAD_Y);
+    else s.position.set(mx * p.pos[0], p.pos[1]);
     parent.addChild(s);
     return s;
   };

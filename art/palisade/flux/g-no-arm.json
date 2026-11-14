@@ -1,0 +1,23 @@
+{
+ "job": "20261114092949-273d83",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: remove the mechanical arm on the viewer's right together with the tower shield it holds, and paint in the chassis, treads and white background that were behind them so the machine looks natural without that arm. Keep everything else exactly the same, same size and position.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 1,
+  "seed": 3901134008,
+  "imageNames": [
+   "flux-20261114092949-273d83-0.png"
+  ]
+ },
+ "prompt": "Edit this image: remove the mechanical arm on the viewer's right together with the tower shield it holds, and paint in the chassis, treads and white background that were behind them so the machine looks natural without that arm. Keep everything else exactly the same, same size and position.",
+ "images": [
+  "art\\palisade\\flux\\g-no-arm-1.png"
+ ]
+}

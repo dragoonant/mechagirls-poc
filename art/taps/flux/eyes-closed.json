@@ -1,0 +1,24 @@
+{
+ "job": "20261114090722-2fbec8",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Edit this image: keep everything identical, same size and position, but close both eyes fully, drawn as two calm downward-curved closed-eye lines with lashes, as a blink frame. Mouth stays closed. Plain pure white background.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 2,
+  "seed": 782369424,
+  "imageNames": [
+   "flux-20261114090722-2fbec8-0.png"
+  ]
+ },
+ "prompt": "Edit this image: keep everything identical, same size and position, but close both eyes fully, drawn as two calm downward-curved closed-eye lines with lashes, as a blink frame. Mouth stays closed. Plain pure white background.",
+ "images": [
+  "art\\taps\\flux\\eyes-closed-1.png",
+  "art\\taps\\flux\\eyes-closed-2.png"
+ ]
+}

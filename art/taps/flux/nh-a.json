@@ -1,0 +1,26 @@
+{
+ "job": "20261114091511-9733b5",
+ "params": {
+  "model": "klein",
+  "mode": "edit",
+  "aspect": "1:1",
+  "megapixels": 1,
+  "width": 1024,
+  "height": 1024,
+  "prompt": "Same art style, same head size and same rendering as the reference image, but a completely different character and a completely different, non-humanoid body: remove the sword, the wing guns, the human legs and arms entirely. Character design of a mecha girl, full body. The girl's head is the same size it would be on a 2.5-heads-tall figure, with very large eyes, and the machine body below it is NOT humanoid. Body type: a hovering repair sled in dark green-gray armour with sage trim and glowing soft green lights: the girl's armoured torso and head, with long mint-green hair and a single braid, rise from a flat hover platform with thrusters underneath and no legs at all. A crane-like repair arm with a glowing green wand tip extends from the right side, on the viewer's left. A drone dock with two small round repair drones hovering above it sits on the back of the platform. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left. Plain pure white background, no shadow on the ground, the whole machine in frame with margin, nothing cropped, wordless and untitled.",
+  "steps": 4,
+  "guidance": 1,
+  "batch": 4,
+  "seed": 2770031105,
+  "imageNames": [
+   "flux-20261114091511-9733b5-0.png"
+  ]
+ },
+ "prompt": "Same art style, same head size and same rendering as the reference image, but a completely different character and a completely different, non-humanoid body: remove the sword, the wing guns, the human legs and arms entirely. Character design of a mecha girl, full body. The girl's head is the same size it would be on a 2.5-heads-tall figure, with very large eyes, and the machine body below it is NOT humanoid. Body type: a hovering repair sled in dark green-gray armour with sage trim and glowing soft green lights: the girl's armoured torso and head, with long mint-green hair and a single braid, rise from a flat hover platform with thrusters underneath and no legs at all. A crane-like repair arm with a glowing green wand tip extends from the right side, on the viewer's left. A drone dock with two small round repair drones hovering above it sits on the back of the platform. Clean thick near-black outline, flat cel shading with one hard shadow tone and a bevelled rim light on the armour. Three-quarter view facing the viewer's left. Plain pure white background, no shadow on the ground, the whole machine in frame with margin, nothing cropped, wordless and untitled.",
+ "images": [
+  "art\\taps\\flux\\nh-a-1.png",
+  "art\\taps\\flux\\nh-a-2.png",
+  "art\\taps\\flux\\nh-a-3.png",
+  "art\\taps\\flux\\nh-a-4.png"
+ ]
+}
