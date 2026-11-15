@@ -35,6 +35,9 @@ the enemy, who attacks from the right). Clicking a filled slot with nothing sele
 the reserve. Reveille leads Squad 1. A second squad can take a relay or a patrol while she takes a
 site; whoever touches the Choir fights with her own members only.
 
+**Story.** Scenes play at the campaign's beats (click or Space to advance); the squads chat on the
+radio while they walk, and shout in battle.
+
 **Rules.** HP carries over between fights. A Vigil killed in battle is gone for good (SIGNAL LOST).
 If Reveille falls the campaign ends and RESTART begins a new one. When a mission ends with the enemy
 leader relieved (the Last Post sounds and her watch is ended), she joins the roster as a playable Vigil with her own stats and art. A battle that

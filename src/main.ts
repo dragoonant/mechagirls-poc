@@ -6,8 +6,9 @@ import { preloadScenery, sceneryTexture } from './scenery';
 import { W, H, ALLY, INK, PAPER, LOST, mkText, mkLabel, mkButton } from './ui';
 import { HERO, SCENARIOS, RELAY_NAMES, newGame, squadFor, relieve, SLOTS, type GameState, type Scenario } from './data';
 import { battleRoot, initBattle, updateBattle, runBattle, restartBattle } from './battle';
-import { worldRoot, initWorld, enterWorld, leaveWorld, updateWorld, togglePause, setModal, refreshHud } from './world';
+import { worldRoot, initWorld, enterWorld, leaveWorld, updateWorld, togglePause, setModal, refreshHud, announce } from './world';
 import { squadRoot, initSquad, openSquad, closeSquad } from './squad';
+import { storyRoot, initStory, playScene, playLines, hasScene, resetStory, storyActive, LOST_LINES } from './story';
 
 // ---------------------------------------------------------------- flow
 // title → overworld → battle → result → overworld; SIGNAL LOST when Reveille falls.
@@ -24,8 +25,22 @@ function setMode(m: Mode) {
   restartBtn.c.visible = m === 'battle';
 }
 function toWorld(ev: Parameters<typeof enterWorld>[1] = {}) { setMode('world'); enterWorld(game, ev); }
+/** A keyed story scene (once per campaign) with the overworld held still underneath. */
+async function story(key: string, force = false) {
+  if (!force && !hasScene(key)) return;
+  const inWorld = mode === 'world'; if (inWorld) setModal(true);
+  await playScene(key, force);
+  if (inWorld && mode === 'world') setModal(false);
+}
+async function storyLines(lines: Parameters<typeof playLines>[0]) {
+  if (!lines.length) return;
+  const inWorld = mode === 'world'; if (inWorld) setModal(true);
+  await playLines(lines);
+  if (inWorld && mode === 'world') setModal(false);
+}
 
 async function startMission(sc0: Scenario, k: number) {
+  await story(sc0.patrol != null ? 'before:patrol' : `before:${sc0.id}`);
   leaveWorld(); setMode('battle'); sfx.mission();
   let sc = sc0;
   // all three relays retuned: the factory is one Warden short
@@ -36,8 +51,12 @@ async function startMission(sc0: Scenario, k: number) {
   game.roster = game.roster.filter((v) => !r.lost.includes(v.def.name));
   for (const s of game.squads) s.formation = s.formation.map((n) => (n && r.lost.includes(n) ? null : n));
   if (r.heroDown) { gameOver(); return; }
-  if (!r.won) { toWorld({ retreat: k }); return; }
-  if (sc.patrol != null) { game.patrols[sc.patrol] = true; toWorld({ cleared: sc }); return; }
+  const lostLines = r.lost.map((n) => LOST_LINES[n]).filter(Boolean);
+  if (!r.won) {
+    const wiped = squadFor(game, k).length === 0;
+    toWorld({ retreat: k, quiet: true }); await storyLines(lostLines); await story(wiped ? 'squadLost' : 'retreat'); announce({ retreat: k }); return;
+  }
+  if (sc.patrol != null) { game.patrols[sc.patrol] = true; toWorld({ cleared: sc, quiet: true }); await storyLines(lostLines); await story('after:patrol'); announce({ cleared: sc }); return; }
   game.liberated[sc.id] = true;
   for (const v of game.roster) v.hp = v.def.hp;
   let recruited: string | undefined;
@@ -47,10 +66,12 @@ async function startMission(sc0: Scenario, k: number) {
     // first empty slot in any squad, Reveille's first
     for (const s of game.squads) { const free = s.formation.indexOf(null); if (free >= 0 && free < SLOTS.length) { s.formation[free] = d.name; break; } }
   }
-  toWorld({ liberated: sc, recruited });
+  toWorld({ liberated: sc, recruited, quiet: true });
+  await storyLines(lostLines); await story(`after:${sc.id}`);
+  announce({ liberated: sc, recruited });
 }
 function gameOver() { setMode('over'); leaveWorld(); sfx.lost(); }
-function newCampaign() { game = newGame(); setMode('title'); }
+function newCampaign() { game = newGame(); resetStory(); setMode('title'); }
 /** ?mission=2 or 3 starts next to that site with the earlier ones liberated and their aces recruited (playtest shortcut). */
 function sortie() {
   resumeAudio(); sfx.click();
@@ -63,10 +84,10 @@ function sortie() {
     }
     toWorld({ near: n - 1 }); return;
   }
-  toWorld();
+  toWorld(); void story('intro');
 }
 
-function openSquadScreen() { if (mode !== 'world') return; setMode('squad'); setModal(true); openSquad(game); }
+function openSquadScreen() { if (mode !== 'world' || storyActive()) return; setMode('squad'); setModal(true); openSquad(game); }
 function closeSquadScreen() { if (mode !== 'squad' || !game.squads[0].formation.includes(HERO)) return; closeSquad(); setModal(false); refreshHud(); setMode('world'); }
 
 // ---------------------------------------------------------------- boot
@@ -78,11 +99,11 @@ async function boot() {
   // a layer that fails to decode (for instance while the art pipeline is still writing it) must not stop the game
   try { await Promise.all([preloadArt(), preloadScenery()]); } catch (err) { console.warn('art preload incomplete', err); }
   loadSamples().catch((err) => console.warn('sfx incomplete', err));
-  initBattle();
-  initWorld({ onBattle: startMission, onSquad: openSquadScreen });
+  initBattle(); initStory();
+  initWorld({ onBattle: startMission, onSquad: openSquadScreen, onStory: (k) => { void story(k); } });
   initSquad(closeSquadScreen);
   const clip = new Graphics().rect(0, 0, W, H).fill(0xffffff);
-  root.addChild(battleRoot, worldRoot, squadRoot, ui, clip); root.mask = clip; app.stage.addChild(root);
+  root.addChild(battleRoot, worldRoot, squadRoot, ui, storyRoot, clip); root.mask = clip; app.stage.addChild(root);
 
   const spd = mkButton('SPEED 1×', W - 190, 30, 110, 34, () => { clock.speed = clock.speed === 1 ? 2 : clock.speed === 2 ? 0.5 : 1; spd.set(`SPEED ${clock.speed}×`); sfx.click(); });
   const snd = mkButton('SOUND ON', W - 70, 30, 110, 34, () => { setMuted(!muted); snd.set(muted ? 'SOUND OFF' : 'SOUND ON'); });
@@ -105,6 +126,7 @@ async function boot() {
   setMode('title');
 
   window.addEventListener('keydown', (e) => {
+    if (storyActive()) return;
     if (e.code === 'Space') { if (mode === 'world') { togglePause(); e.preventDefault(); } }
     else if (e.code === 'KeyF') { if (mode === 'world') openSquadScreen(); else if (mode === 'squad') closeSquadScreen(); }
     else if (e.code === 'Escape') { if (mode === 'squad') closeSquadScreen(); }

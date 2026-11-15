@@ -9,19 +9,22 @@ import { E, clock, tween, sfx, ambient } from './engine';
 import { W, H, ALLY, CHOIR, INK, PAPER, REPAIR, LOST, mkText, mkLabel, mkButton } from './ui';
 import { SCENARIOS, PATROLS, RELAY_NAMES, REGION_DONE, MAX_SQUADS, nextScenario, squadFor, squadSize, type GameState, type Scenario, type Def } from './data';
 import { sceneryTexture } from './scenery';
+import { BANTER, type Line } from './story';
 import { drawChibi, type Chibi } from './chibi';
 import { riggedChibi } from './rig';
 import gridJson from './walkgrid.json';
 
 export const worldRoot = new Container();
 const view = new Container(), mapL = new Container(), markL = new Container(), fxL = new Container(), hudL = new Container();
-export interface WorldHooks { onBattle(sc: Scenario, squad: number): void; onSquad(): void }
+export interface WorldHooks { onBattle(sc: Scenario, squad: number): void; onSquad(): void; onStory(key: string): void }
 export interface WorldEvent {
   liberated?: Scenario; recruited?: string; cleared?: Scenario;
   /** The squad that fought and lost. */
   retreat?: number;
   /** Start next to this site (the ?mission= shortcut). */
   near?: number;
+  /** Skip the caption and toast; main.ts plays a scene first and then calls announce(). */
+  quiet?: boolean;
 }
 
 // ---------------------------------------------------------------- the map (positions in painting pixels, times K)
@@ -110,7 +113,8 @@ interface Relay { x: number; y: number; c: Container; ring: Graphics; prog: Grap
 
 let sites: Site[] = [], patrols: Patrol[] = [], relays: Relay[] = [], squads: SquadM[] = [];
 let game: GameState, hooks: WorldHooks;
-let paused = false, modal = false, enteredAt = 0, grace = 0, selected = 0, follow = true;
+let paused = false, modal = false, enteredAt = 0, grace = 0, selected = 0, follow = true, banterT = 10;
+const recentBanter: number[] = [];
 const cam = { x: START.x, y: START.y, zoom: 0.85 };
 const keys = new Set<string>();
 let shimmer: Graphics, fog: Container, gulls: Graphics, regionT: Text, objL: Container, squadsL: Container, pauseL: Container, toastT: Text, toastTok = 0;
@@ -378,6 +382,7 @@ export function initWorld(h: WorldHooks) {
   hit.on('pointerupoutside', () => { down = null; dragging = false; });
   view.addChild(mapL, markL, fxL);
   worldRoot.addChild(view, hit, hudL); worldRoot.visible = false;
+  (window as any).worldDebug = { banter: () => banter(), get cam() { return cam; } }; // playtest console handle
   // squads sit above the hit layer so they can be clicked, so re-parent the marker layer's events: the
   // hit layer is behind view's markers in z, so put it under view and let markers stop propagation.
   worldRoot.setChildIndex(hit, 0);
@@ -398,7 +403,7 @@ export function initWorld(h: WorldHooks) {
 export function enterWorld(g: GameState, ev: WorldEvent = {}) {
   game = g; paused = false; pauseL.visible = false; worldRoot.visible = true; enteredAt = performance.now();
   const s0 = g.squads[0];
-  if (ev.near != null) s0.pos = { x: SITE_POS[ev.near].x - 120, y: SITE_POS[ev.near].y + 80 };
+  if (ev.near != null) s0.pos = { x: SITE_POS[ev.near].x - 260, y: SITE_POS[ev.near].y + 150 };
   if (!s0.pos.x && !s0.pos.y) s0.pos = { ...START };
   // a squad that was just formed starts beside Reveille's
   g.squads.forEach((s, k) => { if (k && squadSize(s) && !s.pos.x && !s.pos.y) s.pos = { x: s0.pos.x + 48 * k, y: s0.pos.y + 30 }; });
@@ -407,27 +412,36 @@ export function enterWorld(g: GameState, ev: WorldEvent = {}) {
   follow = true; cam.x = g.squads[selected].pos.x; cam.y = g.squads[selected].pos.y;
   grace = Math.max(grace, 2.5); // a breath before the Choir reacts
   ambient('ambWorld');
-  if (ev.liberated) {
-    const s = sites[ev.liberated.id]; s.healed = true;
-    sfx.relieved();
-    const all = g.liberated.every(Boolean);
-    bigCaption(all ? 'REGION LIBERATED' : 'SITE LIBERATED', all ? 'The drowned shipyards are free. Every squad fully repaired.' : `${ev.liberated.site} is ours. Every squad fully repaired.`, ALLY)
-      .then(() => { if (ev.recruited) toast(`${ev.recruited} joins the roster. Press F to set the formation.`); });
-  } else if (ev.cleared) { sfx.capture(); bigCaption('PATROL CLEARED', `${ev.cleared.name}: the road is quieter now.`, ALLY); }
-  else if (ev.recruited) toast(`${ev.recruited} joins the roster. Press F to set the formation.`);
   if (ev.retreat != null) {
     // fall back toward the wake point and give the Choir time to lose interest
     const s = g.squads[ev.retreat], d = dist(s.pos, START) || 1, k = Math.min(1, 140 / d);
     s.pos = { x: s.pos.x + (START.x - s.pos.x) * k, y: s.pos.y + (START.y - s.pos.y) * k }; grace = 5;
     squads[ev.retreat]?.c.position.copyFrom(s.pos);
-    toast('The squad withdrew. The Choir still holds the ground.');
   }
+  banterT = 10;
+  if (!ev.quiet) announce(ev);
+}
+/** The caption and toast for what just happened (split from enterWorld so a story scene can run first). */
+export function announce(ev: WorldEvent) {
+  if (ev.liberated) {
+    const s = sites[ev.liberated.id]; s.healed = true;
+    sfx.relieved();
+    const all = game.liberated.every(Boolean);
+    bigCaption(all ? 'REGION LIBERATED' : 'SITE LIBERATED', all ? 'The drowned shipyards are free. Every squad fully repaired.' : `${ev.liberated.site} is ours. Every squad fully repaired.`, ALLY)
+      .then(() => { if (ev.recruited) toast(`${ev.recruited} joins the roster. Press F to set the formation.`); });
+  } else if (ev.cleared) { sfx.capture(); bigCaption('PATROL CLEARED', `${ev.cleared.name}: the road is quieter now.`, ALLY); }
+  else if (ev.recruited) toast(`${ev.recruited} joins the roster. Press F to set the formation.`);
+  if (ev.retreat != null) toast('The squad withdrew. The Choir still holds the ground.');
 }
 export function leaveWorld() { worldRoot.visible = false; ambient(null); }
 export function togglePause() { paused = !paused; pauseL.visible = paused; }
 export const worldPaused = () => paused;
 /** Let the squads stand still while a menu is open. */
-export function setModal(on: boolean) { modal = on; if (!on) { enteredAt = performance.now(); buildSquads(); refreshHud(); } }
+export function setModal(on: boolean) {
+  modal = on;
+  if (on) for (const q of squads) q.c.children.filter((c) => c.zIndex === 100).forEach((c) => c.destroy({ children: true })); // radio bubbles
+  else { enteredAt = performance.now(); buildSquads(); refreshHud(); }
+}
 
 function heal(q: SquadM, at: { x: number; y: number }, label: string) {
   let healed = 0;
@@ -445,6 +459,31 @@ function retune(i: number, q: SquadM) {
   heal(q, r, 'RELAY REPAIR');
   const n = game.relays.filter(Boolean).length;
   toast(n === RELAY_NAMES.length ? 'All relays retuned. The factory will be one Warden short.' : `${RELAY_NAMES[i]} retuned (${n}/${RELAY_NAMES.length}).`);
+  if (n === 1) hooks.onStory('relay:first'); else if (n === RELAY_NAMES.length) hooks.onStory('relay:all');
+}
+// ---------------------------------------------------------------- radio banter
+const labelScale = () => Math.min(1.9, Math.max(1, 0.95 / cam.zoom));
+function bubble(q: SquadM, line: Line): Promise<void> {
+  const c = new Container(); c.zIndex = 100;
+  const name = mkLabel(line.who.toUpperCase(), 10, ALLY, { stroke: undefined }); name.anchor.set(0, 0);
+  const t = mkLabel(line.text, 12, PAPER, { stroke: undefined, wordWrap: true, wordWrapWidth: 250, align: 'left', lineHeight: 15 }); t.anchor.set(0, 0);
+  const w = Math.max(name.width, t.width) + 22, h = t.height + 30;
+  const g = new Graphics().roundRect(-w / 2, -h, w, h, 6).fill({ color: INK, alpha: 0.82 }).roundRect(-w / 2, -h, w, h, 6).stroke({ width: 1, color: 0x2a3644 }).poly([-5, 0, 5, 0, 0, 7]).fill({ color: INK, alpha: 0.82 });
+  name.position.set(-w / 2 + 11, -h + 7); t.position.set(-w / 2 + 11, -h + 20);
+  c.addChild(g, name, t); c.position.set(0, -52); c.scale.set(labelScale()); c.alpha = 0; q.c.addChild(c);
+  tween(c, { alpha: 1 }, 160, E.lin, true);
+  return tween({}, {}, 1500 + line.text.length * 42, E.lin, true).then(() => tween(c, { alpha: 0 }, 220, E.lin, true)).then(() => { if (!c.destroyed) c.destroy({ children: true }); });
+}
+async function banter() {
+  const live = squads.filter((q) => q.c.visible); if (!live.length) return;
+  const q = live[Math.floor(Math.random() * live.length)];
+  const members = squadFor(game, q.k).map((m) => m.def.name);
+  const fits = BANTER.map((b, i) => ({ b, i })).filter(({ b }) => b.need.every((n) => members.includes(n)));
+  const fresh = fits.filter(({ i }) => !recentBanter.includes(i));
+  const pool = fresh.length ? fresh : fits; if (!pool.length) return;
+  const { b, i } = pool[Math.floor(Math.random() * pool.length)];
+  recentBanter.push(i); if (recentBanter.length > 8) recentBanter.shift();
+  for (const line of b.lines) { if (q.c.destroyed || !worldRoot.visible || modal) return; await bubble(q, line); }
 }
 function moveGroup(g: Group, to: { x: number; y: number }, step: number): boolean {
   const e = g.c.position, d = dist(e, to);
@@ -498,6 +537,7 @@ export function updateWorld(real: number) {
   if (paused || modal) return;
   const dt = (real * clock.speed) / 1000;
   if (grace > 0) grace -= dt;
+  if ((banterT -= dt) <= 0) { banterT = 24 + Math.random() * 18; void banter(); }
   // squads follow their paths
   for (const q of squads) {
     if (!q.c.visible) continue;

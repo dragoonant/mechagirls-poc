@@ -8,6 +8,7 @@ import { riggedChibi, blink, type Rigged } from './rig';
 import { W, H, ALLY, CHOIR, INK, PAPER, LOST, REPAIR, mkText, mkButton } from './ui';
 import { HERO, type Def, type Scenario, type SquadMember, type Wave } from './data';
 import { backdrop } from './scenery';
+import { BARKS, LAST_WORDS } from './story';
 
 /** Generated, rigged art when art/<art ?? name>/rig.json exists, else the shape placeholder. */
 const makeChibi = (d: Def): Chibi => riggedChibi(d.art ?? d.name) ?? drawChibi(d.look);
@@ -153,6 +154,19 @@ function ring(x: number, y: number, color: number, to = 2.4, ms = 420, squash = 
   g.blendMode = 'add'; g.position.set(x, y); g.scale.set(0.2, 0.2 * squash); fxL.addChild(g);
   tween(g.scale, { x: to, y: to * squash }, ms); fade(g, ms);
 }
+// a speech bubble over a unit, rate limited so the fight never turns into a comic strip
+let lastBark = -1e9;
+function bark(u: Unit, text: string, urgent = false) {
+  const now = performance.now(); if (!urgent && now - lastBark < 1800) return; lastBark = now;
+  const c = new Container(); c.zIndex = 1e6;
+  const t = mkText(text, 15, PAPER, { fontStyle: 'normal', fontWeight: '600', letterSpacing: 1, stroke: undefined, wordWrap: true, wordWrapWidth: 260, align: 'left' }); t.anchor.set(0, 0);
+  const w = t.width + 22, h = t.height + 16;
+  const g = new Graphics().roundRect(-w / 2, -h, w, h, 6).fill({ color: INK, alpha: 0.85 }).roundRect(-w / 2, -h, w, h, 6).stroke({ width: 1.5, color: u.d.side ? CHOIR : ALLY, alpha: 0.7 }).poly([-5, 0, 5, 0, 0, 7]).fill({ color: INK, alpha: 0.85 });
+  t.position.set(-w / 2 + 11, -h + 8); c.addChild(g, t);
+  c.position.set(u.root.x, u.root.y - 190 * u.s - u.hover - 36); c.alpha = 0; fxL.addChild(c);
+  tween(c, { alpha: 1 }, 120, E.lin, true);
+  wait(1300 + text.length * 30, true).then(() => fade(c, 200, true));
+}
 function floatText(x: number, y: number, s: string, color: number, size: number) {
   const t = mkText(s, size, color); t.position.set(x, y); t.scale.set(1.7); fxL.addChild(t);
   tween(t.scale, { x: 1, y: 1 }, 160, E.back, true);
@@ -232,6 +246,7 @@ async function hit(att: Unit, tgt: Unit, mult: number, o: HitO = {}) {
 }
 async function shatter(u: Unit) {
   u.broken = true; u.c.arm.visible = false; u.drawBar();
+  bark(u, u.d.side ? pick(BARKS.shatter) : u.d.name === 'Palisade' ? pick(BARKS.doorAjar) : 'Guard is down.');
   const p = u.chest; sfx.shatter(); clock.stop = 220; flash(0xcfeaff, 0.6, 260); shake(20);
   emit(p.x + u.facing * 30, p.y, { n: 30, color: u.d.look.trim, speed: [150, 620], life: 900, len: 16, size: 12, grav: 900, spin: true });
   emit(p.x + u.facing * 30, p.y, { n: 16, color: 0xcfeaff, speed: [200, 700], life: 500, len: 20, size: 3, grav: 300, add: true });
@@ -240,6 +255,7 @@ async function shatter(u: Unit) {
   await wait(320, true);
 }
 async function kill(u: Unit) {
+  if (u.d.side === 0 && LAST_WORDS[u.d.name]) bark(u, LAST_WORDS[u.d.name], true);
   u.alive = false; u.charmed = 0; u.bar.visible = false; u.label.visible = false;
   const p = u.chest; letterbox(true); clock.scale = 0.1; speedLines(false);
   camTo(p.x, p.y - 10, 1.6, 240, E.out);
@@ -314,6 +330,7 @@ async function dive(att: Unit, tgt0: Unit, skill: string) {
   await wait(230); await settle(); camTo(W / 2, H / 2, 1, 260);
 }
 async function gatling(att: Unit, skill: string) {
+  if (att.d.name === 'Tattoo' && Math.random() < 0.35) bark(att, pick(BARKS.gatling));
   banner(att, skill); att.busy = true;
   camTo(W / 2 + att.facing * 110, 360, 1.1, 260); tween(att.c.arm, { rotation: -0.04 }, 120); pose(att, { lean: -0.16, squash: 0.06, nod: -0.06 }, 160);
   await wait(160);
@@ -332,7 +349,7 @@ async function gatling(att: Unit, skill: string) {
 async function repair(att: Unit, tgt: Unit) {
   banner(att, 'Field Repair'); att.busy = true;
   camTo((att.root.x + tgt.root.x) / 2, 370, 1.16, 240); tween(att.c.arm, { rotation: -0.9 }, 160); pose(att, { lean: 0.14, nod: 0.14 }, 220);
-  await wait(220); sfx.heal();
+  await wait(220); sfx.heal(); if (att.d.name === 'Taps') bark(att, pick(BARKS.heal));
   const p = tgt.chest;
   line(att.root.x - 46 * att.facing, att.root.y - 150, p.x, p.y, REPAIR, 4, 380);
   ring(p.x, tgt.root.y - 6, REPAIR, 2, 480, 0.3);
@@ -352,6 +369,7 @@ async function bolt(att: Unit, tgt0: Unit, skill: string, color: number, mult: n
   await wait(240); await settle(); camTo(W / 2, H / 2, 1, 260);
 }
 async function hymn(att: Unit) {
+  if (Math.random() < 0.5) bark(att, pick(BARKS.hymn));
   banner(att, 'Hymn of Stillness'); att.busy = true; letterbox(true);
   const hx = att.root.x, hy = att.root.y - 148 * att.s;
   await Promise.all([camTo(hx - 60, hy + 60, 1.45, 320), tween(att.c.arm, { rotation: -0.55 }, 300), pose(att, { lean: -0.1, nod: -0.18, squash: -0.03 }, 300)]);
@@ -369,7 +387,7 @@ async function hymn(att: Unit) {
 }
 async function daybreak(att: Unit) {
   banner(att, 'Reveille Call: Daybreak'); att.busy = true;
-  sfx.daybreak(); await cutIn(att, 'REVEILLE CALL', 'DAYBREAK');
+  bark(att, pick(BARKS.daybreak)); sfx.daybreak(); await cutIn(att, 'REVEILLE CALL', 'DAYBREAK');
   letterbox(true);
   const choose = () => { const f = frontOf(1); return f.find((u) => u.guard > 0) ?? f.sort((a, b) => a.hp - b.hp)[0]; };
   let tgt = choose();
@@ -404,6 +422,7 @@ async function daybreak(att: Unit) {
 
 // ---- the Hymn as a charm (mission 3)
 function setCharmed(u: Unit, on: boolean) {
+  if (u.d.side === 0 && u.alive) bark(u, pick(on ? BARKS.charmed : BARKS.freed), true);
   u.charmed = on ? 2 : 0; u.flip.tint = u.restTint; u.drawBar();
   if (!on) floatText(u.chest.x, u.chest.y - 80, 'HYMN BROKEN', ALLY, 30);
 }

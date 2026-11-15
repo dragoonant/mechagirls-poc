@@ -57,6 +57,14 @@ Code map:
   squads as figure groups, garrisons, roaming patrols, relays, beacon repair, HUD with squads and
   objectives, minimap, pause. Positions are written in painting pixels times `K` (1.7), so they can
   be read straight off `art/bg/raw/world.png`.
+- `src/story.ts`: the writing. A voice guide for the cast at the top, keyed scenes (`intro`,
+  `before:N`/`after:N` per mission, `before:patrol`/`after:patrol`, `relay:first`/`relay:all`, `retreat`,
+  `squadLost`), one line per Vigil for when she is lost for good, the overworld radio banter pool
+  (each entry names the Vigils that must share a squad), battle barks and last words, and the dialogue
+  box itself (portrait from the rig with mouth-open while typing, click or Space to advance). Scenes
+  play once per campaign; `main.ts` sequences them around battles and `world.ts` fires the relay ones.
+  Tone the owner asked for (2026-11-15): a little melancholy, a lot of funny, mecha girls trying to get
+  along. Add lines there, not in the game code.
 - `src/scenery.ts`: loads the paintings (through `<img>`, see the artifact gotcha) and splits a battle
   painting into a parallax far layer and a feathered floor at a per-painting horizon.
 - `src/squad.ts`: the formation screen, one 2x2 grid per squad tab (three squads, Reveille fixed in Squad 1).
@@ -187,6 +195,12 @@ Suggested order, each step ending in something the owner can open:
 
 **Artifact gotcha (fixed 2026-11-14):** the artifact viewer's Content Security Policy refuses `fetch()` of `data:` URLs, which is how PixiJS loads textures by default, so every inlined layer failed and units were invisible in the published build (fine on localhost). `preloadArt()` in `src/rig.ts` now forces `<img>` loading (`Assets.setPreferences({ preferCreateImageBitmap: false, preferWorkers: false })`) and `riggedChibi` falls back to the drawn placeholder if a layer is missing. Any other asset load in the artifact must go through `<img>`/`Image`, never `fetch`. Test a build under the same policy by wrapping `dist/artifact.html` in a page with `<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src 'self' data: blob:">` and serving it locally.
 
+**Story (2026-11-15).** First pass of the writing is in `src/story.ts`: eight scripted scenes with
+portraits, five loss lines, eighteen banter exchanges, battle barks. Reveille keeps a log nobody
+reads; Palisade is the door; Tattoo has been at ninety-seven percent ammo for three centuries; Taps
+keeps "the book"; Antiphon asks to be notified when something is a joke; Litany retired. Region 2
+will need its own scenes and new banter for new recruits.
+
 ## Still open
 
 - Names and designs for the Bulwark, Gunner and Tender in the starting squad (Palisade, Tattoo and
@@ -196,6 +210,8 @@ Suggested order, each step ending in something the owner can open:
   pasted; the key was never stored). Regenerate or add sounds with `ELEVENLABS_API_KEY` set and
   `node tools/sfx-gen.mjs [name]`; durations must be 0.5 to 30 s. Nobody has listened to them in the
   game yet; the mix (per-sound volumes in `src/engine.ts`) is untuned. No music yet.
+- Story: the scenes were watched in the dev build but not read through by the owner; the banter
+  timer (24 to 42 s between exchanges) and the typewriter speed are first guesses.
 - Overworld: the new map and its objectives were smoke-tested by stepping the game clock, not played
   by hand; patrol speeds, chase range and the five-second relay hold are first guesses (constants at the
   top of `src/world.ts`). A squad can still be sent through flooded lots that the colour mask reads as

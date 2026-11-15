@@ -42,6 +42,9 @@ const antiphon = ([row, lane]: Slot): Def => ({ name: 'Antiphon', title: 'Cantor
 const litany = ([row, lane]: Slot): Def => ({ name: 'Litany', title: 'Choir Cantor', cls: 'Cantor', side: 1, row, lane, hp: 340, atk: 32, def: 16, spd: 24, guard: 8, leader: true, charmer: true, art: 'antiphon',
   look: choirLook('staff', { armor: 0xd8d2c2, trim: 0xc9a24a, accent: 0xffcf6a, hairTip: 0xc9b98a }) });
 
+/** Everyone who speaks, for portraits: the Vigils, the two aces, and a generic Choir voice last. */
+export const CAST: Def[] = [...VIGILS, antiphon([0, 0]), litany([0, 0]), { ...chorister([0, 0]), name: 'Choir' }];
+
 /** A relieved ace as a playable Vigil: same stats and art, our side, no longer a leader or a charmer. */
 export const relieve = (d: Def): Def => ({ ...d, side: 0, row: 0, lane: 0, leader: false, charmer: false, title: `${d.title} · watch ended` });
 
