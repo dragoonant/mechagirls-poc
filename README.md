@@ -18,17 +18,22 @@ npm run build   # dist/index.html (single file) and dist/artifact.html
 **Title.** Press **SORTIE**. Speed (1x / 2x / 0.5x) and Sound are at the top right on every screen;
 Restart (replay the current fight) appears during a battle.
 
-**Overworld.** Click anywhere on the map and Reveille's squad walks there in real time. **Space**
-pauses. The Choir garrison at the next mission site patrols a short loop; touching it, or clicking
-it while you stand next to it, starts that mission. Sites unlock in order; a liberated site raises a
-beacon that repairs the squad by half of its missing HP every time you pass through it, and winning
-a mission repairs the squad fully. The panel on the left shows the roster with HP, the current
-objective and the controls.
+**Overworld.** A painted map of the whole region, bigger than the screen: drag or **WASD** to pan,
+the mouse wheel zooms, the minimap at the bottom right jumps the camera, **C** snaps it back to the
+selected squad. Click a squad (or press **1 2 3**) to select it, then click anywhere on land and it
+walks there in real time, around the water. **Space** pauses. Click a Choir garrison, patrol or relay
+and the squad goes there and engages on arrival; the Choir also chases squads that come close. Sites
+unlock in order. Side objectives: hold a squad on a **signal relay** for five seconds to retune it
+(each retuned relay repairs squads passing by; all three call one Warden away from the factory), and
+clear the two **roaming patrols** that hunt the roads. A liberated site raises a beacon that repairs
+squads passing through, and winning a mission repairs everyone fully. The panel on the left shows
+the squads with HP, the current objective and the side objectives.
 
-**Squad screen.** Press **F** or the SQUAD button on the overworld. Click a Vigil in the roster, then
-a slot on the 2x2 grid (FRONT is the column nearer the enemy, who attacks from the right). Clicking a
-filled slot with nothing selected withdraws her to the reserve. Reveille must be deployed. Up to four
-of the living Vigils fight; the rest wait in reserve.
+**Squad screen.** Press **F** or the SQUADS button on the overworld. Pick a squad tab (up to three
+squads), click a Vigil in the roster, then a slot on that squad's 2x2 grid (FRONT is the column nearer
+the enemy, who attacks from the right). Clicking a filled slot with nothing selected withdraws her to
+the reserve. Reveille leads Squad 1. A second squad can take a relay or a patrol while she takes a
+site; whoever touches the Choir fights with her own members only.
 
 **Rules.** HP carries over between fights. A Vigil killed in battle is gone for good (SIGNAL LOST).
 If Reveille falls the campaign ends and RESTART begins a new one. When a mission ends with the enemy

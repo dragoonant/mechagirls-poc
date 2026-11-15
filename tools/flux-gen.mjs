@@ -1,6 +1,6 @@
 // Drive the local Flux Studio (3D Model Generation/flux-studio, port 7880) for character art.
 //
-//   node tools/flux-gen.mjs t2i  <outdir> "<prompt>" [--batch 4] [--aspect 1:1] [--seed N] [--steps N] [--guidance N]
+//   node tools/flux-gen.mjs t2i  <outdir> "<prompt>" [--batch 4] [--aspect 1:1] [--mp 1|2] [--seed N] [--steps N] [--guidance N]
 //   node tools/flux-gen.mjs edit <outdir> "<prompt>" --image <png> [--image <png2>] [--batch 4] [...]
 //   node tools/flux-gen.mjs free            # let the studio unload the model
 //
@@ -25,7 +25,7 @@ if (cmd === 'free') { await json('/api/settings', { freeAfter: true }); console.
 if (!['t2i', 'edit'].includes(cmd) || !outdir || !prompt) { console.error('usage: see header'); process.exit(2); }
 
 const body = {
-  model: 'klein', mode: cmd, prompt, aspect: opt('aspect', '1:1'), megapixels: 1,
+  model: 'klein', mode: cmd, prompt, aspect: opt('aspect', '1:1'), megapixels: +opt('mp', 1),
   batch: +opt('batch', 4), steps: +opt('steps', 4), guidance: opt('guidance') ? +opt('guidance') : undefined, seed: opt('seed') ? +opt('seed') : undefined,
 };
 if (cmd === 'edit') {

@@ -43,14 +43,62 @@ export const rand = (a: number, b: number) => a + Math.random() * (b - a);
 export const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 
 // ---- sound ----
+// Samples (art/sfx/*.mp3, made with tools/sfx-gen.mjs through ElevenLabs) with the old synth as the
+// fallback for any sound that has no file. The build inlines the files as data: URLs; they are decoded
+// from base64 here rather than fetched, because the artifact sandbox refuses fetch() of data: URLs.
+const sampleUrls = import.meta.glob('../art/sfx/*.mp3', { eager: true, import: 'default', query: '?url' }) as Record<string, string>;
+const samples = new Map<string, AudioBuffer>();
 let ac: AudioContext | null = null;
-let master: GainNode | null = null;
+let master: GainNode | null = null, ambGain: GainNode | null = null, ambSrc: AudioBufferSourceNode | null = null, ambName = '';
 export let muted = false;
+/** Create the context at boot (it stays suspended until a gesture) so the samples can decode early. */
 export function initAudio() {
   if (ac) return;
-  try { ac = new AudioContext(); master = ac.createGain(); master.gain.value = 0.5; master.connect(ac.destination); } catch { ac = null; }
+  try {
+    ac = new AudioContext(); master = ac.createGain(); master.gain.value = 0.5; master.connect(ac.destination);
+    ambGain = ac.createGain(); ambGain.gain.value = 0; ambGain.connect(master);
+  } catch { ac = null; }
 }
+/** Call from a click: browsers only start audio after a gesture. */
+export function resumeAudio() { ac?.resume().catch(() => {}); }
 export function setMuted(m: boolean) { muted = m; if (master) master.gain.value = m ? 0 : 0.5; }
+async function bytesOf(u: string): Promise<ArrayBuffer> {
+  if (!u.startsWith('data:')) return (await fetch(u)).arrayBuffer();
+  const bin = atob(u.slice(u.indexOf(',') + 1)), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr.buffer;
+}
+export async function loadSamples() {
+  if (!ac) return;
+  const ctx = ac;
+  const r = await Promise.allSettled(Object.entries(sampleUrls).map(async ([k, u]) => {
+    const name = k.slice(k.lastIndexOf('/') + 1, -4);
+    samples.set(name, await ctx.decodeAudioData(await bytesOf(u)));
+  }));
+  const failed = r.filter((x) => x.status === 'rejected').length;
+  if (failed) console.warn(`sfx: ${failed}/${r.length} samples failed to decode`);
+}
+export const hasSample = (name: string) => samples.has(name);
+/** Play a sample once; false when it is missing (the caller then synthesizes). */
+function play(name: string, vol = 1, rate = 1): boolean {
+  const b = samples.get(name); if (!b || !ac || !master) return false;
+  const s = ac.createBufferSource(); s.buffer = b; s.playbackRate.value = rate;
+  const g = ac.createGain(); g.gain.value = vol; s.connect(g).connect(master); s.start();
+  return true;
+}
+/** Cross-fade to a looping ambience, or to silence with null. */
+export function ambient(name: string | null, vol = 0.35) {
+  if (!ac || !ambGain || name === ambName) return;
+  const now = ac.currentTime, old = ambSrc, oldGain = ambGain;
+  oldGain.gain.cancelScheduledValues(now); oldGain.gain.setValueAtTime(oldGain.gain.value, now); oldGain.gain.linearRampToValueAtTime(0, now + 1.2);
+  if (old) setTimeout(() => { try { old.stop(); } catch {} }, 1400);
+  ambSrc = null; ambName = name ?? '';
+  const b = name ? samples.get(name) : undefined; if (!b || !master) return;
+  const g = ac.createGain(); g.gain.value = 0; g.connect(master); ambGain = g;
+  const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(); ambSrc = s;
+  g.gain.linearRampToValueAtTime(vol, now + 1.5);
+}
+const jit = () => 0.94 + Math.random() * 0.12;
 
 function noise(d: number, freq: number, type: BiquadFilterType, vol: number, sweep?: number) {
   if (!ac || !master) return;
@@ -70,16 +118,22 @@ function tone(f: number, d: number, type: OscillatorType, vol: number, slide?: n
   o.connect(g).connect(master); o.start(); o.stop(ac.currentTime + d);
 }
 export const sfx = {
-  hit() { noise(0.12, 900, 'lowpass', 0.5); tone(120, 0.12, 'sine', 0.5, 50); },
-  heavy() { noise(0.35, 500, 'lowpass', 0.9); tone(80, 0.4, 'sine', 0.9, 30); },
-  slash() { noise(0.15, 2500, 'highpass', 0.3, 6000); },
-  shot() { noise(0.05, 1800, 'bandpass', 0.22); },
-  heal() { tone(660, 0.12, 'sine', 0.2); setTimeout(() => tone(990, 0.22, 'sine', 0.2), 90); },
-  cut() { tone(200, 0.45, 'sawtooth', 0.14, 1200); noise(0.4, 400, 'bandpass', 0.25, 4000); },
-  beam() { tone(880, 0.6, 'sawtooth', 0.1, 220); tone(440, 0.6, 'sine', 0.2, 110); },
-  shatter() { noise(0.4, 4000, 'highpass', 0.5); tone(1400, 0.25, 'triangle', 0.2, 300); },
-  dash() { noise(0.2, 600, 'bandpass', 0.22, 3000); },
-  guard() { tone(520, 0.1, 'square', 0.12, 260); noise(0.08, 3000, 'highpass', 0.25); },
-  relieved() { tone(523, 0.5, 'sine', 0.2); setTimeout(() => tone(659, 0.5, 'sine', 0.2), 160); setTimeout(() => tone(784, 0.9, 'sine', 0.2), 320); },
-  lost() { tone(300, 0.9, 'sine', 0.3, 70); },
+  hit() { if (!play('hit', 0.7, jit())) { noise(0.12, 900, 'lowpass', 0.5); tone(120, 0.12, 'sine', 0.5, 50); } },
+  heavy() { if (!play('heavy', 1, jit())) { noise(0.35, 500, 'lowpass', 0.9); tone(80, 0.4, 'sine', 0.9, 30); } },
+  slash() { if (!play('slash', 0.6, jit())) noise(0.15, 2500, 'highpass', 0.3, 6000); },
+  shot() { if (!play('shot', 0.45, 0.9 + Math.random() * 0.25)) noise(0.05, 1800, 'bandpass', 0.22); },
+  heal() { if (!play('heal', 0.6)) { tone(660, 0.12, 'sine', 0.2); setTimeout(() => tone(990, 0.22, 'sine', 0.2), 90); } },
+  cut() { if (!play('cut', 0.9)) { tone(200, 0.45, 'sawtooth', 0.14, 1200); noise(0.4, 400, 'bandpass', 0.25, 4000); } },
+  beam() { if (!play('beam', 0.7, jit())) { tone(880, 0.6, 'sawtooth', 0.1, 220); tone(440, 0.6, 'sine', 0.2, 110); } },
+  shatter() { if (!play('shatter', 0.9)) { noise(0.4, 4000, 'highpass', 0.5); tone(1400, 0.25, 'triangle', 0.2, 300); } },
+  dash() { if (!play('dash', 0.5, jit())) noise(0.2, 600, 'bandpass', 0.22, 3000); },
+  guard() { if (!play('guard', 0.7, jit())) { tone(520, 0.1, 'square', 0.12, 260); noise(0.08, 3000, 'highpass', 0.25); } },
+  relieved() { if (!play('relieved', 0.9)) { tone(523, 0.5, 'sine', 0.2); setTimeout(() => tone(659, 0.5, 'sine', 0.2), 160); setTimeout(() => tone(784, 0.9, 'sine', 0.2), 320); } },
+  lost() { if (!play('lost', 0.9)) tone(300, 0.9, 'sine', 0.3, 70); },
+  /** Reveille's own call, on the Daybreak cut-in. */
+  daybreak() { if (!play('daybreak', 0.9)) { tone(392, 0.12, 'square', 0.1); setTimeout(() => tone(523, 0.12, 'square', 0.1), 130); setTimeout(() => tone(659, 0.4, 'square', 0.1), 260); } },
+  capture() { if (!play('capture', 0.8)) { tone(440, 0.2, 'sine', 0.15); setTimeout(() => tone(880, 0.4, 'sine', 0.15), 180); } },
+  click() { if (!play('click', 0.5)) tone(900, 0.04, 'square', 0.06); },
+  mission() { if (!play('mission', 1)) { noise(0.5, 200, 'lowpass', 0.8); tone(60, 0.7, 'sine', 0.8, 35); } },
+  alarm() { if (!play('alarm', 0.6)) { tone(740, 0.12, 'square', 0.08); setTimeout(() => tone(620, 0.16, 'square', 0.08), 150); } },
 };

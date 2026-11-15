@@ -7,6 +7,7 @@ import { drawChibi, type Chibi } from './chibi';
 import { riggedChibi, blink, type Rigged } from './rig';
 import { W, H, ALLY, CHOIR, INK, PAPER, LOST, REPAIR, mkText, mkButton } from './ui';
 import { HERO, type Def, type Scenario, type SquadMember, type Wave } from './data';
+import { backdrop } from './scenery';
 
 /** Generated, rigged art when art/<art ?? name>/rig.json exists, else the shape placeholder. */
 const makeChibi = (d: Def): Chibi => riggedChibi(d.art ?? d.name) ?? drawChibi(d.look);
@@ -67,7 +68,9 @@ const foes = () => units.filter((u) => u.alive && u.side === 1);
 const sideOf = (s: number) => units.filter((u) => u.alive && u.side === s);
 function frontOf(side: number) { const a = sideOf(side), f = a.filter((u) => u.d.row === 0); return f.length ? f : a; }
 const leaderDown = () => units.some((u) => u.d.leader && u.relieved);
-const heroAlive = () => units.some((u) => u.d.name === HERO && u.alive);
+/** Whether Reveille is in this fight at all; a second squad fights without her and her fate is not in play. */
+const hasHero = () => units.some((u) => u.d.name === HERO && u.d.side === 0);
+const heroAlive = () => !hasHero() || units.some((u) => u.d.name === HERO && u.alive);
 const over = () => leaderDown() || !foes().length || !allies().length || !heroAlive() || lockOpen;
 
 function updateUnits(dt: number) {
@@ -366,7 +369,7 @@ async function hymn(att: Unit) {
 }
 async function daybreak(att: Unit) {
   banner(att, 'Reveille Call: Daybreak'); att.busy = true;
-  await cutIn(att, 'REVEILLE CALL', 'DAYBREAK');
+  sfx.daybreak(); await cutIn(att, 'REVEILLE CALL', 'DAYBREAK');
   letterbox(true);
   const choose = () => { const f = frontOf(1); return f.find((u) => u.guard > 0) ?? f.sort((a, b) => a.hp - b.hp)[0]; };
   let tgt = choose();
@@ -563,8 +566,10 @@ async function finish(sc: Scenario): Promise<BattleResult> {
   for (const u of units) if (u.d.side === 0) hp[u.d.name] = u.alive ? u.hp : 0;
   const lines = won
     ? [recruited ? `${recruited.name}'s watch is ended. She joins the roster.` : sc.lock && !lockOpen ? 'The ambush is destroyed before the lock opens.' : sc.winText, lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.']
-    : hero ? ['The squad withdraws. The site is still held.', lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.'] : ['Reveille squad has gone silent.'];
-  await showResult(won ? 'VICTORY' : hero ? 'WITHDRAWN' : 'DEFEAT', lines, won ? ALLY : hero ? CHOIR : LOST);
+    : hero ? [sc.patrol != null ? 'The squad withdraws. The patrol is still out there.' : 'The squad withdraws. The site is still held.', lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.'] : ['Reveille squad has gone silent.'];
+  const wiped = hero && !allies().length;
+  if (wiped) lines.splice(0, 1, 'The squad has gone silent. Reveille fights on elsewhere.');
+  await showResult(won ? 'VICTORY' : !hero ? 'DEFEAT' : wiped ? 'SQUAD LOST' : 'WITHDRAWN', lines, won ? ALLY : hero && !wiped ? CHOIR : LOST);
   return { won, hp, lost, recruited, heroDown: !hero };
 }
 
@@ -593,7 +598,7 @@ function cleanup() {
 let current: { sc: Scenario; squad: SquadMember[]; res: (r: BattleResult) => void } | null = null;
 function start() {
   cleanup();
-  const { sc, squad } = current!; scenario = sc;
+  const { sc, squad } = current!; scenario = sc; paintScene(sc.bg);
   units = [...squad.map((m) => new Unit(m.def, m.hp)), ...sc.enemies.map((d) => new Unit(d))];
   if (sc.lock) { drawLockProp(false); drawLockHud(); }
   const mine = current;
@@ -608,7 +613,25 @@ export function restartBattle() { if (current) start(); }
 export const battleActive = () => current !== null;
 
 // ---------------------------------------------------------------- scenery
-let shimmer: Graphics;
+let shimmer: Graphics, shimmerColor = 0xf6c58c;
+const procFar = new Container(), procGround = new Container(), paintFar = new Container(), paintGround = new Container();
+const SHIMMER: Record<string, number> = { slipway: 0xf6c58c, quay: 0xf6c58c, drydock: 0x9fc8e8, factory: 0xe8f0c8 };
+/** Put the scenario's painting behind the fight: the far part parallaxes (see updateScene), the floor
+ *  moves with the units. Falls back to the drawn harbour when the painting did not load. */
+function paintScene(name: string) {
+  const b = backdrop(name);
+  paintFar.removeChildren().forEach((c) => c.destroy()); paintGround.removeChildren().forEach((c) => c.destroy());
+  procFar.visible = procGround.visible = !b; paintFar.visible = paintGround.visible = !!b;
+  shimmerColor = SHIMMER[name] ?? 0xf6c58c;
+  if (!b) return;
+  // the far layer is 2680 wide like the drawn sky, its horizon on the units' ground line (y 440)
+  const SW = 2680, s = SW / b.w, far = new Sprite(b.far), floor = new Sprite(b.floor);
+  far.scale.set(s); far.position.set(-700, 440 - b.h * b.horizon * s);
+  floor.scale.set(s); floor.position.set(-700, 440);
+  // a dark pool under the lower lane so the nearer figures stand on something
+  const tint = new Graphics().rect(-700, 700, SW, 600).fill({ color: 0x05080d, alpha: 0.35 });
+  paintFar.addChild(far); paintGround.addChild(floor, tint);
+}
 function buildScene() {
   const cv = document.createElement('canvas'); cv.width = 8; cv.height = 256;
   const cx = cv.getContext('2d')!, gr = cx.createLinearGradient(0, 0, 0, 256);
@@ -630,7 +653,7 @@ function buildScene() {
   far.poly([700, 290, 720, 215, 800, 205, 815, 277]).fill(SIL).rect(748, 150, 12, 60).fill(SIL);
   for (let i = 0; i < 9; i++) far.rect(650 + i * 46, 330 + i * -3, 12, 8).fill({ color: 0xf6c58c, alpha: 0.12 });
   crane(140, 240, 1, SIL); crane(940, 200, 1, SIL);
-  bgFar.addChild(sky, sun, far);
+  procFar.addChild(sky, sun, far); bgFar.addChild(procFar, paintFar);
 
   const g = new Graphics();
   g.rect(-700, 438, 2680, 800).fill(0x0a1c26);
@@ -639,14 +662,14 @@ function buildScene() {
   for (let i = 0; i < 9; i++) { const y = 452 + i * i * 4.2; g.rect(-700, y, 2680, 2).fill({ color: 0x050d13, alpha: 0.5 }); }
   for (let i = -6; i <= 16; i++) g.moveTo(640 + (i - 5) * 70, 440).lineTo(640 + (i - 5) * 300, 1000).stroke({ width: 2, color: 0x050d13, alpha: 0.35 });
   shimmer = new Graphics(); shimmer.blendMode = 'add';
-  ground.addChild(g, shimmer);
+  procGround.addChild(g); ground.addChild(procGround, paintGround, shimmer);
 }
 function updateScene() {
   bgFar.x = (cam.x - W / 2) * 0.55; bgFar.y = (cam.y - H / 2) * 0.4;
   const t = performance.now() / 1000; shimmer.clear();
   for (let i = 0; i < 26; i++) {
     const y = 446 + ((i * 37) % 250), x = 700 + Math.sin(i * 12.9) * 620 + Math.sin(t * 0.6 + i) * 24, w = 30 + ((i * 53) % 110);
-    shimmer.rect(x, y, w, 2).fill({ color: 0xf6c58c, alpha: 0.05 + 0.07 * (0.5 + 0.5 * Math.sin(t * 1.7 + i * 2.1)) });
+    shimmer.rect(x, y, w, 2).fill({ color: shimmerColor, alpha: 0.05 + 0.07 * (0.5 + 0.5 * Math.sin(t * 1.7 + i * 2.1)) });
   }
 }
 

@@ -1,9 +1,10 @@
 import 'pixi.js/unsafe-eval';
-import { Application, Container, Graphics } from 'pixi.js';
-import { clock, tick, initAudio, setMuted, muted } from './engine';
+import { Application, Container, Graphics, Sprite } from 'pixi.js';
+import { clock, tick, initAudio, resumeAudio, loadSamples, setMuted, muted, sfx } from './engine';
 import { preloadArt } from './rig';
+import { preloadScenery, sceneryTexture } from './scenery';
 import { W, H, ALLY, INK, PAPER, LOST, mkText, mkLabel, mkButton } from './ui';
-import { HERO, SCENARIOS, newGame, squadFor, relieve, SLOTS, type GameState, type Scenario } from './data';
+import { HERO, SCENARIOS, RELAY_NAMES, newGame, squadFor, relieve, SLOTS, type GameState, type Scenario } from './data';
 import { battleRoot, initBattle, updateBattle, runBattle, restartBattle } from './battle';
 import { worldRoot, initWorld, enterWorld, leaveWorld, updateWorld, togglePause, setModal, refreshHud } from './world';
 import { squadRoot, initSquad, openSquad, closeSquad } from './squad';
@@ -24,36 +25,41 @@ function setMode(m: Mode) {
 }
 function toWorld(ev: Parameters<typeof enterWorld>[1] = {}) { setMode('world'); enterWorld(game, ev); }
 
-async function startMission(sc: Scenario) {
-  leaveWorld(); setMode('battle');
-  const r = await runBattle(sc, squadFor(game));
-  // carry HP, apply permadeath
+async function startMission(sc0: Scenario, k: number) {
+  leaveWorld(); setMode('battle'); sfx.mission();
+  let sc = sc0;
+  // all three relays retuned: the factory is one Warden short
+  if (sc.id === 2 && game.relays.every(Boolean)) sc = { ...sc, enemies: sc.enemies.filter((_, i) => i !== 1), loc: `${sc.loc}  ·  the relays called a Warden away` };
+  const r = await runBattle(sc, squadFor(game, k));
+  // carry HP, apply permadeath across every squad
   for (const v of game.roster) if (r.hp[v.def.name] != null) v.hp = r.hp[v.def.name];
   game.roster = game.roster.filter((v) => !r.lost.includes(v.def.name));
-  game.formation = game.formation.map((n) => (n && r.lost.includes(n) ? null : n));
+  for (const s of game.squads) s.formation = s.formation.map((n) => (n && r.lost.includes(n) ? null : n));
   if (r.heroDown) { gameOver(); return; }
-  if (!r.won) { toWorld({ retreat: true }); return; }
+  if (!r.won) { toWorld({ retreat: k }); return; }
+  if (sc.patrol != null) { game.patrols[sc.patrol] = true; toWorld({ cleared: sc }); return; }
   game.liberated[sc.id] = true;
   for (const v of game.roster) v.hp = v.def.hp;
   let recruited: string | undefined;
   if (r.recruited) {
     const d = relieve(r.recruited);
     game.roster.push({ def: d, hp: d.hp }); recruited = d.name;
-    const free = game.formation.indexOf(null); if (free >= 0 && free < SLOTS.length) game.formation[free] = d.name;
+    // first empty slot in any squad, Reveille's first
+    for (const s of game.squads) { const free = s.formation.indexOf(null); if (free >= 0 && free < SLOTS.length) { s.formation[free] = d.name; break; } }
   }
   toWorld({ liberated: sc, recruited });
 }
-function gameOver() { setMode('over'); }
+function gameOver() { setMode('over'); leaveWorld(); sfx.lost(); }
 function newCampaign() { game = newGame(); setMode('title'); }
 /** ?mission=2 or 3 starts next to that site with the earlier ones liberated and their aces recruited (playtest shortcut). */
 function sortie() {
-  initAudio();
+  resumeAudio(); sfx.click();
   const n = Number(new URLSearchParams(location.search).get('mission'));
   if (n >= 2 && n <= SCENARIOS.length) {
     for (let i = 0; i < n - 1; i++) {
       game.liberated[i] = true;
       const ace = SCENARIOS[i].enemies.find((d) => d.leader);
-      if (ace) { const d = relieve(ace); game.roster.push({ def: d, hp: d.hp }); }
+      if (ace) { const d = relieve(ace); game.roster.push({ def: d, hp: d.hp }); game.squads[1].formation[i] = d.name; }
     }
     toWorld({ near: n - 1 }); return;
   }
@@ -61,30 +67,35 @@ function sortie() {
 }
 
 function openSquadScreen() { if (mode !== 'world') return; setMode('squad'); setModal(true); openSquad(game); }
-function closeSquadScreen() { if (mode !== 'squad' || !game.formation.includes(HERO)) return; closeSquad(); setModal(false); refreshHud(); setMode('world'); }
+function closeSquadScreen() { if (mode !== 'squad' || !game.squads[0].formation.includes(HERO)) return; closeSquad(); setModal(false); refreshHud(); setMode('world'); }
 
 // ---------------------------------------------------------------- boot
 async function boot() {
   const host = document.getElementById('game')!;
   await app.init({ resizeTo: host, background: INK, antialias: true, resolution: Math.min(2, window.devicePixelRatio || 1), autoDensity: true, preference: 'webgl' });
   host.appendChild(app.canvas);
+  initAudio();
   // a layer that fails to decode (for instance while the art pipeline is still writing it) must not stop the game
-  try { await preloadArt(); } catch (err) { console.warn('art preload incomplete', err); }
+  try { await Promise.all([preloadArt(), preloadScenery()]); } catch (err) { console.warn('art preload incomplete', err); }
+  loadSamples().catch((err) => console.warn('sfx incomplete', err));
   initBattle();
   initWorld({ onBattle: startMission, onSquad: openSquadScreen });
   initSquad(closeSquadScreen);
   const clip = new Graphics().rect(0, 0, W, H).fill(0xffffff);
   root.addChild(battleRoot, worldRoot, squadRoot, ui, clip); root.mask = clip; app.stage.addChild(root);
 
-  const spd = mkButton('SPEED 1×', W - 190, 30, 110, 34, () => { clock.speed = clock.speed === 1 ? 2 : clock.speed === 2 ? 0.5 : 1; spd.set(`SPEED ${clock.speed}×`); });
+  const spd = mkButton('SPEED 1×', W - 190, 30, 110, 34, () => { clock.speed = clock.speed === 1 ? 2 : clock.speed === 2 ? 0.5 : 1; spd.set(`SPEED ${clock.speed}×`); sfx.click(); });
   const snd = mkButton('SOUND ON', W - 70, 30, 110, 34, () => { setMuted(!muted); snd.set(muted ? 'SOUND OFF' : 'SOUND ON'); });
   restartBtn = mkButton('RESTART', W - 310, 30, 110, 34, () => { if (mode === 'battle') restartBattle(); });
   ui.addChild(spd.c, snd.c, restartBtn.c, titleL, overL);
 
+  // title: the region painting, dimmed, under the name
+  const tex = sceneryTexture('world');
+  if (tex) { const s = new Sprite(tex); const k = Math.max(W / tex.width, H / tex.height); s.scale.set(k); s.position.set((W - tex.width * k) / 2, (H - tex.height * k) / 2); titleL.addChild(s); }
   titleL.addChild(new Graphics().rect(0, 0, W, H).fill({ color: INK, alpha: 0.62 }));
   const t1 = mkText('LAST POST', 92, 0xffffff, { letterSpacing: 10 }); t1.position.set(W / 2, 250);
   const t2 = mkLabel('Region 1: the drowned shipyards  ·  three missions  ·  Reveille must survive', 22, ALLY, { letterSpacing: 3 }); t2.position.set(W / 2, 330);
-  const t3 = mkLabel('click to move  ·  Space pauses  ·  F opens the squad  ·  touch a Choir garrison to fight', 16, PAPER, { stroke: undefined }); t3.position.set(W / 2, 372);
+  const t3 = mkLabel(`click a squad, then the map  ·  Space pauses  ·  F forms up to three squads  ·  ${RELAY_NAMES.length} relays and two patrols on the side`, 16, PAPER, { stroke: undefined }); t3.position.set(W / 2, 372);
   titleL.addChild(t1, t2, t3, mkButton('SORTIE', W / 2, 460, 260, 68, sortie, true).c);
 
   overL.addChild(new Graphics().rect(0, 0, W, H).fill({ color: INK, alpha: 0.86 }));
