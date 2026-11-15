@@ -365,8 +365,8 @@ async function hymn(att: Unit) {
   letterbox(false); await wait(200); await settle(); camTo(W / 2, H / 2, 1, 260);
 }
 async function daybreak(att: Unit) {
-  banner(att, 'Relief Order: Daybreak'); att.busy = true;
-  await cutIn(att, 'RELIEF ORDER', 'DAYBREAK');
+  banner(att, 'Reveille Call: Daybreak'); att.busy = true;
+  await cutIn(att, 'REVEILLE CALL', 'DAYBREAK');
   letterbox(true);
   const choose = () => { const f = frontOf(1); return f.find((u) => u.guard > 0) ?? f.sort((a, b) => a.hp - b.hp)[0]; };
   let tgt = choose();

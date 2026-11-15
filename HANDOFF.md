@@ -143,7 +143,7 @@ Suggested order, each step ending in something the owner can open:
    squadmate names and the Choir names are placeholders.
 2. ~~Generate Reveille's layered parts in Gemini, cut them out, rig her, drop her into the
    scene.~~ Done 2026-11-14: five layers plus three head expressions, rigged in `src/rig.ts`,
-   blinking in the idle loop, angry face and shout on the RELIEF ORDER cut-in. The body layer kept
+   blinking in the idle loop, angry face and shout on the REVEILLE CALL cut-in. The body layer kept
    both arms (the weapon arm draws over the spare one); fine at game scale, re-roll if it shows.
 3. Generate and rig the other three squad members and the Choir enemies (shared halo motif).
    In progress in a parallel session (Palisade, Tattoo, Taps, Antiphon and the shared Choir layers
