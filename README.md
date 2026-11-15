@@ -15,7 +15,8 @@ npm run build   # dist/index.html (single file) and dist/artifact.html
 
 ## How to play
 
-**Title.** Press **SORTIE**. Speed (1x / 2x / 0.5x) and Sound are at the top right on every screen;
+**Title.** Press **SORTIE**. A short prologue plays first (click or Space skips it; `?prologue=0` in the
+url turns it off). Speed (1x / 2x / 0.5x) and Sound are at the top right on every screen;
 Restart (replay the current fight) appears during a battle.
 
 **Overworld.** A painted map of the whole region, bigger than the screen: drag or **WASD** to pan,

@@ -46,7 +46,7 @@ export const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 // Samples (art/sfx/*.mp3, made with tools/sfx-gen.mjs through ElevenLabs) with the old synth as the
 // fallback for any sound that has no file. The build inlines the files as data: URLs; they are decoded
 // from base64 here rather than fetched, because the artifact sandbox refuses fetch() of data: URLs.
-const sampleUrls = import.meta.glob('../art/sfx/*.mp3', { eager: true, import: 'default', query: '?url' }) as Record<string, string>;
+const sampleUrls = import.meta.glob(['../art/sfx/*.mp3', '../art/prologue/*.mp3'], { eager: true, import: 'default', query: '?url' }) as Record<string, string>;
 const samples = new Map<string, AudioBuffer>();
 let ac: AudioContext | null = null;
 let master: GainNode | null = null, ambGain: GainNode | null = null, ambSrc: AudioBufferSourceNode | null = null, ambName = '';
@@ -68,7 +68,10 @@ async function bytesOf(u: string): Promise<ArrayBuffer> {
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
   return arr.buffer;
 }
-export async function loadSamples() {
+/** Resolves once every sample has been tried (the prologue waits on it before narrating). */
+export let samplesReady: Promise<void> = Promise.resolve();
+export function loadSamples() { samplesReady = loadAll(); return samplesReady; }
+async function loadAll() {
   if (!ac) return;
   const ctx = ac;
   const r = await Promise.allSettled(Object.entries(sampleUrls).map(async ([k, u]) => {
@@ -79,6 +82,16 @@ export async function loadSamples() {
   if (failed) console.warn(`sfx: ${failed}/${r.length} samples failed to decode`);
 }
 export const hasSample = (name: string) => samples.has(name);
+let voiceSrc: AudioBufferSourceNode | null = null;
+/** Play a narration clip to its end; false at once when it is missing or audio is unavailable. */
+export function playVoice(name: string, vol = 1): Promise<boolean> {
+  const b = samples.get(name); if (!b || !ac || !master) return Promise.resolve(false);
+  stopVoice();
+  const s = ac.createBufferSource(); s.buffer = b;
+  const g = ac.createGain(); g.gain.value = vol; s.connect(g).connect(master); s.start(); voiceSrc = s;
+  return new Promise((res) => { s.onended = () => { if (voiceSrc === s) voiceSrc = null; res(true); }; });
+}
+export function stopVoice() { if (voiceSrc) { try { voiceSrc.stop(); } catch {} voiceSrc = null; } }
 /** Play a sample once; false when it is missing (the caller then synthesizes). */
 function play(name: string, vol = 1, rate = 1): boolean {
   const b = samples.get(name); if (!b || !ac || !master) return false;

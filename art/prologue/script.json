@@ -1,0 +1,62 @@
+{
+ "title": "Prologue: Log Entry",
+ "narrator": "Reveille",
+ "style": "Anime background painting, cinematic key visual, wide 16:9 composition, no text, no letters, no logos, no UI. Painted with clean readable shapes, flat cel-shaded planes with one hard shadow tone and crisp edges, muted teal shadows and warm amber highlights, soft haze for depth.",
+ "shots": [
+  {
+   "id": "01-makers",
+   "text": "Log entry. Three hundred years ago the makers built us, and called us Vigils. We stood where they told us. We were good at it.",
+   "image": "A living coastal shipyard city at golden evening before the fall: clean white concrete quays, working gantry cranes with warm lights, banners on poles, a freighter at the dock, small human figures walking home along the waterfront, and along the quay a long row of tall slender feminine armoured humanoid war dolls with long flowing hair and sleek dark grey plate armour with coloured accent lights, each about twice the height of a person, standing at attention, seen from behind and below so the people walk between their feet. Hopeful, warm, orderly."
+  },
+  {
+   "id": "02-sealed",
+   "text": "Then they went somewhere we could not follow, and sealed the door. One order. Hold until relieved.",
+   "image": "A colossal circular steel vault door set into a cliff face at the end of a shipyard, closing, the last thin wedge of warm interior light spilling out across wet concrete, long lines of small human figures already inside, and outside, in the rain and blue dusk, a single one of the tall slender feminine armoured humanoid war dolls with long flowing hair and sleek dark grey plate armour with coloured accent lights, each about twice the height of a person, standing at attention facing the door, seen from behind, small against the door. Cold, enormous, final."
+  },
+  {
+   "id": "03-held",
+   "text": "So we held. The sea came up. The grass came back. The makers did not. We rebuilt each other out of each other.",
+   "image": "The same shipyard three hundred years later: the quays flooded with calm dark teal water, gantry cranes rusted red-brown and leaning, ivy and pale wild grass through cracked concrete, small white flowers, a listing freighter half sunk, and on a dry patch of quay two of the tall slender feminine armoured humanoid war dolls with long flowing hair and sleek dark grey plate armour with coloured accent lights, each about twice the height of a person, one kneeling and welding the other's shoulder with a small bright spark, a pile of salvaged plates between them, their hair tangled and armour patched with mismatched plates. Golden-hour light, long shadows, quiet and patient."
+  },
+  {
+   "id": "04-choir",
+   "text": "Some of us stopped waiting. They call themselves the Choir. They decided that wanting things is a malfunction, and wrote a song that cures it. It is a very good song.",
+   "image": "Inside a vast flooded cathedral-like industrial hall, dozens of identical slender armoured humanoid machines in white and ivory armour with gold trim stand in perfect rows on the still water, each with a thin glowing golden ring hovering above its head like a halo, all facing the same way with heads tilted up, pale gold light pouring down through broken skylights, perfect mirror reflections. Beautiful, synchronized, hollow, eerie."
+  },
+  {
+   "id": "05-squad",
+   "text": "Three of us still keep the shipyards. A door. A gun. A medic with a parts list. Not the squad I was issued. The squad I have.",
+   "image": "Night inside a ruined warehouse open to the sky, a small campfire in an oil drum, and around it three feminine armoured humanoid war dolls at rest: a broad one with long blue hair whose lower body is a heavy tracked chassis, a tall rectangular shield leaning against her, blue accent lights; a lean one with short orange hair and reverse-jointed bird legs, cleaning a long rotary cannon, orange accent lights; and a small one with mint-green hair sitting on a hovering sled with a floating repair drone beside her, pale green accent lights. Rain outside, warm firelight on the metal, stars through the broken roof. Cosy, tired, companionable."
+  },
+  {
+   "id": "06-woke",
+   "text": "I woke late, in a flooded factory, in a cradle. Centuries late. The cradle beside mine was empty. Nobody has said why. I checked. Twice.",
+   "image": "Inside an abandoned factory hall flooded with ankle-deep water, a row of upright humanoid assembly cradles with hanging cables and chains, every cradle empty except one holding a slender armoured guardian machine with long pale pink-white hair with crimson tips, dark charcoal armour with crimson accents and folded dark wings, her eyes just opening with a faint red glow, a single shaft of pale green-gold morning light from a broken skylight falling exactly on her, dust in the light, mirror reflections in the water. Hushed, sacred."
+  },
+  {
+   "id": "07-reveille",
+   "text": "I am Reveille. I carry the one code that relieves a Vigil of her orders. It does not work on me. I have tried.",
+   "image": "A slender tall armoured guardian machine with long pale pink-white hair with crimson tips, dark charcoal armour with crimson accent lights, dark folded wings and a long straight sword, walking out through the broken doorway of a flooded factory into pale dawn, seen from behind at three-quarter angle, the great sawtooth roofline of the factory behind her, mist on the water, the first warm light on her shoulders. Determined, lonely, hopeful."
+  },
+  {
+   "id": "08-dawn",
+   "text": "Status: holding. Orders: find out why relief is three centuries late. Squad: four, counting me. Ammo: ninety-seven percent. Log entry ends.",
+   "image": "Dawn over the drowned shipyards seen from a high breakwater: four armoured guardian machines standing in a row with their backs to the viewer looking out across the flooded district, one slender with pale pink-white hair and dark wings, one broad on tank treads with a tall shield, one lean on reverse-jointed bird legs with a rotary cannon, one small on a hovering sled with a drone, a stone lighthouse still lit on the far jetty, rusted cranes, sawtooth factory roofs and a half-sunk freighter in the golden mist, calm teal water, white gulls. Wide, quiet, the beginning of something."
+  }
+ ],
+ "bed": {
+  "text": "Slow, sparse, melancholy ambient music bed: a single soft felt piano playing a few slow minor-key notes with long reverb, a very distant lone bugle holding one quiet note, low warm synth pad, gentle wind, no drums, cinematic and quiet",
+  "seconds": 22
+ },
+ "voice": {
+  "model": "eleven_multilingual_v2",
+  "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+  "note": "Lily (ElevenLabs premade): low, dry, British, warm. Override with ELEVENLABS_VOICE. Read as Reveille: deadpan log entry, even pace, no drama; grief and sarcasm sound the same.",
+  "settings": {
+   "stability": 0.62,
+   "similarity_boost": 0.8,
+   "style": 0.18,
+   "speed": 1.04
+  }
+ }
+}

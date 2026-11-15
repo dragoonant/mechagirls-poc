@@ -9,10 +9,11 @@ import { battleRoot, initBattle, updateBattle, runBattle, restartBattle } from '
 import { worldRoot, initWorld, enterWorld, leaveWorld, updateWorld, togglePause, setModal, refreshHud, announce } from './world';
 import { squadRoot, initSquad, openSquad, closeSquad } from './squad';
 import { storyRoot, initStory, playScene, playLines, hasScene, resetStory, storyActive, LOST_LINES } from './story';
+import { prologueRoot, initPrologue, preloadPrologue, playPrologue, prologueActive } from './prologue';
 
 // ---------------------------------------------------------------- flow
 // title → overworld → battle → result → overworld; SIGNAL LOST when Reveille falls.
-type Mode = 'title' | 'world' | 'squad' | 'battle' | 'over';
+type Mode = 'title' | 'prologue' | 'world' | 'squad' | 'battle' | 'over';
 let mode: Mode = 'title';
 let game: GameState = newGame();
 const app = new Application();
@@ -72,8 +73,9 @@ async function startMission(sc0: Scenario, k: number) {
 }
 function gameOver() { setMode('over'); leaveWorld(); sfx.lost(); }
 function newCampaign() { game = newGame(); resetStory(); setMode('title'); }
-/** ?mission=2 or 3 starts next to that site with the earlier ones liberated and their aces recruited (playtest shortcut). */
-function sortie() {
+/** ?mission=2 or 3 starts next to that site with the earlier ones liberated and their aces recruited (playtest shortcut);
+ *  ?prologue=0 skips the opening cinematic. */
+async function sortie() {
   resumeAudio(); sfx.click();
   const n = Number(new URLSearchParams(location.search).get('mission'));
   if (n >= 2 && n <= SCENARIOS.length) {
@@ -84,6 +86,7 @@ function sortie() {
     }
     toWorld({ near: n - 1 }); return;
   }
+  if (new URLSearchParams(location.search).get('prologue') !== '0') { setMode('prologue'); await playPrologue(); }
   toWorld(); void story('intro');
 }
 
@@ -97,13 +100,13 @@ async function boot() {
   host.appendChild(app.canvas);
   initAudio();
   // a layer that fails to decode (for instance while the art pipeline is still writing it) must not stop the game
-  try { await Promise.all([preloadArt(), preloadScenery()]); } catch (err) { console.warn('art preload incomplete', err); }
+  try { await Promise.all([preloadArt(), preloadScenery(), preloadPrologue()]); } catch (err) { console.warn('art preload incomplete', err); }
   loadSamples().catch((err) => console.warn('sfx incomplete', err));
-  initBattle(); initStory();
+  initBattle(); initStory(); initPrologue();
   initWorld({ onBattle: startMission, onSquad: openSquadScreen, onStory: (k) => { void story(k); } });
   initSquad(closeSquadScreen);
   const clip = new Graphics().rect(0, 0, W, H).fill(0xffffff);
-  root.addChild(battleRoot, worldRoot, squadRoot, ui, storyRoot, clip); root.mask = clip; app.stage.addChild(root);
+  root.addChild(battleRoot, worldRoot, squadRoot, prologueRoot, ui, storyRoot, clip); root.mask = clip; app.stage.addChild(root);
 
   const spd = mkButton('SPEED 1×', W - 190, 30, 110, 34, () => { clock.speed = clock.speed === 1 ? 2 : clock.speed === 2 ? 0.5 : 1; spd.set(`SPEED ${clock.speed}×`); sfx.click(); });
   const snd = mkButton('SOUND ON', W - 70, 30, 110, 34, () => { setMuted(!muted); snd.set(muted ? 'SOUND OFF' : 'SOUND ON'); });
@@ -117,7 +120,7 @@ async function boot() {
   const t1 = mkText('LAST POST', 92, 0xffffff, { letterSpacing: 10 }); t1.position.set(W / 2, 250);
   const t2 = mkLabel('Region 1: the drowned shipyards  ·  three missions  ·  Reveille must survive', 22, ALLY, { letterSpacing: 3 }); t2.position.set(W / 2, 330);
   const t3 = mkLabel(`click a squad, then the map  ·  Space pauses  ·  F forms up to three squads  ·  ${RELAY_NAMES.length} relays and two patrols on the side`, 16, PAPER, { stroke: undefined }); t3.position.set(W / 2, 372);
-  titleL.addChild(t1, t2, t3, mkButton('SORTIE', W / 2, 460, 260, 68, sortie, true).c);
+  titleL.addChild(t1, t2, t3, mkButton('SORTIE', W / 2, 460, 260, 68, () => { void sortie(); }, true).c);
 
   overL.addChild(new Graphics().rect(0, 0, W, H).fill({ color: INK, alpha: 0.86 }));
   const o1 = mkText('SIGNAL LOST', 110, LOST, { letterSpacing: 12 }); o1.position.set(W / 2, 250);
@@ -126,7 +129,7 @@ async function boot() {
   setMode('title');
 
   window.addEventListener('keydown', (e) => {
-    if (storyActive()) return;
+    if (storyActive() || prologueActive()) return;
     if (e.code === 'Space') { if (mode === 'world') { togglePause(); e.preventDefault(); } }
     else if (e.code === 'KeyF') { if (mode === 'world') openSquadScreen(); else if (mode === 'squad') closeSquadScreen(); }
     else if (e.code === 'Escape') { if (mode === 'squad') closeSquadScreen(); }

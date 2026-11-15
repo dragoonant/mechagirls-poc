@@ -201,7 +201,24 @@ reads; Palisade is the door; Tattoo has been at ninety-seven percent ammo for th
 keeps "the book"; Antiphon asks to be notified when something is a joke; Litany retired. Region 2
 will need its own scenes and new banter for new recruits.
 
+**Prologue cinematic (2026-11-15, owner: "a short intro scene, about a minute, how everyone got to where
+they are, use Flux and ElevenLabs").** SORTIE now plays `src/prologue.ts`: eight Flux stills
+(`art/prologue/*.jpg`, 1600x900, chosen from `art/prologue/flux/` candidates, gitignored) under Reveille's
+log entry, letterboxed, with a slow push or pull on each still and a crossfade between them, ending on the
+title and the bugle, then the overworld and the intro scene. The script, image prompts, music-bed prompt
+and voice settings are one file, `art/prologue/script.json`; `tools/prologue-gen.mjs images|pick|voice`
+makes the assets. Narration is one ElevenLabs clip per shot (`art/prologue/<id>.mp3`) and a looping bed
+(`art/sfx/ambPrologue.mp3`): a shot lasts as long as its clip, or by word count when there is no clip,
+so the scene plays with subtitles alone until the clips exist. Click, Space, Enter or Escape skips;
+`?prologue=0` skips it for playtests; `?mission=N` never plays it.
+
 ## Still open
+
+- Prologue narration: the ElevenLabs clips are **not generated yet** (the one-day key had expired by
+  the time the prologue was built). With `ELEVENLABS_API_KEY` in the environment run
+  `node tools/prologue-gen.mjs voice`, then build and republish. The default voice is the premade
+  "Lily" (override with `ELEVENLABS_VOICE=<voice id>`); the lines were timed by word count in the
+  meantime (about 80 s). The lines themselves have not been read through by the owner.
 
 - Names and designs for the Bulwark, Gunner and Tender in the starting squad (Palisade, Tattoo and
   Taps are placeholders).
