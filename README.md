@@ -1,4 +1,4 @@
-# Hold Until Relieved
+# Last Post
 
 A spiritual successor to Unicorn Overlord's genre and mechanics with SD mecha girls: squads on a
 formation grid, automatic battles directed like an action anime, a map liberated region by region.
@@ -32,7 +32,7 @@ of the living Vigils fight; the rest wait in reserve.
 
 **Rules.** HP carries over between fights. A Vigil killed in battle is gone for good (SIGNAL LOST).
 If Reveille falls the campaign ends and RESTART begins a new one. When a mission ends with the enemy
-leader relieved, she joins the roster as a playable Vigil with her own stats and art. A battle that
+leader relieved (the Last Post sounds and her watch is ended), she joins the roster as a playable Vigil with her own stats and art. A battle that
 runs out of rounds is a withdrawal: the squad keeps its losses and the site stays held.
 
 **Missions** (region 1, the drowned shipyards):

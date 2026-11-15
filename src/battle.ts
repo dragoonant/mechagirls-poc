@@ -249,7 +249,7 @@ async function kill(u: Unit) {
     ring(u.root.x, hy, 0xffe9a8, 3, 600, 0.3);
     u.flip.tint = 0xc4cbdb; tween(u.c.arm, { rotation: 1.25 }, 500, E.io); tween(u.flip.scale, { y: u.s * 0.9 }, 500, E.io); tween(u.c.head, { rotation: 0.22 }, 500, E.io);
     for (let i = 0; i < 6; i++) wait(i * 110, true).then(() => emit(u.root.x + rand(-40, 40), u.root.y - rand(10, 120), { n: 4, color: 0xffffff, speed: [30, 110], angle: -Math.PI / 2, spread: 0.3, life: 1100, len: 4, size: 4, add: true }));
-    await caption('RELIEVED', `${u.d.name}, you are relieved of your watch.`, 0xfff3c4, 1300);
+    await caption('LAST POST', `${u.d.name}, your watch is ended.`, 0xfff3c4, 1300);
   } else {
     sfx.heavy(); flash(0xffffff, 0.55, 260); shake(22);
     sparks(p.x, p.y, 0xffb347, 40); emit(p.x, p.y, { n: 14, color: u.d.look.armor, speed: [100, 480], life: 900, len: 12, size: 9, grav: 900, spin: true });
@@ -562,7 +562,7 @@ async function finish(sc: Scenario): Promise<BattleResult> {
   const hp: Record<string, number> = {};
   for (const u of units) if (u.d.side === 0) hp[u.d.name] = u.alive ? u.hp : 0;
   const lines = won
-    ? [recruited ? `${recruited.name} is relieved of her watch and joins the roster.` : sc.lock && !lockOpen ? 'The ambush is destroyed before the lock opens.' : sc.winText, lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.']
+    ? [recruited ? `${recruited.name}'s watch is ended. She joins the roster.` : sc.lock && !lockOpen ? 'The ambush is destroyed before the lock opens.' : sc.winText, lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.']
     : hero ? ['The squad withdraws. The site is still held.', lost.length ? `Lost for good: ${lost.join(', ')}` : 'No Vigils lost.'] : ['Reveille squad has gone silent.'];
   await showResult(won ? 'VICTORY' : hero ? 'WITHDRAWN' : 'DEFEAT', lines, won ? ALLY : hero ? CHOIR : LOST);
   return { won, hp, lost, recruited, heroDown: !hero };

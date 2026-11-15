@@ -42,7 +42,7 @@ const litany = ([row, lane]: Slot): Def => ({ name: 'Litany', title: 'Choir Cant
   look: choirLook('staff', { armor: 0xd8d2c2, trim: 0xc9a24a, accent: 0xffcf6a, hairTip: 0xc9b98a }) });
 
 /** A relieved ace as a playable Vigil: same stats and art, our side, no longer a leader or a charmer. */
-export const relieve = (d: Def): Def => ({ ...d, side: 0, row: 0, lane: 0, leader: false, charmer: false, title: `${d.title} · relieved` });
+export const relieve = (d: Def): Def => ({ ...d, side: 0, row: 0, lane: 0, leader: false, charmer: false, title: `${d.title} · watch ended` });
 
 // ---------------------------------------------------------------- scenarios
 export interface Wave { atLock?: number; atRound?: number; enemies: Def[]; big: string; sub: string }

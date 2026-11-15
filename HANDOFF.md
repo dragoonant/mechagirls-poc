@@ -1,6 +1,11 @@
-# Handoff: *Hold Until Relieved* (mecha-girl tactics game)
+# Handoff: *Last Post* (mecha-girl tactics game)
 
 Written 2026-11-13, updated 2026-11-14. All decisions below were confirmed by the owner.
+
+**Title.** *Last Post* (renamed from *Hold Until Relieved* on 2026-11-14, owner's choice). The Last Post is the
+bugle call that ends the day's watch and is sounded over the fallen; nobody has sounded it for the Vigils. In the
+game it is the caption when an enemy ace is freed ("your watch is ended"). The owner wants the setting to lean
+toward the post-apocalyptic mood of *NieR: Automata*: quiet ruins, machines becoming people, elegy over bombast.
 
 ## Where things stand
 

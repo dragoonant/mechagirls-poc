@@ -82,14 +82,14 @@ async function boot() {
   ui.addChild(spd.c, snd.c, restartBtn.c, titleL, overL);
 
   titleL.addChild(new Graphics().rect(0, 0, W, H).fill({ color: INK, alpha: 0.62 }));
-  const t1 = mkText('HOLD UNTIL RELIEVED', 92, 0xffffff, { letterSpacing: 10 }); t1.position.set(W / 2, 250);
+  const t1 = mkText('LAST POST', 92, 0xffffff, { letterSpacing: 10 }); t1.position.set(W / 2, 250);
   const t2 = mkLabel('Region 1: the drowned shipyards  ·  three missions  ·  Reveille must survive', 22, ALLY, { letterSpacing: 3 }); t2.position.set(W / 2, 330);
   const t3 = mkLabel('click to move  ·  Space pauses  ·  F opens the squad  ·  touch a Choir garrison to fight', 16, PAPER, { stroke: undefined }); t3.position.set(W / 2, 372);
   titleL.addChild(t1, t2, t3, mkButton('SORTIE', W / 2, 460, 260, 68, sortie, true).c);
 
   overL.addChild(new Graphics().rect(0, 0, W, H).fill({ color: INK, alpha: 0.86 }));
   const o1 = mkText('SIGNAL LOST', 110, LOST, { letterSpacing: 12 }); o1.position.set(W / 2, 250);
-  const o2 = mkLabel('Reveille\'s signal has gone dark. Nobody is coming to relieve her.', 24, PAPER); o2.position.set(W / 2, 350);
+  const o2 = mkLabel('Reveille\'s signal has gone dark. Nobody is left to sound the Last Post.', 24, PAPER); o2.position.set(W / 2, 350);
   overL.addChild(o1, o2, mkButton('RESTART', W / 2, 480, 280, 64, newCampaign, true).c);
   setMode('title');
 
