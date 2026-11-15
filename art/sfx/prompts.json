@@ -1,0 +1,142 @@
+{
+ "hit": {
+  "text": "Single sharp metal-on-metal impact, a sword striking armour plate, short, dry, no reverb tail",
+  "seconds": 0.7,
+  "influence": 0.6,
+  "loop": false,
+  "bytes": 9134
+ },
+ "heavy": {
+  "text": "Huge heavy mech impact, a two-ton greatsword slamming into steel armour with a deep sub thud and metal ring",
+  "seconds": 1.2,
+  "influence": 0.6,
+  "loop": false,
+  "bytes": 15090
+ },
+ "slash": {
+  "text": "Fast heavy sword swing whoosh cutting the air, with a thin metallic ring at the end",
+  "seconds": 0.7,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 9134
+ },
+ "heal": {
+  "text": "Soft rising two-note electronic chime, warm and gentle, a repair drone finishing its work",
+  "seconds": 0.9,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 11328
+ },
+ "cut": {
+  "text": "Dramatic anime cut-in sting: a fast rising whoosh into a bright metallic slam with a short shimmering tail",
+  "seconds": 1.4,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 17284
+ },
+ "beam": {
+  "text": "Resonant energy beam charging and firing, choir-like harmonic hum rising then releasing, sacred and cold",
+  "seconds": 1.6,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 20106
+ },
+ "shatter": {
+  "text": "Energy shield breaking: crystalline glass shatter with a deep metallic crack underneath",
+  "seconds": 1.2,
+  "influence": 0.6,
+  "loop": false,
+  "bytes": 15090
+ },
+ "dash": {
+  "text": "Mech thruster burst, a short jet whoosh with a crackling ignition, passing quickly",
+  "seconds": 0.8,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 10388
+ },
+ "guard": {
+  "text": "Solid shield block, a heavy metal clang against a tower shield, short and dull",
+  "seconds": 0.6,
+  "influence": 0.6,
+  "loop": false,
+  "bytes": 7880
+ },
+ "lost": {
+  "text": "Low electronic signal failing: a descending sine tone with static dropping to silence, mournful",
+  "seconds": 1.6,
+  "influence": 0.6,
+  "loop": false,
+  "bytes": 20106
+ },
+ "relieved": {
+  "text": "Solo bugle playing a slow, mournful, three-note military call, warm brass, distant, with a soft reverb tail",
+  "seconds": 3.5,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 42675
+ },
+ "daybreak": {
+  "text": "Solo bugle playing a bright, quick, rising military wake-up call, confident brass fanfare, three fast notes",
+  "seconds": 2.2,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 27315
+ },
+ "capture": {
+  "text": "Radio relay tuning in: soft static sweep resolving into a clear bright confirmation tone",
+  "seconds": 1.4,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 17284
+ },
+ "mission": {
+  "text": "Deep single taiko drum hit with a low metallic swell underneath, cinematic, short tail",
+  "seconds": 1.6,
+  "influence": 0.5,
+  "loop": false,
+  "bytes": 20106
+ },
+ "alarm": {
+  "text": "Short two-tone electronic alert from a mech cockpit, urgent but quiet",
+  "seconds": 0.9,
+  "influence": 0.6,
+  "loop": false,
+  "bytes": 11328
+ },
+ "ambWorld": {
+  "text": "Ambient loop: light wind through ruined concrete, distant gulls, small waves lapping on a quay, very quiet, no music",
+  "seconds": 10,
+  "influence": 0.4,
+  "loop": true,
+  "bytes": 120729
+ },
+ "ambFactory": {
+  "text": "Ambient loop: dripping water echoing in a vast flooded industrial hall, slow drips, faint wind in broken skylights, no music",
+  "seconds": 10,
+  "influence": 0.4,
+  "loop": true,
+  "bytes": 120729
+ },
+ "ambDock": {
+  "text": "Ambient loop: hollow wind inside a huge concrete basin, distant creaking steel, water trickling, no music",
+  "seconds": 10,
+  "influence": 0.4,
+  "loop": true,
+  "bytes": 120729
+ },
+ "shot": {
+  "text": "Single shot from a heavy rotary cannon, sharp mechanical crack, short",
+  "seconds": 0.5,
+  "influence": 0.6,
+  "loop": false,
+  "bytes": 6626
+ },
+ "click": {
+  "text": "Soft interface click, a small mechanical switch, very short",
+  "seconds": 0.5,
+  "influence": 0.7,
+  "loop": false,
+  "bytes": 6626
+ }
+}
