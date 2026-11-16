@@ -42,9 +42,10 @@
         26
       ],
       "pos": [
-        79.2,
+        -90.0,
         -128.2
-      ]
+      ],
+      "mirrored": false
     },
     "hairBack": {
       "file": "hair-back.png",
@@ -76,6 +77,5 @@
     "mouthOpen": "head-mouth-open.png",
     "angry": "head-angry.png"
   },
-  "mirrored": false,
   "shrunk": 0.5
 }

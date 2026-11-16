@@ -8,7 +8,9 @@
 import { Assets, Container, Sprite, Texture } from 'pixi.js';
 import type { Chibi } from './chibi';
 
-interface Part { file: string; scale: number; pivot: [number, number]; pos: [number, number] }
+interface Part { file: string; scale: number; pivot: [number, number]; pos: [number, number];
+  /** Overrides the rig's `mirrored` for this layer's sprite only (its position still follows the rig), e.g. a shield that must stay in front. */
+  mirrored?: boolean }
 interface Rig {
   name: string; stageHeight: number; order: ('back' | 'hairBack' | 'body' | 'head' | 'arm')[];
   parts: Record<string, Part>; expressions?: Record<string, string>;
@@ -57,7 +59,7 @@ export function riggedChibi(name: string): Rigged | undefined {
   const mk = (key: string, p: Part, parent: Container) => {
     const s = new Sprite(Assets.get<Texture>(urlFor(name, p.file)));
     s.anchor.set(p.pivot[0] / s.texture.width, p.pivot[1] / s.texture.height);
-    s.scale.set(mx * p.scale, p.scale);
+    s.scale.set((p.mirrored === undefined ? mx : p.mirrored ? -1 : 1) * p.scale, p.scale);
     if (key === 'arm') { parent.position.set(mx * p.pos[0], p.pos[1]); s.rotation = rig.armRest ?? 0; }
     else if (key === 'head' || key === 'hairBack') s.position.set(mx * p.pos[0], p.pos[1] - HEAD_Y);
     else s.position.set(mx * p.pos[0], p.pos[1]);
