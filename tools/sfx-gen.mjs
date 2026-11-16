@@ -3,8 +3,10 @@
 //   node tools/sfx-gen.mjs [name ...]      # all sounds in LIST, or only the named ones
 //   node tools/sfx-gen.mjs --list
 //
-// Needs ELEVENLABS_API_KEY in the environment (set it as a user environment variable, never in the
-// repo). Writes art/sfx/<name>.mp3 next to a prompts.json record; existing files are skipped unless
+// Uses the ElevenLabs SDK, which reads ELEVENLABS_API_KEY; the key lives in the gitignored .env.local
+// written by `npx -y @elevenlabs/cli@latest onboard init`, so run it as
+//   node --env-file=.env.local tools/sfx-gen.mjs [name ...]
+// Writes art/sfx/<name>.mp3 next to a prompts.json record; existing files are skipped unless
 // --force is given. Each call costs credits (roughly 100 per second of audio), so the list is short
 // and the durations tight.
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
@@ -41,7 +43,9 @@ const LIST = {
 };
 
 if (args.includes('--list')) { console.log(Object.keys(LIST).join('\n')); process.exit(0); }
-if (!KEY) { console.error('ELEVENLABS_API_KEY is not set. Set it as a user environment variable and open a new terminal.'); process.exit(2); }
+if (!KEY) { console.error('ELEVENLABS_API_KEY is not set: run `npx -y @elevenlabs/cli@latest onboard init` once, then use node --env-file=.env.local'); process.exit(2); }
+const { ElevenLabsClient } = await import('@elevenlabs/elevenlabs-js');
+const client = new ElevenLabsClient();
 mkdirSync(OUT, { recursive: true });
 const record = existsSync(join(OUT, 'prompts.json')) ? JSON.parse(readFileSync(join(OUT, 'prompts.json'), 'utf8')) : {};
 
@@ -50,12 +54,11 @@ for (const [name, [text, seconds, influence, loop]] of Object.entries(LIST)) {
   const file = join(OUT, `${name}.mp3`);
   if (existsSync(file) && !force) { console.log(`skip ${name} (exists)`); continue; }
   process.stdout.write(`${name.padEnd(11)} ${seconds}s ... `);
-  const r = await fetch('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_96', {
-    method: 'POST', headers: { 'xi-api-key': KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({ text, duration_seconds: seconds, prompt_influence: influence, loop: !!loop }),
-  });
-  if (!r.ok) { console.log(`FAILED ${r.status} ${(await r.text()).slice(0, 200)}`); continue; }
-  const buf = Buffer.from(await r.arrayBuffer());
+  let buf;
+  try {
+    const audio = await client.textToSoundEffects.convert({ text, modelId: 'eleven_text_to_sound_v3', durationSeconds: seconds, promptInfluence: influence, loop: !!loop, outputFormat: 'mp3_44100_96' });
+    const chunks = []; for await (const c of audio) chunks.push(Buffer.from(c)); buf = Buffer.concat(chunks);
+  } catch (e) { console.log(`FAILED ${e.statusCode ?? ''} ${String(e.message).slice(0, 200)}`); continue; }
   writeFileSync(file, buf); record[name] = { text, seconds, influence, loop: !!loop, bytes: buf.length };
   console.log(`${(buf.length / 1024).toFixed(0)} KB`);
 }

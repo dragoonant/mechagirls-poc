@@ -212,20 +212,28 @@ makes the assets. Narration is one ElevenLabs clip per shot (`art/prologue/<id>.
 so the scene plays with subtitles alone until the clips exist. Click, Space, Enter or Escape skips;
 `?prologue=0` skips it for playtests; `?mission=N` never plays it.
 
+**ElevenLabs (the rule from 2026-11-15 on).** Set up only through the ElevenLabs CLI: from the project
+folder `npx -y @elevenlabs/cli@latest onboard init`, follow what it prints (the owner authorizes in the
+browser, the CLI writes a project key to the gitignored `.env.local`), verify with `onboard check`. The
+generators use the official SDK (`@elevenlabs/elevenlabs-js`, in `package.json`), which reads
+`ELEVENLABS_API_KEY`; run them as `node --env-file=.env.local tools/sfx-gen.mjs` and
+`node --env-file=.env.local tools/prologue-gen.mjs voice`. Never open or print `.env.local`, never paste a
+key in chat, never put one in code. Defaults: speech `eleven_v4` (stability and similarity only; pacing by
+punctuation), premade voices only on the starter plan (Lily `pFZP5JQG7iQjIQuC4Bku` narrates), effects
+`eleven_text_to_sound_v3`, music `music_v2_5` with `forceInstrumental`.
+
 ## Still open
 
-- Prologue narration: the ElevenLabs clips are **not generated yet** (the one-day key had expired by
-  the time the prologue was built). With `ELEVENLABS_API_KEY` in the environment run
-  `node tools/prologue-gen.mjs voice`, then build and republish. The default voice is the premade
-  "Lily" (override with `ELEVENLABS_VOICE=<voice id>`); the lines were timed by word count in the
-  meantime (about 80 s). The lines themselves have not been read through by the owner.
-
+- Prologue narration: generated 2026-11-15 (eight `eleven_v4` clips in Lily's voice, request-stitched,
+  and a 24 s `music_v2_5` instrumental bed). Nobody has listened to them in the game yet; the lines have
+  not been read through by the owner. Re-record one line with
+  `node --env-file=.env.local tools/prologue-gen.mjs voice 03-held --force`.
 - Names and designs for the Bulwark, Gunner and Tender in the starting squad (Palisade, Tattoo and
   Taps are placeholders).
 - The Choir conductor's name and design (Antiphon leads the first patrol but is not the conductor).
-- Sound: 20 ElevenLabs samples are in `art/sfx/` (generated 2026-11-15 with a one-day key the owner
-  pasted; the key was never stored). Regenerate or add sounds with `ELEVENLABS_API_KEY` set and
-  `node tools/sfx-gen.mjs [name]`; durations must be 0.5 to 30 s. Nobody has listened to them in the
+- Sound: 20 ElevenLabs samples are in `art/sfx/`. Regenerate or add sounds with
+  `node --env-file=.env.local tools/sfx-gen.mjs [name]` (see "ElevenLabs" below); durations must be 0.5
+  to 30 s. Nobody has listened to them in the
   game yet; the mix (per-sound volumes in `src/engine.ts`) is untuned. No music yet.
 - Story: the scenes were watched in the dev build but not read through by the owner; the banter
   timer (24 to 42 s between exchanges) and the typewriter speed are first guesses.

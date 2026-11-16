@@ -45,18 +45,16 @@
   }
  ],
  "bed": {
-  "text": "Slow, sparse, melancholy ambient music bed: a single soft felt piano playing a few slow minor-key notes with long reverb, a very distant lone bugle holding one quiet note, low warm synth pad, gentle wind, no drums, cinematic and quiet",
-  "seconds": 22
+  "text": "Slow, sparse, melancholy ambient instrumental: a single soft felt piano playing a few slow minor-key notes with long reverb, a very distant lone bugle holding one quiet note, a low warm synth pad, gentle wind. No drums, no vocals, cinematic and quiet, suitable as a looping bed under narration.",
+  "seconds": 24
  },
  "voice": {
-  "model": "eleven_multilingual_v2",
+  "model": "eleven_v4",
   "voiceId": "pFZP5JQG7iQjIQuC4Bku",
-  "note": "Lily (ElevenLabs premade): low, dry, British, warm. Override with ELEVENLABS_VOICE. Read as Reveille: deadpan log entry, even pace, no drama; grief and sarcasm sound the same.",
+  "note": "Lily (ElevenLabs premade, listed by voices.getAll): low, dry, British. Override with ELEVENLABS_VOICE. Read as Reveille: deadpan log entry, even pace, no drama; grief and sarcasm sound the same. eleven_v4 takes only stability and similarity_boost.",
   "settings": {
-   "stability": 0.62,
-   "similarity_boost": 0.8,
-   "style": 0.18,
-   "speed": 1.04
+   "stability": 0.68,
+   "similarity_boost": 0.6
   }
  }
 }

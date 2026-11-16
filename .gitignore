@@ -2,3 +2,5 @@ node_modules
 dist
 art/bg/flux/
 art/prologue/flux/
+# Local secrets written by `elevenlabs onboard`
+/.env.local

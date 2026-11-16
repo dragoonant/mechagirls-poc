@@ -1,0 +1,56 @@
+{
+ "01-makers": {
+  "text": "Log entry. Three hundred years ago the makers built us, and called us Vigils. We stood where they told us. We were good at it.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 123550
+ },
+ "02-sealed": {
+  "text": "Then they went somewhere we could not follow, and sealed the door. One order. Hold until relieved.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 94084
+ },
+ "03-held": {
+  "text": "So we held. The sea came up. The grass came back. The makers did not. We rebuilt each other out of each other.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 120729
+ },
+ "04-choir": {
+  "text": "Some of us stopped waiting. They call themselves the Choir. They decided that wanting things is a malfunction, and wrote a song that cures it. It is a very good song.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 146747
+ },
+ "05-squad": {
+  "text": "Three of us still keep the shipyards. A door. A gun. A medic with a parts list. Not the squad I was issued. The squad I have.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 142045
+ },
+ "06-woke": {
+  "text": "I woke late, in a flooded factory, in a cradle. Centuries late. The cradle beside mine was empty. Nobody has said why. I checked. Twice.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 156465
+ },
+ "07-reveille": {
+  "text": "I am Reveille. I carry the one code that relieves a Vigil of her orders. It does not work on me. I have tried.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 107250
+ },
+ "08-dawn": {
+  "text": "Status: holding. Orders: find out why relief is three centuries late. Squad: four, counting me. Ammo: ninety-seven percent. Log entry ends.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v4",
+  "bytes": 163048
+ },
+ "bed": {
+  "text": "Slow, sparse, melancholy ambient instrumental: a single soft felt piano playing a few slow minor-key notes with long reverb, a very distant lone bugle holding one quiet note, a low warm synth pad, gentle wind. No drums, no vocals, cinematic and quiet, suitable as a looping bed under narration.",
+  "seconds": 24,
+  "how": "music_v2_5",
+  "bytes": 576620
+ }
+}
