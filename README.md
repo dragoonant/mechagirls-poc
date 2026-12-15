@@ -7,6 +7,9 @@ Current state: the first region is playable end to end. A real-time overworld of
 shipyards, three missions, a squad screen, HP that carries over, permadeath and recruiting. See
 [HANDOFF.md](HANDOFF.md) for the world, the decisions made so far and what comes next.
 
+Play it in the browser: https://dragoonant.github.io/mechagirls-poc/ (built and published by GitHub
+Actions on every push to `main`).
+
 ```bash
 npm install
 npm run dev     # http://localhost:5173

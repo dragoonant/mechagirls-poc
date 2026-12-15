@@ -13,9 +13,12 @@ The first playable (step 1 below) is built and lives in this repo: a squad-vs-sq
 with the full camera/impact choreography. All eight units use generated, code-rigged art (done
 2026-11-14 on the Windows PC): Reveille humanoid, the rest with the owner's non-humanoid body types
 (tank-bucket Palisade, bird-walker Tattoo, hover-sled Taps, thin-framed Chorister, barrel-bodied Warden,
-jet Descant, winged Antiphon). A private playtest build is published as a Claude artifact:
-https://claude.ai/artifact/PcK4S3Xr9RCNem7jJF2Y3e (republish `dist/artifact.html` to that url after
-`npm run build`). The game was first written on the owner's MacBook outside git, then moved here. The style reference image
+jet Descant, winged Antiphon). The public build is on GitHub Pages:
+https://dragoonant.github.io/mechagirls-poc/ (the repo went public on 2026-12-14 so Pages could be used;
+`.github/workflows/pages.yml` builds and deploys `dist/index.html` on every push to `main`, or by hand
+from any branch through Actions > Deploy to GitHub Pages). A private copy is also published as a Claude
+artifact: https://claude.ai/artifact/PcK4S3Xr9RCNem7jJF2Y3e (republish `dist/artifact.html` to that url
+after `npm run build`). The game was first written on the owner's MacBook outside git, then moved here. The style reference image
 (`reference/style-reference-vanguard.webp`) is still only on the MacBook and should be copied into
 `reference/` when convenient.
 
